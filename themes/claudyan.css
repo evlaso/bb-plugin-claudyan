@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
 /* =====================================================================
    claude-code — bb theme, rebuilt against the measured DOM (2026-12)
@@ -30,7 +30,7 @@
    [S5] SPACING 4px grid. Rail padding 8 (rail = 8+32+8 = 48), rail gap 4,
                 sidebar header/footer inset 8, menu padding 4, row gap 2.
    [S6] TEXT    12 meta (text-xs) · 14 UI (text-sm) · 16 chat prose / 1.65.
-                Golos Text (UI, Cyrillic), IBM Plex Mono (code, terminal).
+                Golos Text (UI, Cyrillic), JetBrains Mono (code, terminal).
    [S7] ELEVATION  0 flat chrome · 1 composer (hairline + soft shadow)
                 · 2 menus/popovers (hairline + diffuse shadow) · tooltips
                 flat black.
@@ -163,8 +163,8 @@
   --text-base--line-height: 1.625rem;
   --font-sans: "Golos Text", "Inter Variable", Inter, system-ui, sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --font-terminal: "IBM Plex Mono", "JetBrainsMono Nerd Font Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-terminal: "JetBrainsMono Nerd Font Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
 
   /* elevation [S7] */
   --shadow-2xs: none;
@@ -270,8 +270,8 @@
      cannot override --font-sans / --font-mono / --font-terminal. */
   --font-sans: "Golos Text", "Inter Variable", Inter, system-ui, sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  --font-terminal: "IBM Plex Mono", "JetBrainsMono Nerd Font Mono", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-terminal: "JetBrainsMono Nerd Font Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
 }
 
 /* ---------------------------------------------------------------------
@@ -958,6 +958,10 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
 }
 [data-message-column]:not([data-message-column="assistant"]) div:has(> div > div > button[aria-label="Copy message"]) {
   margin-top: 4px; /* under a bubble, not under a line of text */
+  padding-right: 0;
+}
+[data-message-column]:not([data-message-column="assistant"]) div:has(> div > button[aria-label="Copy message"]) {
+  right: 0;
 }
 /* first glyph on the text edge: 24 box, 14 glyph → 5px inset */
 [data-message-column="assistant"] div:has(> div > button[aria-label="Copy message"]) {
@@ -966,14 +970,14 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
 :is(div, span):has(> button[aria-label="Copy message"]) {
   gap: 0;
 }
-:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Message actions"]) {
+:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) {
   width: var(--cc-s);
   height: var(--cc-s);
   margin: 0;
   border-radius: 6px;
   color: var(--subtle-foreground);
 }
-:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Message actions"]):hover {
+:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]):hover {
   background: var(--state-hover);
   color: var(--foreground);
 }
@@ -981,7 +985,7 @@ button[aria-label="Message actions"][data-state="open"] {
   background: var(--state-active);
   color: var(--foreground);
 }
-:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Message actions"]) [data-icon-root] {
+:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) [data-icon-root] {
   width: 14px;
   height: 14px;
 }
@@ -1078,30 +1082,85 @@ form[data-promptbox] {
   margin-inline: -9px;
   width: calc(100% + 18px);
 }
-/* THREAD CONTEXT BANNER ("Uncommitted · N files | Merge base main",
-   "Forked from ..."): flush with the follow-up composer (-9px outset),
-   16px outer radius, 44px inner bar (46px total), 14px text, and evenly
-   inset 32px pills with concentric 10px radius (16 - 6) [S1][S2][S4][S5][S6] */
-[data-promptbox-shell]:has([data-follow-up-composer]) section[aria-label]:not([aria-label="Queued messages"]) {
+/* ABOVE-COMPOSER BANNERS ("Uncommitted · N files | Merge base main",
+   "Forked from ...", "PR #N | Mark ready / Merge", "Thread history",
+   "Machine status", "Child threads", "To-do list", "Workflow", "Plan"):
+   flush with the follow-up composer (-9px outset in both main thread and
+   side chat), 16px outer radius, 44px inner bar (46px total), 14px text
+   aligned on the composer's 17px text edge, and concentric 10px radius
+   (16 - 6) for 32px pills. Excludes Queued messages and nested detail
+   region sections. [S1][S2][S4][S5][S6] */
+[data-promptbox-shell]:has([data-follow-up-composer]) > .grid > section[aria-label]:not([aria-label="Queued messages"]),
+[data-promptbox-shell]:has([data-follow-up-composer]) > .grid > [data-bb-plugin-root] > section[aria-label],
+[data-promptbox-shell]:has([data-follow-up-composer]) > .grid > div:has(> [data-prompt-stack-peek]) {
   margin-inline: -9px;
   width: calc(100% + 18px);
 }
-section[aria-label="Thread context before sending"] {
+[data-promptbox-shell] > .grid > section[aria-label]:not([aria-label="Queued messages"]),
+[data-promptbox-shell] > .grid > [data-bb-plugin-root] > section[aria-label],
+[data-promptbox-shell] > .grid > div:has(> [data-prompt-stack-peek]) > div > section[aria-label] {
   background: var(--cc-drawer);
   border-color: var(--cc-field-border);
   border-radius: 16px;
   box-shadow: none;
 }
-section[aria-label="Thread context before sending"] > div:first-child {
+[data-promptbox-shell] > .grid [data-prompt-stack-peek] {
+  background: var(--cc-drawer);
+  border-color: var(--cc-field-border);
+  border-radius: 16px;
+}
+/* Segmented banners (Thread context, Thread history, Machine status) */
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child {
   min-height: 44px;
   padding: 6px;
   gap: 6px;
   font-size: var(--text-sm);
 }
-section[aria-label="Thread context before sending"] > div:first-child :is(
-  button[aria-expanded]:not([role="combobox"]),
-  div:not(.ml-auto):not([data-bb-plugin-root]):not(:has(button))
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child :is(
+  button[aria-expanded]:not([role="combobox"]):not([aria-haspopup="menu"]),
+  div:not(.ml-auto):not([data-bb-plugin-root]):not(:has(button)):not(.ml-auto *):not(button *)
 ) {
+  min-height: var(--cc-l);
+  min-width: 0;
+  padding: 0 10px;
+  border-radius: 10px;
+  gap: 8px;
+  font-size: var(--text-sm);
+  color: var(--foreground);
+}
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child :is(
+  button[aria-expanded]:not([role="combobox"]):not([aria-haspopup="menu"]),
+  div:not(.ml-auto):not([data-bb-plugin-root]):not(:has(button)):not(.ml-auto *):not(button *)
+) > [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+  color: var(--cc-icon);
+}
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"]) > div:first-child div:not(.ml-auto):not([data-bb-plugin-root]):not(:has(button)) a:is(:hover, :focus-visible) .underline {
+  color: var(--cc-link-hover);
+}
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"]) > div:first-child div:not(.ml-auto):not([data-bb-plugin-root]):not(:has(button)) a:active .underline {
+  color: var(--cc-link-active);
+}
+button#thread-prompt-banner-parent-thread-toggle {
+  width: var(--cc-l);
+  padding: 0;
+  justify-content: center;
+  gap: 0;
+}
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child button[aria-expanded]:not([role="combobox"]) > span.ml-auto {
+  width: auto;
+  margin-right: 0;
+}
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child button[aria-expanded]:not([role="combobox"]) > span.ml-auto [data-icon-root] {
+  width: 14px;
+  height: 14px;
+}
+/* Pull request summary pill (single PR link or multi-PR menu — preserve semantic icon hues) */
+section[aria-label="Thread context before sending"] > div:first-child > a,
+section[aria-label="Thread context before sending"] > div:first-child > [data-bb-plugin-root] > a,
+section[aria-label="Thread context before sending"] > div:first-child > button[aria-haspopup="menu"],
+section[aria-label="Thread context before sending"] > div:first-child > [data-bb-plugin-root] > button[aria-haspopup="menu"] {
   min-height: var(--cc-l);
   padding: 0 10px;
   border-radius: 10px;
@@ -1109,48 +1168,102 @@ section[aria-label="Thread context before sending"] > div:first-child :is(
   font-size: var(--text-sm);
   color: var(--foreground);
 }
-section[aria-label="Thread context before sending"] > div:first-child :is(
-  button[aria-expanded]:not([role="combobox"]),
-  div:not(.ml-auto):not([data-bb-plugin-root]):not(:has(button))
-) > [data-icon-root] {
-  width: var(--cc-icon-m);
-  height: var(--cc-icon-m);
-  color: var(--cc-icon);
-}
-section[aria-label="Thread context before sending"] > div:first-child button[aria-expanded]:not([role="combobox"]) > span.ml-auto {
-  width: auto;
-  margin-right: 0;
-}
-section[aria-label="Thread context before sending"] > div:first-child button[aria-expanded]:not([role="combobox"]) > span.ml-auto [data-icon-root] {
-  width: 14px;
-  height: 14px;
-}
-section[aria-label="Thread context before sending"] > div:first-child div.ml-auto {
+/* Trailing action slot (Merge base, Mark ready, Merge split button, Unarchive, Resume) */
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child div.ml-auto {
   min-height: var(--cc-l);
   padding: 0 0 0 4px;
   gap: 6px;
   font-size: var(--text-sm);
 }
-section[aria-label="Thread context before sending"] > div:first-child div.ml-auto > [data-icon-root] {
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child div.ml-auto > [data-icon-root] {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
-section[aria-label="Thread context before sending"] > div:first-child div.ml-auto button {
+section[aria-label="Thread context before sending"] > div:first-child div.ml-auto button[role="combobox"] {
   height: var(--cc-l);
   min-height: var(--cc-l);
   margin-inline: 0;
-  padding-inline: 10px;
+  padding-inline: 8px;
   border-radius: 10px;
   gap: 6px;
   font-size: var(--text-sm);
   color: var(--foreground);
 }
-section[aria-label="Thread context before sending"] > div:first-child div.ml-auto button [data-icon-root] {
-  width: 14px;
-  height: 14px;
+section[aria-label="Thread context before sending"] > div:first-child div.ml-auto button[role="combobox"] [data-icon-root] {
+  width: 12px;
+  height: 12px;
 }
-section[aria-label="Thread context before sending"] > .border-t {
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child div.ml-auto > button:not([role="combobox"]) {
+  height: var(--cc-l);
+  min-height: var(--cc-l);
+  padding-inline: 12px;
+  border-radius: 10px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--foreground);
+  background: var(--cc-field);
+  border-color: var(--cc-field-border);
+  box-shadow: none;
+}
+section[aria-label="Thread context before sending"] > div:first-child div.ml-auto > div.inline-flex {
+  height: var(--cc-l);
+  border-radius: 10px;
+  background: var(--cc-field);
+  border-color: var(--cc-field-border);
+  box-shadow: none;
+}
+section[aria-label="Thread context before sending"] > div:first-child div.ml-auto > div.inline-flex > button:first-child {
+  height: 100%;
+  padding-inline: 10px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--foreground);
+}
+section[aria-label="Thread context before sending"] > div:first-child div.ml-auto > div.inline-flex > button[aria-haspopup="menu"] {
+  height: 100%;
+  width: 28px;
+  padding-inline: 0;
+  justify-content: center;
+  color: var(--cc-icon);
+}
+section[aria-label="Thread context before sending"] > div:first-child div.ml-auto > div.inline-flex > button[aria-haspopup="menu"] [data-icon-root] {
+  width: 12px;
+  height: 12px;
+}
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > .border-t {
   border-color: var(--border-hairline);
+}
+/* Full-row banners (Child threads, To-do list, Workflow/s, Model fallback, Failed turn, Plan) */
+[data-promptbox-shell] > .grid section:is([aria-label="Child threads"], [aria-label="Workflow"], [aria-label="Workflows"]) > button[aria-expanded],
+[data-promptbox-shell] > .grid section[aria-label="To-do list"] > div:first-child > button[aria-expanded],
+[data-promptbox-shell] > .grid section:is([aria-label="Model fallback"], [aria-label="Failed turn"]) > div[role="status"] {
+  min-height: 44px;
+  padding: 6px 16px;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+[data-promptbox-shell] > .grid section:is([aria-label="Child threads"], [aria-label="Workflow"], [aria-label="Workflows"]) > button[aria-expanded] > [data-icon-root],
+[data-promptbox-shell] > .grid section[aria-label="To-do list"] > div:first-child > button[aria-expanded] > [data-icon-root],
+[data-promptbox-shell] > .grid section:is([aria-label="Model fallback"], [aria-label="Failed turn"]) > div[role="status"] > [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+}
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) > div[role="group"]:first-child {
+  min-height: 44px;
+  padding: 6px;
+  gap: 6px;
+}
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) > div[role="group"]:first-child > button[aria-expanded] {
+  min-height: var(--cc-l);
+  padding: 0 8px 0 10px;
+  border-radius: 10px;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) > div[role="group"]:first-child > button:not([aria-expanded]) {
+  width: var(--cc-l);
+  height: var(--cc-l);
+  border-radius: 10px;
 }
 /* QUEUE DRAWER (queued follow-ups, tucked under the composer's top edge).
    It belongs to the composer, so it takes the composer's geometry: same

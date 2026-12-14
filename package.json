@@ -2,7 +2,7 @@
   "name": "bb-plugin-claudyan",
   "version": "0.1.1",
   "type": "module",
-  "description": "Style BB with a 4px-grid light and dark theme, Golos Text, IBM Plex Mono, coloured provider icons, and matching code themes.",
+  "description": "Style BB with a 4px-grid light and dark theme, Golos Text, JetBrains Mono, coloured provider icons, and matching code themes.",
   "keywords": [
     "bb-plugin",
     "theme",
@@ -25,7 +25,7 @@
   },
   "bb": {
     "name": "Claudyan",
-    "description": "Style BB with a 4px-grid light and dark theme, Golos Text, IBM Plex Mono, coloured provider icons, and matching code themes.",
+    "description": "Style BB with a 4px-grid light and dark theme, Golos Text, JetBrains Mono, coloured provider icons, and matching code themes.",
     "branding": {
       "icon": "Palette"
     },
@@ -34,7 +34,7 @@
       {
         "id": "claudyan",
         "name": "Claudyan",
-        "description": "Monochrome 4px-grid light and dark palette with Golos Text, IBM Plex Mono, and coloured provider logos.",
+        "description": "Monochrome 4px-grid light and dark palette with Golos Text, JetBrains Mono, and coloured provider logos.",
         "css": "./themes/claudyan.css",
         "codeTheme": {
           "dark": "./themes/pierre-dark.json",

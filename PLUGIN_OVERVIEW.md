@@ -9,9 +9,9 @@ Give every BB window a calm, monochrome workspace with consistent control propor
 
 ## Typography and code themes
 
-- Loads `Golos Text` for UI and Cyrillic prose and `IBM Plex Mono` for code blocks and integrated terminals, bundled alongside matching `pierre-light` and `pierre-dark` syntax highlighting palettes.
+- Loads `Golos Text` for UI and Cyrillic prose and `JetBrains Mono` for code blocks and integrated terminals, bundled alongside matching `pierre-light` and `pierre-dark` syntax highlighting palettes.
 - Select **Claudyan** from **Settings -> Appearance** or run `bb theme set plugin:claudyan:claudyan` in a terminal.
 
 ## Requirements
 
-The stylesheet imports `Golos Text` and `IBM Plex Mono` from `https://fonts.googleapis.com` when online, falling back to local `Inter`, `system-ui`, and `ui-monospace` stacks when offline. No account, API key, or external server is required.
+The stylesheet imports `Golos Text` and `JetBrains Mono` from `https://fonts.googleapis.com` when online, falling back to local `Inter`, `system-ui`, and `ui-monospace` stacks when offline. No account, API key, or external server is required.

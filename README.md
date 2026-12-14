@@ -1,6 +1,6 @@
 # Claudyan (`bb-plugin-claudyan`)
 
-A monochrome 4px-grid light and dark theme plugin for [BB](https://getbb.app) with `Golos Text`, `IBM Plex Mono`, coloured provider icons, and matching light/dark code themes.
+A monochrome 4px-grid light and dark theme plugin for [BB](https://getbb.app) with `Golos Text`, `JetBrains Mono`, coloured provider icons, and matching light/dark code themes.
 
 ## Preview
 
