@@ -1037,21 +1037,33 @@ button[aria-label="Scroll to latest event"] [data-icon-root] {
    edge. The sticky footer itself is transparent; the canvas colour is
    painted only from the field down (hard stop hidden under the opaque
    field, not a gradient fade), plus the bottom padding. */
-[data-scroll-footer] [data-overflow-fade] {
+:root,
+[data-thread-window] {
+  --cc-composer-surface: var(--background);
+}
+[data-surface-tone="sidebar"],
+[data-thread-window][data-surface-tone="sidebar"] {
+  --cc-composer-surface: var(--sidebar);
+}
+:is([data-scroll-footer], [data-thread-window] .sticky.bottom-0) [data-overflow-fade] {
   display: none;
 }
-[data-scroll-footer] > .bg-background {
+:is([data-scroll-footer], [data-thread-window] .sticky.bottom-0) > :is(.bg-background, .bg-sidebar) {
   background: transparent;
 }
-[data-scroll-footer] [data-follow-up-composer-anchor] {
-  background: linear-gradient(transparent 24px, var(--background) 24px);
+:is([data-scroll-footer], [data-thread-window] .sticky.bottom-0) [data-follow-up-composer-anchor] {
+  margin-inline: -9px;
+  padding-inline: 9px;
+  background: linear-gradient(transparent 24px, var(--cc-composer-surface) 24px);
 }
 /* 8px under the composer's footer row, not the app's 16: the row is L
    (32) like the rail and sidebar footer buttons, which sit 8px above the
    window edge — same bottom inset puts all three on one line. [S5] */
-[data-scroll-footer] .chat-prompt-box {
+[data-scroll-footer] .chat-prompt-box,
+[data-thread-window] :is([data-scroll-footer], .sticky.bottom-0) > div > div:has(> [data-promptbox-shell]) {
+  padding-top: 0;
   padding-bottom: 8px;
-  background: linear-gradient(to top, var(--background) 8px, transparent 8px);
+  background: linear-gradient(to top, var(--cc-composer-surface) 8px, transparent 8px);
 }
 /* the field [S4][S7] */
 form[data-promptbox] {
@@ -1066,11 +1078,11 @@ form[data-promptbox] {
   margin-inline: -9px;
   width: calc(100% + 18px);
 }
-/* THREAD CONTEXT BANNER ("Uncommitted · N files | Merge base main"):
-   flush with the follow-up composer (-9px outset), 16px outer radius,
-   44px inner bar (46px total), 14px text, and evenly inset 32px hover
-   pills with concentric 10px radius (16 - 6) [S1][S2][S4][S5][S6] */
-[data-promptbox-shell]:has([data-follow-up-composer]) section[aria-label="Thread context before sending"] {
+/* THREAD CONTEXT BANNER ("Uncommitted · N files | Merge base main",
+   "Forked from ..."): flush with the follow-up composer (-9px outset),
+   16px outer radius, 44px inner bar (46px total), 14px text, and evenly
+   inset 32px pills with concentric 10px radius (16 - 6) [S1][S2][S4][S5][S6] */
+[data-promptbox-shell]:has([data-follow-up-composer]) section[aria-label]:not([aria-label="Queued messages"]) {
   margin-inline: -9px;
   width: calc(100% + 18px);
 }
@@ -1086,18 +1098,32 @@ section[aria-label="Thread context before sending"] > div:first-child {
   gap: 6px;
   font-size: var(--text-sm);
 }
-section[aria-label="Thread context before sending"] > div:first-child button[aria-expanded]:not([role="combobox"]) {
+section[aria-label="Thread context before sending"] > div:first-child :is(
+  button[aria-expanded]:not([role="combobox"]),
+  div:not(.ml-auto):not([data-bb-plugin-root]):not(:has(button))
+) {
   min-height: var(--cc-l);
-  padding: 0 8px 0 10px;
+  padding: 0 10px;
   border-radius: 10px;
   gap: 8px;
   font-size: var(--text-sm);
   color: var(--foreground);
 }
-section[aria-label="Thread context before sending"] > div:first-child button[aria-expanded]:not([role="combobox"]) > [data-icon-root] {
+section[aria-label="Thread context before sending"] > div:first-child :is(
+  button[aria-expanded]:not([role="combobox"]),
+  div:not(.ml-auto):not([data-bb-plugin-root]):not(:has(button))
+) > [data-icon-root] {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
   color: var(--cc-icon);
+}
+section[aria-label="Thread context before sending"] > div:first-child button[aria-expanded]:not([role="combobox"]) > span.ml-auto {
+  width: auto;
+  margin-right: 0;
+}
+section[aria-label="Thread context before sending"] > div:first-child button[aria-expanded]:not([role="combobox"]) > span.ml-auto [data-icon-root] {
+  width: 14px;
+  height: 14px;
 }
 section[aria-label="Thread context before sending"] > div:first-child div.ml-auto {
   min-height: var(--cc-l);
@@ -1109,18 +1135,22 @@ section[aria-label="Thread context before sending"] > div:first-child div.ml-aut
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
-section[aria-label="Thread context before sending"] > div:first-child button[role="combobox"] {
+section[aria-label="Thread context before sending"] > div:first-child div.ml-auto button {
   height: var(--cc-l);
+  min-height: var(--cc-l);
   margin-inline: 0;
-  padding-inline: 8px;
+  padding-inline: 10px;
   border-radius: 10px;
   gap: 6px;
   font-size: var(--text-sm);
   color: var(--foreground);
 }
-section[aria-label="Thread context before sending"] > div:first-child button[role="combobox"] [data-icon-root] {
-  width: var(--cc-icon-s);
-  height: var(--cc-icon-s);
+section[aria-label="Thread context before sending"] > div:first-child div.ml-auto button [data-icon-root] {
+  width: 14px;
+  height: 14px;
+}
+section[aria-label="Thread context before sending"] > .border-t {
+  border-color: var(--border-hairline);
 }
 /* QUEUE DRAWER (queued follow-ups, tucked under the composer's top edge).
    It belongs to the composer, so it takes the composer's geometry: same
@@ -1226,6 +1256,8 @@ li[data-queued-message-inline-editor] [data-app-composer] > * {
   margin-block: 0; /* app: 8 around an empty slot above the field */
 }
 li[data-queued-message-inline-editor] [data-follow-up-composer-anchor] {
+  margin-inline: 0;
+  padding-inline: 0;
   background: none;
 }
 li[data-queued-message-inline-editor] [data-composer-box] {
