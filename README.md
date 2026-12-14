@@ -5,7 +5,7 @@ A monochrome 4px-grid light and dark theme plugin for [BB](https://getbb.app) wi
 ## Install
 
 ```sh
-bb plugin install https://github.com/vlasmn/bb-plugin-claudyan
+bb plugin install https://github.com/evlaso/bb-plugin-claudyan
 ```
 
 Or install from a local checkout:
