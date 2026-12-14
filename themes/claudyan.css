@@ -1421,8 +1421,13 @@ button[aria-label="New thread in this environment"] {
 [data-radix-menu-content] {
   padding: 4px;
 }
+/* Model picker rows omit role="option" when a provider has <= 5 models
+   (no Search combobox, e.g. Grok) or inside the "More models" submenu;
+   branch picker rows use [data-branch-picker-row] without role="option". */
 [data-radix-menu-content] [role^="menuitem"],
 [data-radix-popper-content-wrapper] [role="option"],
+[data-radix-popper-content-wrapper] > [role="dialog"] button:not([role]):has(> span.truncate + span > [data-icon="Check"]),
+[data-radix-popper-content-wrapper] > [role="dialog"] button[data-branch-picker-row],
 [data-radix-select-content] [role="option"] {
   min-height: var(--cc-l);
   border-radius: 8px;
@@ -1431,7 +1436,9 @@ button[aria-label="New thread in this environment"] {
   font-size: var(--text-sm);
 }
 [data-radix-menu-content] [role^="menuitem"] > [data-icon-root],
-[data-radix-popper-content-wrapper] [role="option"] [data-icon-root] {
+[data-radix-popper-content-wrapper] [role="option"] [data-icon-root],
+[data-radix-popper-content-wrapper] > [role="dialog"] button:not([role]):has(> span.truncate + span > [data-icon="Check"]) [data-icon-root],
+[data-radix-popper-content-wrapper] > [role="dialog"] button[data-branch-picker-row] [data-icon-root] {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
@@ -1541,8 +1548,10 @@ button[aria-label="New thread in this environment"] {
 [data-radix-popper-content-wrapper] > [role="dialog"] [role="group"] > button[aria-pressed="true"] {
   background: var(--state-active);
 }
-/* "More models" is a submenu row: same row, chevron at the far right */
-[data-radix-popper-content-wrapper] > [role="dialog"] [role="listbox"] > button[aria-haspopup="menu"] {
+/* "More models" is a submenu row: same row, chevron at the far right.
+   Match both [role="listbox"] (searchable) and .overflow-y-auto (<= 5 models). */
+[data-radix-popper-content-wrapper] > [role="dialog"] [role="listbox"] > button[aria-haspopup="menu"],
+[data-radix-popper-content-wrapper] > [role="dialog"] .overflow-y-auto > button[aria-haspopup="menu"] {
   min-height: var(--cc-l);
   padding-inline: 8px;
   border-radius: 8px;
@@ -1550,12 +1559,15 @@ button[aria-label="New thread in this environment"] {
   font-size: var(--text-sm);
   color: var(--foreground);
 }
-[data-radix-popper-content-wrapper] > [role="dialog"] [role="listbox"] > button[aria-haspopup="menu"] > [data-icon-root] {
+[data-radix-popper-content-wrapper] > [role="dialog"] [role="listbox"] > button[aria-haspopup="menu"] > [data-icon-root],
+[data-radix-popper-content-wrapper] > [role="dialog"] .overflow-y-auto > button[aria-haspopup="menu"] > [data-icon-root] {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
   color: var(--muted-foreground);
 }
-[data-radix-popper-content-wrapper] [role="option"] [data-icon="Check"] {
+[data-radix-popper-content-wrapper] [role="option"] [data-icon="Check"],
+[data-radix-popper-content-wrapper] > [role="dialog"] button:not([role]):has(> span.truncate + span > [data-icon="Check"]) [data-icon="Check"],
+[data-radix-popper-content-wrapper] > [role="dialog"] button[data-branch-picker-row]:not([role]) [data-icon="Check"] {
   color: var(--foreground);
 }
 /* reasoning: a segmented control (S pills in a track) under its caption */
