@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-claudyan",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "Style BB with a 4px-grid light and dark theme, Golos Text, IBM Plex Mono, coloured provider icons, and matching code themes.",
   "keywords": [
@@ -46,8 +46,8 @@
   "bbMarketplace": {
     "category": "themes-and-appearance",
     "screenshots": [
-      "./screenshots/home-dark.jpg",
-      "./screenshots/home-light.jpg"
+      "./screenshots/workspace-dark.jpg",
+      "./screenshots/workspace-light.jpg"
     ]
   },
   "devDependencies": {
