@@ -1,0 +1,63 @@
+{
+  "name": "bb-plugin-claudyan",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Style BB with a 4px-grid light and dark theme, Golos Text, IBM Plex Mono, coloured provider icons, and matching code themes.",
+  "keywords": [
+    "bb-plugin",
+    "theme",
+    "light-dark",
+    "monochrome",
+    "minimal"
+  ],
+  "files": [
+    "dist",
+    "themes",
+    "screenshots",
+    "server.ts",
+    "PLUGIN_OVERVIEW.md",
+    "README.md",
+    "package.json"
+  ],
+  "engines": {
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
+  },
+  "bb": {
+    "name": "Claudyan",
+    "description": "Style BB with a 4px-grid light and dark theme, Golos Text, IBM Plex Mono, coloured provider icons, and matching code themes.",
+    "branding": {
+      "icon": "Palette"
+    },
+    "server": "./server.ts",
+    "themes": [
+      {
+        "id": "claudyan",
+        "name": "Claudyan",
+        "description": "Monochrome 4px-grid light and dark palette with Golos Text, IBM Plex Mono, and coloured provider logos.",
+        "css": "./themes/claudyan.css",
+        "codeTheme": {
+          "dark": "./themes/pierre-dark.json",
+          "light": "./themes/pierre-light.json"
+        }
+      }
+    ]
+  },
+  "bbMarketplace": {
+    "category": "themes-and-appearance",
+    "screenshots": [
+      "./screenshots/home-dark.jpg",
+      "./screenshots/home-light.jpg"
+    ]
+  },
+  "devDependencies": {
+    "@get-bb/plugin-sdk": "0.6.255",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "better-sqlite3": "^13.0.3",
+    "hono": "^4.11.9",
+    "typescript": "^5.7.0",
+    "zod": "^4.6.5"
+  }
+}
