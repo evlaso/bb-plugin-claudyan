@@ -284,10 +284,28 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* [S3] one stroke for every Hugeicons glyph, at any icon size */
-svg[data-icon] [stroke-width] {
+/* [S3] one 1.6px stroke for every Hugeicons glyph and inline UI icon */
+svg[data-icon] :is(path, circle, rect, line, polyline, polygon, ellipse):not([stroke="none"]),
+svg[stroke="currentColor"]:not([data-icon]) :is(path, circle, rect, line, polyline, polygon, ellipse):not([stroke="none"]) {
   stroke-width: var(--cc-stroke);
   vector-effect: non-scaling-stroke;
+}
+/* plugin-supplied masked line SVGs ship with baked stroke-width="1.5" (~1px at 16px);
+   override their mask with stroke-width="2.4" (exact 1.6px at 16px) so they match */
+span[data-icon="push-notifications/ringing"] {
+  --cc-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 18C15.5 19.933 13.933 21.5 12 21.5C10.067 21.5 8.5 19.933 8.5 18'/%3E%3Cpath d='M19.2311 18H4.76887C3.79195 18 3 17.208 3 16.2311C3 15.762 3.18636 15.3121 3.51809 14.9803L4.12132 14.3771C4.68393 13.8145 5 13.0514 5 12.2558V9.5C5 5.63401 8.13401 2.5 12 2.5C15.866 2.5 19 5.634 19 9.5V12.2558C19 13.0514 19.3161 13.8145 19.8787 14.3771L20.4819 14.9803C20.8136 15.3121 21 15.762 21 16.2311C21 17.208 20.208 18 19.2311 18Z'/%3E%3Cpath d='M22.5 7.5C22.5 5.6 21.9 3.9 20.8 2.5'/%3E%3Cpath d='M3.2 2.5C2.1 3.9 1.5 5.6 1.5 7.5'/%3E%3C/svg%3E");
+  mask-image: var(--cc-m) !important;
+  -webkit-mask-image: var(--cc-m) !important;
+}
+span[data-icon="push-notifications/off"] {
+  --cc-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.5 18C15.5 19.933 13.933 21.5 12 21.5C10.067 21.5 8.5 19.933 8.5 18'/%3E%3Cpath d='M2 2L22 22'/%3E%3Cpath d='M21 16.2311C21 15.762 20.8136 15.3121 20.4819 14.9803L19.8787 14.3771C19.3161 13.8145 19 13.0514 19 12.2558V9.5C19 5.634 15.866 2.5 12 2.5C10.4497 2.5 9.01706 3.00399 7.85707 3.85707M4.76887 18C3.79195 18 3 17.208 3 16.2311C3 15.762 3.18636 15.3121 3.51809 14.9803L4.12132 14.3771C4.68393 13.8145 5 13.0514 5 12.2558V9.5C5 8.20839 5.34981 6.99849 5.95987 5.95987L18 18H4.76887Z'/%3E%3C/svg%3E");
+  mask-image: var(--cc-m) !important;
+  -webkit-mask-image: var(--cc-m) !important;
+}
+span[data-icon="storage-retention/database-restore"] {
+  --cc-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cellipse cx='11' cy='5' rx='8' ry='3'/%3E%3Cpath d='M6 10.8418C6.60158 11.0226 7.27434 11.1716 8 11.2817'/%3E%3Cpath d='M6 17.8418C6.60158 18.0226 7.27434 18.1716 8 18.2817'/%3E%3Cpath d='M19.842 13L20.4127 15.3449L19.4647 14.7618C18.7894 14.2569 17.9501 13.9576 17.0404 13.9576C14.809 13.9576 13 15.7579 13 17.9788C13 20.1996 14.809 22 17.0404 22C18.9951 22 20.6256 20.6185 21 18.783'/%3E%3Cpath d='M19 5V10M3 5V19C3 20.6569 6.58172 22 11 22C11.0849 22 11.1694 21.9995 11.2537 21.9985'/%3E%3Cpath d='M3 12C3 13.616 6.40729 14.9336 10.6748 14.9976'/%3E%3C/svg%3E");
+  mask-image: var(--cc-m) !important;
+  -webkit-mask-image: var(--cc-m) !important;
 }
 
 /* restore pointer cursor on everything you can activate. Tailwind v4 */
