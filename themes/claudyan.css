@@ -907,6 +907,19 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
   top: calc(6px + env(safe-area-inset-top));
   right: 8px;
 }
+/* Empty New thread / Home screen: optically center the standalone composer
+   when no homepage sections or mobile recents sit beside it. */
+div.min-h-0.flex-1.overflow-y-auto > div:has(> [data-testid="root-compose-compact-home"] > [data-testid="root-compose-compact-composer"]:only-child) {
+  display: flex;
+  min-height: 100%;
+}
+[data-testid="root-compose-compact-home"]:has(> [data-testid="root-compose-compact-composer"]:only-child) {
+  padding-top: 56px;
+  padding-bottom: clamp(48px, 12vh, 120px);
+}
+[data-testid="root-compose-compact-home"] > [data-testid="root-compose-compact-composer"]:only-child {
+  margin-block: auto;
+}
 /* Outlined split control "[app | ˅]": hairline r8 box. The halves are wider */
 [data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]) {
   position: relative;
