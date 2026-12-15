@@ -1,14 +1,19 @@
 {
   "name": "bb-plugin-claudyan",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "type": "module",
-  "description": "Style BB with a 4px-grid light and dark theme, Golos Text, JetBrains Mono, coloured provider icons, and matching code themes.",
+  "description": "Redesign BB with a calm light and dark monochrome UI: centered new thread, unified controls, full-bleed diffs, and matching code themes.",
   "keywords": [
     "bb-plugin",
     "theme",
     "light-dark",
+    "dark-mode",
+    "light-mode",
     "monochrome",
-    "minimal"
+    "minimal",
+    "clean-ui",
+    "typography",
+    "code-theme"
   ],
   "files": [
     "dist",
@@ -25,7 +30,7 @@
   },
   "bb": {
     "name": "Claudyan",
-    "description": "Style BB with a 4px-grid light and dark theme, Golos Text, JetBrains Mono, coloured provider icons, and matching code themes.",
+    "description": "Redesign BB with a calm light and dark monochrome UI: centered new thread, unified controls, full-bleed diffs, and matching code themes.",
     "branding": {
       "icon": "Palette"
     },
@@ -34,7 +39,7 @@
       {
         "id": "claudyan",
         "name": "Claudyan",
-        "description": "Monochrome 4px-grid light and dark palette with Golos Text, JetBrains Mono, and coloured provider logos.",
+        "description": "Calm light and dark monochrome UI with Golos Text, JetBrains Mono, coloured provider logos, and matching code themes.",
         "css": "./themes/claudyan.css",
         "codeTheme": {
           "dark": "./themes/pierre-dark.json",
@@ -47,7 +52,8 @@
     "category": "themes-and-appearance",
     "screenshots": [
       "./screenshots/workspace-dark.jpg",
-      "./screenshots/workspace-light.jpg"
+      "./screenshots/workspace-light.jpg",
+      "./screenshots/home-dark.jpg"
     ]
   },
   "devDependencies": {
