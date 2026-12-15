@@ -596,6 +596,212 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
 }
 
 /* ---------------------------------------------------------------------
+   5c. PROVIDER USAGE (inline card above the sidebar footer)
+   Crisp elevated 12px card matching Claudyan's surface & radius hierarchy,
+   concentric 6px 24px header pills with uniform 14px icons, 12px meta
+   typography (replacing cramped 10px text-2xs), delicate --cc-settings-sep
+   dividers, and clean 5px progress tracks with zero 1px sliver on 0% rows.
+   [S1][S4][S5][S6]
+   --------------------------------------------------------------------- */
+section:has([data-bb-plugin="bb--provider-usage"]) {
+  border-radius: 12px;
+  border-color: var(--border);
+  background: var(--canvas);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.dark section:has([data-bb-plugin="bb--provider-usage"]) {
+  background: color-mix(in oklab, var(--foreground) 3%, var(--sidebar));
+  box-shadow: none;
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] {
+  height: 36px;
+  padding: 0 6px;
+  gap: 2px;
+  border-bottom-color: var(--cc-settings-sep);
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] [role="tablist"] {
+  gap: 2px;
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button {
+  height: var(--cc-s);
+  border-radius: 6px;
+  font-size: var(--text-xs);
+  line-height: 16px;
+  transition: background-color 80ms ease, color 80ms ease;
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[role="tab"] {
+  min-width: var(--cc-s);
+  padding: 0 8px;
+  color: var(--subtle-foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[role="tab"]:has([data-provider-logo]) {
+  width: var(--cc-s);
+  padding: 0;
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[role="tab"] > span.text-2xs {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 16px;
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[role="tab"][aria-selected="true"] {
+  background: var(--cc-control-bg);
+  color: var(--foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[role="tab"][aria-selected="true"] > span {
+  opacity: 1;
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[role="tab"][aria-selected="false"]:hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-haspopup="menu"] {
+  padding: 0 6px;
+  font-size: var(--text-xs);
+  font-weight: 400;
+  color: var(--subtle-foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-haspopup="menu"]:hover,
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-haspopup="menu"][data-state="open"] {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-label="Reload provider usage"],
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-label="Collapse provider usage"] {
+  width: var(--cc-s);
+  padding: 0;
+  color: var(--subtle-foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-label="Reload provider usage"]:hover,
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-label="Collapse provider usage"]:hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-label="Reload provider usage"] [data-icon-root] {
+  width: 13px;
+  height: 13px;
+}
+[data-bb-plugin="bb--provider-usage"] [data-provider-usage-header] button[aria-label="Collapse provider usage"] [data-icon-root] {
+  width: 15px;
+  height: 15px;
+}
+/* body: 12px inset, 12px meta typography, crisp 8px/10px subgrid */
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] {
+  padding: 12px;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] > div:first-child.text-2xs {
+  margin-bottom: 10px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: var(--subtle-foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] > div.grid {
+  column-gap: 8px;
+  row-gap: 10px;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] > div.grid > div.border-t {
+  border-top-color: var(--cc-settings-sep);
+  padding-top: 10px;
+  row-gap: 4px;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] > div.grid > div.border-t:first-child {
+  padding-top: 0;
+}
+/* account header row: 14px logo, 12px medium name, subtle plan badge */
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > div:first-child {
+  height: 22px;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > div:first-child > span:first-child {
+  width: 14px;
+  height: 14px;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > div:first-child > h3 {
+  font-size: var(--text-xs);
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > div:first-child > span.rounded-sm {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: var(--cc-control-bg);
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--subtle-foreground);
+}
+/* usage rows: 24px row height, 12px text, 6px horizontal hover pill (concentric with 12px card) */
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded] {
+  position: relative;
+  isolation: isolate;
+  min-height: var(--cc-s);
+  border-radius: 6px;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded]::before {
+  content: "";
+  position: absolute;
+  inset: 0 -6px;
+  border-radius: 6px;
+  background: transparent;
+  pointer-events: none;
+  z-index: -1;
+  transition: background-color 80ms ease;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded]:hover::before {
+  background: var(--state-hover);
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded] > span.grid-cols-subgrid {
+  height: var(--cc-s);
+  font-size: var(--text-xs);
+  line-height: 16px;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded] > span.grid-cols-subgrid > span:first-child {
+  max-width: 92px;
+  color: var(--muted-foreground);
+}
+/* 5px pill track; min 5px dot on non-zero rows, hidden sliver on 0% rows */
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded] span.rounded-full.bg-sidebar-border {
+  height: 5px;
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded] span.rounded-full.bg-sidebar-border > span {
+  background: color-mix(in oklab, var(--foreground) 78%, transparent);
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded]:not([aria-label*=": 0% used"]) span.rounded-full.bg-sidebar-border > span {
+  min-width: 5px;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded][aria-label*=": 0% used"] span.rounded-full.bg-sidebar-border > span {
+  opacity: 0;
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded] > span.grid-cols-subgrid > span:nth-child(3) {
+  font-weight: 500;
+  color: var(--foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded][aria-label*=": 0% used"] > span.grid-cols-subgrid > span:nth-child(3) {
+  font-weight: 400;
+  color: var(--subtle-foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded] > span.grid-cols-subgrid > span:nth-child(4) {
+  min-width: 38px;
+  color: var(--subtle-foreground);
+}
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > button[aria-expanded] > span.col-span-full:not(.grid-cols-subgrid) {
+  padding-bottom: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--subtle-foreground);
+}
+/* provider error note */
+[data-bb-plugin="bb--provider-usage"] [role="tabpanel"] section > p.text-2xs {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--subtle-foreground);
+}
+
+/* ---------------------------------------------------------------------
    6. RESIZE SEAMS [S8]
    One 2px blue line (integer CSS px, no transforms → snapped, never
    blurred), laid over the 1px grey seam plus one px to its right, full
@@ -1154,12 +1360,6 @@ button.underline,
 [data-message-column] [data-markdown-preview] :is(h1, h2, h3, h4, h5, h6) + :is(div:has(> pre.bb-code-highlight), div[data-wide-block]:has(table), div:has(> table), blockquote) {
   margin-top: 10px;
 }
-[data-message-column] [data-markdown-preview] > :first-child {
-  margin-top: 0;
-}
-[data-message-column] [data-markdown-preview] > :last-child {
-  margin-bottom: 0;
-}
 /* blockquotes & nested blockquotes */
 [data-message-column] [data-markdown-preview] blockquote {
   margin-block: 16px;
@@ -1182,13 +1382,13 @@ button.underline,
   border: 0;
   border-top: 1px solid var(--cc-settings-sep);
 }
-/* inline code: soft rounded pill that never pushes prose lines apart */
+/* inline code: tight soft pill that never pushes prose lines apart */
 [data-message-column] [data-markdown-preview] code:not(pre code) {
   font-size: 0.84em;
   font-weight: 400;
   line-height: 1;
-  padding: 2px 5px;
-  border-radius: 5px; /* text-level, not a control (exception E3) */
+  padding: 0 3.5px;
+  border-radius: 4px; /* text-level, not a control (exception E3) */
   background: color-mix(in oklab, var(--foreground) 6%, transparent);
   color: color-mix(in oklab, var(--foreground) 92%, transparent);
   box-decoration-break: clone;
@@ -1310,6 +1510,15 @@ button.underline,
   line-height: 1.55;
   color: var(--muted-foreground);
 }
+/* trim outer block margins at top/bottom of every markdown container */
+[data-message-column] [data-markdown-preview] > :first-child,
+[data-message-column] [data-markdown-preview] > :is(div:has(> pre.bb-code-highlight), div:has(> table), div[data-wide-block]:has(table)):first-child {
+  margin-top: 0;
+}
+[data-message-column] [data-markdown-preview] > :last-child,
+[data-message-column] [data-markdown-preview] > :is(div:has(> pre.bb-code-highlight), div:has(> table), div[data-wide-block]:has(table)):last-child {
+  margin-bottom: 0;
+}
 [data-message-column] [data-markdown-preview] a [data-icon-root] {
   color: var(--subtle-foreground);
   opacity: 0.75;
@@ -1368,7 +1577,7 @@ button.underline,
   font-size: 15px;
   line-height: 1.5;
 }
-[data-message-column]:not([data-message-column="assistant"]) [data-markdown-preview] p {
+[data-message-column]:not([data-message-column="assistant"]) [data-markdown-preview] p:not(:last-child) {
   margin-bottom: 10px;
 }
 /* user-bubble image attachments: natural aspect ratio (no object-cover
