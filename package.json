@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-claudyan",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "type": "module",
   "description": "Style BB with a 4px-grid light and dark theme, Golos Text, JetBrains Mono, coloured provider icons, and matching code themes.",
   "keywords": [

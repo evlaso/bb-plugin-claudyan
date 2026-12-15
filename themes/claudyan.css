@@ -1,54 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap");
 
-/* =====================================================================
-   claude-code — bb theme, rebuilt against the measured DOM (2026-12)
-   ---------------------------------------------------------------------
-   SPEC. Every rule below cites one of these lines as [S#].
-   All sizes in CSS px. The user's display runs at 1.25 dppx, so sizes
-   are multiples of 4 (4px = 5 device px) unless noted.
+/* claude-code — bb theme, rebuilt against the measured DOM (2026-12) */
 
-   [S1] CONTROL HEIGHTS (two only)
-        L = 32  chrome icon buttons (rail, sidebar header/footer, page
-                header, right-panel chrome, composer), text triggers
-                (model, Default, Full Access, project), form controls,
-                list rows (sidebar rows, menu items, settings nav).
-        S = 24  buttons nested inside a row or a line of text (thread-row
-                Archive/…, section-label actions, message actions,
-                inline detail-row actions). Inset 4px from the row edge.
-   [S2] ICON SIZES (tied to the box)
-        20 in icon-only L buttons;  16 in S buttons, rows, menu items and
-        text triggers;  12 only for inline chevrons in text.
-        Provider/plugin logos (mask-image) are never resized or recoloured.
-   [S3] STROKE  1.6px rendered (= 2 device px), non-scaling, for every
-        Hugeicons glyph (svg[data-icon]). Colour: --icon for all neutral
-        chrome icons, whatever their state (state = background only).
-   [S4] RADII   6 = S buttons · 8 = L controls, rows, menu items, tooltips
-                12 = menus, popovers, cards, bubbles (= 8 + 4 padding)
-                16 = composer field · full = switches, avatars, the
-                scroll-to-latest button, context ring.
-                Split buttons: outer corners 8, inner seam 0.
-   [S5] SPACING 4px grid. Rail padding 8 (rail = 8+32+8 = 48), rail gap 4,
-                sidebar header/footer inset 8, menu padding 4, row gap 2.
-   [S6] TEXT    12 meta (text-xs) · 14 UI (text-sm) · 16 chat prose / 1.65.
-                Golos Text (UI, Cyrillic), JetBrains Mono (code, terminal).
-   [S7] ELEVATION  0 flat chrome · 1 composer (hairline + soft shadow)
-                · 2 menus/popovers (hairline + diffuse shadow) · tooltips
-                flat black.
-   [S8] COLOUR  Neutral monochrome. One accent: deeptalk blue (#0064f0
-                light / #0082ff dark) on the send button, the resize line
-                and the light-mode NEW divider. As in deeptalk's system
-                the accent turns GREEN on hover (#00dc00 light / #00c873
-                dark) and #00966e when pressed; text links take the same
-                green on hover. Working spinner amber.
-   [S9] MOTION  Minimal motion: no global transitions or modal/tooltip
-                animations, except smooth Cursor-style dropdown enter/exit
-                and the resize-line hover delay. Spinners keep spinning
-                (bb-motion-spin is an animation, untouched).
-   ===================================================================== */
-
-/* ---------------------------------------------------------------------
-   1. TOKENS — light
-   --------------------------------------------------------------------- */
+/* 1. TOKENS — light */
 :root,
 .light {
   /* anchors (sampled from claude.ai light) */
@@ -85,6 +39,9 @@
   --primary-foreground: #ffffff;
   --ring: #8a8a8a;
   --sidebar-ring: #8a8a8a;
+  /* nested-thread rail: darker than the selected plaque (#e1e1e1) so a
+     1px stroke stays visible, and the same on the bare sidebar */
+  --cc-thread-rail: #c4c4c4;
   --file-accent: var(--ink);
   --timeline-accent: #525252;
 
@@ -117,12 +74,13 @@
   --cc-control-active: rgba(0, 0, 0, 0.16);
   --cc-input-bg: #f3f3f3;          /* borderless filled inputs & textareas */
   --cc-input-hover: #ededed;
+  --cc-focus-glow: 0 0 0 2px color-mix(in oklab, var(--cc-send) 14%, transparent), 0 0 4px color-mix(in oklab, var(--cc-send) 22%, transparent);
   --cc-switch-off: #d4d4d4;
   --cc-switch-off-hover: #c4c4c4;
   --cc-switch-on: var(--cc-send);
   --cc-switch-on-hover: color-mix(in oklab, var(--cc-send) 88%, #000000);
   --cc-diff-bg: #f7f7f7;
-  --cc-code-bg: #f7f7f7;
+  --cc-code-bg: var(--canvas);
   --cc-code-border: rgba(0, 0, 0, 0.08);
   --cc-diff-add-tint: #16a34a;
   --cc-diff-add-emph: rgba(22, 163, 74, 0.16);
@@ -144,10 +102,7 @@
   --cc-resize: var(--cc-send);     /* [S8] resize line: the same blue */
   --cc-resize-delay: 0.5s;         /* hover time before the line shows */
   --cc-new: var(--cc-send);        /* "NEW" unread divider: the same blue on light */
-  /* provider logos: one colour per provider, the same everywhere a logo
-     is drawn. Brand colours where the brand has one (Claude, OpenAI,
-     Google); the others are monochrome brands, so their hues are simply
-     assigned to keep them apart. Grok stays in the text colour. */
+  /* provider logos: one colour per provider, the same everywhere a logo */
   --cc-prov-claude-code: #d97757;
   --cc-prov-codex: #10a37f;
   --cc-prov-acp-antigravity: #4285f4;
@@ -214,9 +169,7 @@
   --ansi-bg-fg-12: #fff; --ansi-bg-fg-13: #fff; --ansi-bg-fg-14: #fff; --ansi-bg-fg-15: #0a0a0a;
 }
 
-/* ---------------------------------------------------------------------
-   2. TOKENS — dark (sampled from claude.ai dark)
-   --------------------------------------------------------------------- */
+/* 2. TOKENS — dark (sampled from claude.ai dark) */
 .dark {
   --canvas: #191919;
   --ink: #ececec;
@@ -243,6 +196,8 @@
   --primary-foreground: #191919;
   --ring: #8a8a8a;
   --sidebar-ring: #8a8a8a;
+  /* lighter than the selected plaque (~#3c3c3c), same job as light */
+  --cc-thread-rail: #585858;
   --timeline-accent: #b5b5b5;
 
   --destructive: #d95c5c;
@@ -284,13 +239,14 @@
   --cc-control-active: #474747;
   --cc-input-bg: #252525;
   --cc-input-hover: #2b2b2b;
+  --cc-focus-glow: 0 0 0 2px color-mix(in oklab, var(--cc-send) 18%, transparent), 0 0 6px color-mix(in oklab, var(--cc-send) 26%, transparent);
   --cc-switch-off: #4a4a4a;
   --cc-switch-off-hover: #575757;
   --cc-switch-on: var(--cc-send);
   --cc-switch-on-hover: color-mix(in oklab, var(--cc-send) 86%, #ffffff);
   --cc-diff-bg: #202020;
-  --cc-code-bg: #141414;
-  --cc-code-border: rgba(255, 255, 255, 0.08);
+  --cc-code-bg: var(--canvas);
+  --cc-code-border: rgba(255, 255, 255, 0.10);
   --cc-diff-add-tint: #4ade80;
   --cc-diff-add-emph: rgba(74, 222, 128, 0.18);
   --cc-diff-add-bar: rgba(92, 196, 128, 0.58);
@@ -315,20 +271,14 @@
   --ansi-bg-fg-8: #fff; --ansi-bg-fg-9: #0a0a0a; --ansi-bg-fg-10: #0a0a0a; --ansi-bg-fg-11: #0a0a0a;
   --ansi-bg-fg-12: #0a0a0a; --ansi-bg-fg-13: #0a0a0a; --ansi-bg-fg-14: #0a0a0a; --ansi-bg-fg-15: #0a0a0a;
 
-  /* Repeat custom font stacks in .dark so BB's unlayered .dark token reset
-     cannot override --font-sans / --font-mono / --font-terminal. */
+  /* Repeat custom font stacks in .dark so BB's unlayered .dark token reset */
   --font-sans: "Golos Text", "Inter Variable", Inter, system-ui, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, "SF Mono", Menlo, monospace;
   --font-terminal: "JetBrainsMono Nerd Font Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
 }
 
-/* ---------------------------------------------------------------------
-   3. BASE
-   App utilities live in @layer utilities, so these unlayered rules win
-   without !important. !important is used only for [S9] and against the
-   app's own !important utilities (noted inline).
-   --------------------------------------------------------------------- */
+/* 3. BASE */
 body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -338,6 +288,23 @@ body {
 svg[data-icon] [stroke-width] {
   stroke-width: var(--cc-stroke);
   vector-effect: non-scaling-stroke;
+}
+
+/* restore pointer cursor on everything you can activate. Tailwind v4 */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role^="menuitem"]:not([aria-disabled="true"]):not([data-disabled]),
+[role="option"]:not([aria-disabled="true"]):not([data-disabled]),
+[role="tab"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]),
+[role="checkbox"]:not([aria-disabled="true"]),
+[role="radio"]:not([aria-disabled="true"]),
+[role="link"],
+a[href],
+summary,
+label[for],
+select:not(:disabled) {
+  cursor: pointer;
 }
 
 /* [S9] no global motion; dropdowns/popovers opt back in under section 11.
@@ -353,19 +320,14 @@ svg[data-icon] [stroke-width] {
   animation: none !important;
 }
 
-/* ---------------------------------------------------------------------
-   4. LEFT RAIL  (nav[data-testid=sidebar-navigation-rail])
-   Size comes from tokens: --bb-sidebar-control-size 32, icon 20,
-   rail padding 8 → rail 48 [S1][S2][S5].
-   --------------------------------------------------------------------- */
+/* 4. LEFT RAIL  (nav[data-testid=sidebar-navigation-rail]) */
 /* same surface as the thread list, separated by one hairline */
 nav[data-testid="sidebar-navigation-rail"],
 nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 {
   background: transparent;
   box-shadow: inset -1px 0 0 var(--border-seam);
 }
-/* collapsed to the rail: the panel's border-right is already the seam at
-   the rail's edge, so the rail's own hairline would double it (2px) */
+/* collapsed to the rail: the panel's border-right is already the seam at */
 [data-collapsible="rail"][data-state="collapsed"] nav[data-testid="sidebar-navigation-rail"],
 [data-collapsible="rail"][data-state="collapsed"] nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 {
   box-shadow: none;
@@ -378,10 +340,7 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   border-radius: 8px; /* [S4] */
   color: var(--cc-icon); /* [S3] inactive icons not paler */
 }
-/* bottom-left corner mirrors the top-left one: the settings button is 8px
-   from the window's bottom edge, as it is from the left edge and as the
-   sidebar toggle is from the top. The app adds 4px of margin above and
-   below it, which also stretched the sidebar footer row to 56. [S5] */
+/* bottom-left corner mirrors the top-left one: the settings button is 8px */
 nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   margin-block: 0;
 }
@@ -401,9 +360,7 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   height: var(--cc-icon-l);
 }
 
-/* ---------------------------------------------------------------------
-   5. SIDEBAR — header, rows, section labels, footer
-   --------------------------------------------------------------------- */
+/* 5. SIDEBAR — header, rows, section labels, footer */
 [data-testid$="sidebar-top-reserve-row"] {
   padding-inline: 8px; /* [S5] */
   gap: 4px;
@@ -419,9 +376,7 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   height: var(--cc-icon-l);
 }
 
-/* rows: height via --bb-sidebar-row-height (32) [S1]; radius 8 [S4].
-   Sub-thread rows hardcode h-7 (28px) in the app; unify them to the same
-   32px pill height on desktop/fine pointers while keeping coarse mobile h-9. */
+/* rows: height via --bb-sidebar-row-height (32) [S1]; radius 8 [S4]. */
 [data-sidebar-rename-row],
 [data-sidebar-header-slot] button,
 [data-sidebar="content"] a[class*="h-[var(--bb-sidebar-row-height)]"] {
@@ -432,17 +387,54 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
     height: var(--bb-sidebar-row-height);
   }
 }
+/* Nested-thread rail. The app's 70% hairline mixes into the plaque and */
+[data-bb-plugin="thread-list"] span.pointer-events-none.absolute.w-px.bg-border-hairline {
+  width: 0;
+  opacity: 1;
+  background: none;
+  box-sizing: content-box;
+  border-left: 1px solid var(--cc-thread-rail);
+}
 [data-sidebar-header-slot] button [data-icon-root],
 [data-sidebar="content"] a [data-icon-root] {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
   color: var(--cc-icon);
 }
-/* Settings sidebar nav: [data-sidebar="content"] already reserves the 10px
-   scrollbar gutter on the right (matching Threads' pl-2 pr-0 group), so drop
-   the extra px-2 right padding to align settings nav pills with thread rows. */
+/* Settings sidebar nav: [data-sidebar="content"] already reserves the 10px */
 [data-testid="settings-sidebar-body"] [data-sidebar="content"] > div {
   padding-right: 0;
+}
+/* Settings sidebar section labels ("Plugins", "Archived"): exactly the same */
+[data-testid="settings-sidebar-body"] [data-sidebar="content"] > div > div.mt-4 {
+  margin-top: 24px;
+}
+[data-testid="settings-sidebar-body"] [data-sidebar="content"] > div > div.mt-4 > div {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  color: var(--muted-foreground);
+}
+
+/* Top-list navigation (New thread / Search / Plugins / Skills / Automations): */
+[data-bb-plugin="navigation"] > [data-testid="sidebar-navigation-list"] + div.border-t {
+  border-top-color: transparent;
+}
+/* a row whose trailing action is hovered stays highlighted as a whole */
+[data-sidebar-navigation-item]:has(> .bb-sidebar-hover-actions:hover) > button:first-child {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+/* trailing "…" on nav rows: same 24px r6 box, 4px inset as thread rows */
+[data-sidebar-navigation-item] > .bb-sidebar-hover-actions > button {
+  width: var(--cc-s);
+  height: var(--cc-s);
+  margin: 0;
+  border-radius: 6px;
+}
+[data-sidebar-navigation-item] > .bb-sidebar-hover-actions > button [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
 }
 
 /* trailing slot = one 32 square, so the spinner and the action buttons
@@ -454,11 +446,7 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
 [data-sidebar-thread-trailing] > span > span {
   width: var(--cc-l);
 }
-/* nested row buttons: S = 24, inset 4 top/right/bottom [S1][S4].
-   Scope `right: 4px` to the `.absolute` trailing-actions overlay only —
-   disclosure chevrons inside `group-label` and `thread-row` also carry
-   `.bb-sidebar-hover-actions` while `position: relative` when expanded, so an
-   unscoped `right: 4px` shifted them 4px left and made them jump on collapse. */
+/* nested row buttons: S = 24, inset 4 top/right/bottom [S1][S4]. */
 .bb-sidebar-hover-actions.absolute {
   right: 4px;
 }
@@ -469,7 +457,15 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   width: var(--cc-s);
   height: var(--cc-s);
   border-radius: 6px;
-  color: var(--cc-icon);
+}
+/* every trailing sidebar action (archive, "…", "+", nav-row "…") rests in one */
+[data-sidebar-row-controls] button,
+[data-sidebar="group-label"] button,
+[data-sidebar-navigation-item] > .bb-sidebar-hover-actions > button {
+  color: var(--subtle-foreground);
+}
+:is([data-sidebar-row-controls] button, [data-sidebar="group-label"] button, [data-sidebar-navigation-item] > .bb-sidebar-hover-actions > button):is(:hover, [data-state="open"]) {
+  color: var(--foreground);
 }
 [data-sidebar-row-controls] button [data-icon-root] {
   width: var(--cc-icon-m);
@@ -491,28 +487,26 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   width: var(--cc-s);
   height: var(--cc-s);
   border-radius: 6px;
-  color: var(--cc-icon);
 }
 [data-sidebar="group-label"] button [data-icon-root] {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
-/* sidebar disclosure chevrons (section labels & parent thread rows):
-   one uniform 24×24 r6 box with a 14px subtle chevron everywhere, zero shift */
-[data-sidebar="group-label"] button[aria-expanded],
-[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded] {
+/* sidebar disclosure chevrons (section labels & parent thread rows): */
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]),
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) {
   width: var(--cc-s);
   height: var(--cc-s);
   margin: 0;
   border-radius: 6px;
   color: var(--subtle-foreground);
 }
-[data-sidebar="group-label"] button[aria-expanded]:hover,
-[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:hover {
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]):hover,
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]):hover {
   color: var(--foreground);
 }
-[data-sidebar="group-label"] button[aria-expanded] [data-icon-root],
-[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded] [data-icon-root] {
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]) [data-icon-root],
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) [data-icon-root] {
   width: 14px;
   height: 14px;
 }
@@ -531,13 +525,7 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   gap: 4px; /* [S5] */
 }
 
-/* ---------------------------------------------------------------------
-   5b. CUSTOMIZE FOOTER (inline editor above the sidebar footer)
-   One flat card (radius 12, padding 4) instead of a tinted box with a
-   darker band inside. Tiles are the footer's own buttons — L box, radius
-   8, icon 20 — on a raised chip; empty slots are the same 32 box, recessed,
-   no dashes. "Done" is an S button inset 4. [S1][S2][S4][S5]
-   --------------------------------------------------------------------- */
+/* 5b. CUSTOMIZE FOOTER (inline editor above the sidebar footer) */
 [data-testid="sidebar-footer-customize-inline"] {
   padding: 4px;
   border-radius: 12px;
@@ -595,14 +583,7 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   background: #4d4d4d;
 }
 
-/* ---------------------------------------------------------------------
-   5c. PROVIDER USAGE (inline card above the sidebar footer)
-   Crisp elevated 12px card matching Claudyan's surface & radius hierarchy,
-   concentric 6px 24px header pills with uniform 14px icons, 12px meta
-   typography (replacing cramped 10px text-2xs), delicate --cc-settings-sep
-   dividers, and clean 5px progress tracks with zero 1px sliver on 0% rows.
-   [S1][S4][S5][S6]
-   --------------------------------------------------------------------- */
+/* 5c. PROVIDER USAGE (inline card above the sidebar footer) */
 section:has([data-bb-plugin="bb--provider-usage"]) {
   border-radius: 12px;
   border-color: var(--border);
@@ -801,17 +782,8 @@ section:has([data-bb-plugin="bb--provider-usage"]) {
   color: var(--subtle-foreground);
 }
 
-/* ---------------------------------------------------------------------
-   6. RESIZE SEAMS [S8]
-   One 2px blue line (integer CSS px, no transforms → snapped, never
-   blurred), laid over the 1px grey seam plus one px to its right, full
-   window height. Shown after a deliberate hover (--cc-resize-delay) so it
-   does not flash when the pointer merely crosses the seam; shown at once
-   while dragging. This delay is the one exception to [S9].
-   --------------------------------------------------------------------- */
-/* left: the 12px handle starts 7px left of the panel edge, so the seam
-   is at +6. The handle stops above the footer row → the line is sized to
-   the window, not to the handle. */
+/* 6. RESIZE SEAMS [S8] */
+/* left: the 12px handle starts 7px left of the panel edge, so the seam */
 [data-testid$="-sidebar-resize-handle"]::before {
   left: 6px;
   width: 2px;
@@ -830,9 +802,7 @@ body.sidebar-resizing [data-testid$="-sidebar-resize-handle"]::before {
   background: var(--cc-resize);
   transition: none !important;
 }
-/* the thread-list column clips its children at its own bottom edge
-   (clip-path: inset(0 -6px 0 0)) — that is what cut the line above the
-   footer. Let the clip extend downward. */
+/* the thread-list column clips its children at its own bottom edge */
 [data-testid="nav-rail-sidebar-body"] {
   clip-path: inset(0 -6px -100vh 0);
 }
@@ -856,9 +826,7 @@ body.sidebar-resizing [data-testid$="-sidebar-resize-handle"]::before {
   background: var(--cc-resize);
   transition: none !important;
 }
-/* Drawn as a 1px border rather than a 1px background strip: at a fractional
-   display scale (1.25) a 1px fill expands to 2 device pixels on a percentage
-   split, whereas a 1px border snaps to one device pixel. */
+/* Drawn as a 1px border rather than a 1px background strip: at a fractional */
 #thread-detail-secondary-panel-handle > span:not([data-panel-resize-hit-target]) {
   width: 0;
   border-left: 1px solid var(--border-seam);
@@ -870,12 +838,8 @@ body.sidebar-resizing [data-testid$="-sidebar-resize-handle"]::before {
   background: none;
 }
 
-/* ---------------------------------------------------------------------
-   7. PAGE HEADER (thread top bar) — L buttons [S1][S2]
-   --------------------------------------------------------------------- */
-/* match horizontal header seam to vertical panel seams (100% --border-seam,
-   not 60% translucent), and size the inner row to 100% of the header content
-   box (43px above the 1px border) so controls never sit 1px low against it */
+/* 7. PAGE HEADER (thread top bar) — L buttons [S1][S2] */
+/* match horizontal header seam to vertical panel seams (100% --border-seam, */
 header:has(> [data-testid="app-page-header-content-row"]) {
   padding-right: 8px;
   border-bottom-color: var(--border-seam);
@@ -919,28 +883,28 @@ button[aria-label^="Hide right panel"] [data-icon-root] {
   width: var(--cc-icon-l);
   height: var(--cc-icon-l);
 }
-/* Home places the right-panel toggle at top 10px (desktop) / 6px (mobile)
-   for 28px/36px buttons; align our 32px button to the 44px chrome row
-   (6px top, 8px right) matching the thread header and all 4 corners [S5] */
+/* Home places the right-panel toggle at top 10px (desktop) / 6px (mobile) */
 div.fixed:has(> button[aria-label^="Show right panel"]),
 div.fixed:has(> button[aria-label^="Hide right panel"]) {
   top: calc(6px + env(safe-area-inset-top));
   right: 8px;
 }
-/* Borderless divided split control "[app | ˅]":
-   clean transparent at rest (no outer box), hovering either half fills the
-   whole 52×32 rounded-8 pill with --state-hover, draws a crisp 1px vertical
-   divider (inset box-shadow, zero shift), and deepens the active half. [S1][S4] */
+/* Outlined split control "[app | ˅]": hairline r8 box. The halves are wider */
 [data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]) {
+  position: relative;
   height: var(--cc-l);
   gap: 0;
   border-radius: 8px;
   overflow: hidden;
-  transition: background-color 80ms ease;
 }
-[data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]):hover,
-[data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]):has(button[aria-label="Choose another app to open folder"][data-state="open"]) {
-  background: var(--state-hover);
+[data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"])::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 1px solid var(--border);
+  border-radius: inherit;
+  pointer-events: none;
 }
 [data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]) > span {
   height: 100%;
@@ -956,43 +920,38 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
   transition: background-color 80ms ease, color 80ms ease;
 }
 [data-testid="app-page-header-content-row"] button[aria-label^="Open folder in"] {
-  width: var(--cc-l);
-  min-width: var(--cc-l);
+  width: 36px;
+  min-width: 36px;
   color: var(--cc-icon);
 }
 [data-testid="app-page-header-content-row"] button[aria-label="Choose another app to open folder"] {
-  width: 20px;
-  min-width: 20px;
+  width: 28px;
+  min-width: 28px;
   color: var(--subtle-foreground);
-}
-[data-testid="app-page-header-content-row"] button[aria-label="Choose another app to open folder"] [data-icon-root] {
-  width: 12px;
-  height: 12px;
+  box-shadow: none;
 }
 [data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]):hover button[aria-label="Choose another app to open folder"],
-[data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]):has(button[aria-label="Choose another app to open folder"][data-state="open"]) button[aria-label="Choose another app to open folder"] {
-  box-shadow: inset 1px 0 0 color-mix(in oklab, var(--foreground) 12%, transparent);
+[data-testid="app-page-header-content-row"] button[aria-label="Choose another app to open folder"][data-state="open"] {
+  box-shadow: inset 1px 0 0 var(--border);
+}
+[data-testid="app-page-header-content-row"] button[aria-label="Choose another app to open folder"] [data-icon-root] {
+  width: 14px;
+  height: 14px;
 }
 [data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]) button[aria-label^="Open folder in"]:hover,
 [data-testid="app-page-header-content-row"] div:has(> button[aria-label^="Open folder in"]) button[aria-label="Choose another app to open folder"]:is(:hover, [data-state="open"]) {
   background: var(--state-hover);
   color: var(--foreground);
 }
-/* app icons (Cursor, Zed, Antigravity, etc.) carry built-in squircle padding,
-   so 24px inside the borderless 32px button matches the exact optical weight
-   of the 20px chrome stroke icons right next to it [S2] */
+/* app icons (Cursor, Zed, Antigravity, etc.) carry built-in squircle padding, */
 [data-testid="app-page-header-content-row"] button[aria-label^="Open folder in"] img {
   width: 24px;
   height: 24px;
   border-radius: 6px;
 }
 
-/* ---------------------------------------------------------------------
-   8. RIGHT PANEL
-   --------------------------------------------------------------------- */
-/* continue the center header's 1px bottom seam cleanly across the right
-   panel top bar at the exact same border-box bottom edge and seam color,
-   with consistent 8px edge/seam insets matching every corner of the app */
+/* 8. RIGHT PANEL */
+/* continue the center header's 1px bottom seam cleanly across the right */
 [data-testid="thread-secondary-panel-top-chrome"] {
   padding-inline: 8px;
   border-bottom: 1px solid var(--border-seam);
@@ -1013,16 +972,11 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
   width: var(--cc-icon-l);
   height: var(--cc-icon-l);
 }
-/* the tab strip keeps two scroll arrows collapsed to width 0 until the
-   tabs overflow: the L min-width above must not inflate them (that pushed
-   the tabs 36px apart) */
+/* the tab strip keeps two scroll arrows collapsed to width 0 until the */
 [data-testid="thread-secondary-panel-top-chrome"] button[aria-hidden="true"] {
   min-width: 0;
 }
-/* a tab with a label is a row, like a sidebar thread row: 14 text in the
-   foreground colour, 16 icon, 8 padding and gap; selected = state-active,
-   r8 (from the app + the rule above). Icon-only pills stay L icon buttons.
-   [S1][S2][S4][S6] */
+/* a tab with a label is a row, like a sidebar thread row: 14 text in the */
 [data-testid="thread-secondary-panel-top-chrome"] [data-tab-pill]:has(span.truncate) {
   font-size: var(--text-sm);
   color: var(--foreground);
@@ -1059,10 +1013,7 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
-/* mobile tab pager: on touch (< 48rem, pointer: coarse), BB positions the
-   leading icon absolutely (out of flow) and always shows the close button on
-   the active tab. Reserve 32px on the left so neither overlaps the label,
-   and keep the close hit area 32x32 centred on x=16 (same axis as the icon). */
+/* mobile tab pager: on touch (< 48rem, pointer: coarse), BB positions the */
 @media not all and (width >= 48rem) {
   @media (pointer: coarse) {
     [data-testid="thread-secondary-panel-top-chrome"] [data-testid="mobile-panel-tab-pager"] [data-tab-pill]:has(span.truncate):has(button[data-tab-pill-close]) > button:first-child {
@@ -1086,10 +1037,7 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
   }
 }
 
-/* NEW TAB (launcher in the right panel): the same list system as menus and
-   the sidebar — L search field, 12/500 captions, rows 32 / 14 / r8 with 16
-   icons on one column (8) and text on one column (32); the search glyph
-   and its text sit on the same two columns. [S1][S2][S4][S5][S6] */
+/* NEW TAB (launcher in the right panel): the same list system as menus and */
 #thread-detail-secondary-panel [data-panel-new-tab-page] {
   padding: 12px 16px 16px;
 }
@@ -1182,14 +1130,7 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
   height: var(--cc-icon-m);
 }
 
-/* ---------------------------------------------------------------------
-   9. TIMELINE — Claude-style editorial reading rhythm [S6][S8]
-   16px / 1.52 assistant prose, compact stepped headings (21/19/17/16)
-   with strong top-vs-bottom proximity, clear list-item separation (10px),
-   nested list & task-list markers, borderless horizontal-rule tables,
-   recessed 12px lowercase-label code blocks, soft pill inline code, muted
-   strikethrough & blockquotes, and sleek 15px / 1.5 user bubbles.
-   --------------------------------------------------------------------- */
+/* 9. TIMELINE — Claude-style editorial reading rhythm [S6][S8] */
 /* 1px subtle underlines everywhere (chat, settings, banners) */
 a.underline,
 button.underline,
@@ -1238,14 +1179,36 @@ button.underline,
 [data-message-column] [data-markdown-preview] ol ol ol {
   list-style-type: lower-roman;
 }
+/* unordered list bullets: pure foreground ink aligned dead-flush with the */
 [data-message-column] [data-markdown-preview] ul {
-  list-style-type: disc;
+  list-style: none;
+  padding-inline-start: 0;
 }
-[data-message-column] [data-markdown-preview] ul ul {
-  list-style-type: circle;
+[data-message-column] [data-markdown-preview] ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"])) {
+  position: relative;
+  padding-inline-start: 22px;
 }
-[data-message-column] [data-markdown-preview] ul ul ul {
-  list-style-type: square;
+[data-message-column] [data-markdown-preview] ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"]))::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: var(--foreground);
+  pointer-events: none;
+}
+[data-message-column] [data-markdown-preview] ul ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"]))::before {
+  background: transparent;
+  border: 1.25px solid var(--foreground);
+}
+[data-message-column] [data-markdown-preview] ul ul ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"]))::before {
+  background: var(--foreground);
+  border: 0;
+  border-radius: 1px;
+  width: 4.5px;
+  height: 4.5px;
 }
 [data-message-column] [data-markdown-preview] :is(ul, ol) :is(ul, ol) {
   margin-top: 6px;
@@ -1311,8 +1274,7 @@ button.underline,
   background-color: color-mix(in oklab, var(--foreground) 44%, transparent);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.2L5 8.7L9.5 3.5' stroke='%23191919' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
-/* Claude-style compact heading scale: restrained steps (21/19/17/16),
-   always >= body size, generous air above and tight bond to content below */
+/* Claude-style compact heading scale: restrained steps (21/19/17/16), */
 [data-message-column] [data-markdown-preview] h1 {
   font-size: 1.3125rem;
   line-height: 1.35;
@@ -1360,12 +1322,28 @@ button.underline,
 [data-message-column] [data-markdown-preview] :is(h1, h2, h3, h4, h5, h6) + :is(div:has(> pre.bb-code-highlight), div[data-wide-block]:has(table), div:has(> table), blockquote) {
   margin-top: 10px;
 }
-/* blockquotes & nested blockquotes */
+/* blockquotes & nested blockquotes: */
 [data-message-column] [data-markdown-preview] blockquote {
-  margin-block: 16px;
-  padding: 2px 0 2px 16px;
-  border-left: 2.5px solid color-mix(in oklab, var(--foreground) 22%, transparent);
+  position: relative;
+  margin-top: 16px;
+  margin-bottom: 6px;
+  padding: 0 0 0 14px;
+  border-left: 0;
   color: var(--muted-foreground);
+}
+[data-message-column] [data-markdown-preview] blockquote::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.28em;
+  bottom: 0.28em;
+  width: 2.5px;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--foreground) 22%, transparent);
+  pointer-events: none;
+}
+[data-message-column] [data-markdown-preview] blockquote + blockquote {
+  margin-top: 10px;
 }
 [data-message-column] [data-markdown-preview] blockquote > p {
   margin-bottom: 10px;
@@ -1400,17 +1378,21 @@ button.underline,
 [data-message-column] [data-markdown-preview] :is(h1, h2, h3, h4) code:not(pre code) {
   font-weight: 500;
 }
-/* fenced code blocks: Claude-style recessed 12px card, quiet lowercase
-   sans language label, clean icon actions, generous 13.5px / 1.6 code */
+/* inside blockquotes, bold text & inline code inherit the quote's muted tone */
+[data-message-column] [data-markdown-preview] blockquote :is(strong, b),
+[data-message-column] [data-markdown-preview] blockquote code:not(pre code) {
+  color: inherit;
+}
+/* fenced code blocks: Claude-style clean framed canvas card (10px radius, */
 [data-message-column] [data-markdown-preview] div:has(> pre.bb-code-highlight) {
   margin-block: 16px;
-  border-radius: 12px;
+  border-radius: 10px;
   border: 1px solid var(--cc-code-border);
   background: var(--cc-code-bg);
 }
 [data-message-column] [data-markdown-preview] div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] {
-  min-height: 34px;
-  padding: 10px 10px 4px 16px;
+  min-height: 32px;
+  padding: 8px 8px 0 16px;
 }
 [data-message-column] [data-markdown-preview] div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] > span {
   font-family: var(--font-sans);
@@ -1421,9 +1403,12 @@ button.underline,
   color: var(--subtle-foreground);
 }
 [data-message-column] [data-markdown-preview] div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
   border-radius: 6px;
+  color: var(--cc-icon);
+}
+[data-message-column] [data-markdown-preview] div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button[aria-label="Wrap lines"]:not([aria-pressed="true"]) {
   color: var(--subtle-foreground);
 }
 [data-message-column] [data-markdown-preview] div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button:hover {
@@ -1431,21 +1416,26 @@ button.underline,
   color: var(--foreground);
 }
 [data-message-column] [data-markdown-preview] div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button [data-icon-root] {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
+}
+[data-message-column] [data-markdown-preview] div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button svg[data-icon] [stroke-width] {
+  stroke-width: 1.4px;
 }
 [data-message-column] [data-markdown-preview] pre.bb-code-highlight {
   margin: 0;
-  padding: 6px 16px 14px 16px;
-  line-height: 1.6;
-}
-[data-message-column] [data-markdown-preview] pre.bb-code-highlight > code {
+  padding: 8px 16px 16px 16px;
   font-family: var(--font-mono);
   font-size: 13.5px;
-  line-height: 1.6;
+  line-height: 1.55;
 }
-/* tables: Claude-style full-width borderless layout — no vertical lines,
-   no outer box, no shaded header, flush edges, delicate horizontal rules */
+[data-message-column] [data-markdown-preview] pre.bb-code-highlight > code {
+  display: block;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+/* tables: Claude-style full-width borderless layout — no vertical lines, */
 [data-message-column] [data-markdown-preview] div:has(> table),
 [data-message-column] [data-markdown-preview] div[data-wide-block]:has(table) {
   margin-block: 18px;
@@ -1523,9 +1513,7 @@ button.underline,
   color: var(--subtle-foreground);
   opacity: 0.75;
 }
-/* text links: the app gives them no hover state at all. On hover they
-   take deeptalk's link-hover green (text, underline and the external-link
-   glyph), pressed its pressed tone; no transition. [S8] */
+/* text links: the app gives them no hover state at all. On hover they */
 :is([data-markdown-preview], [data-message-column]) a.underline:is(:hover, :focus-visible),
 :is([data-markdown-preview], [data-message-column]) a.underline:is(:hover, :focus-visible) [data-icon-root] {
   color: var(--cc-link-hover);
@@ -1534,10 +1522,74 @@ button.underline,
 :is([data-markdown-preview], [data-message-column]) a.underline:active [data-icon-root] {
   color: var(--cc-link-active);
 }
-/* PROVIDER LOGOS: masks filled with currentColor. The app tints only
-   Claude Code and only in the sidebar; here every provider has its colour
-   and it follows the logo into the composer, the model picker and menus,
-   so a model is recognised by colour as well as by shape. [S8] */
+/* inline mention pills in chat & timeline (@thread, @file): Claude-style */
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill {
+  --cc-mention-bg: color-mix(in oklab, var(--foreground) 2.5%, var(--canvas));
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: baseline;
+  vertical-align: baseline;
+  gap: 4px;
+  padding: 1px 8px 1px 6px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  border-radius: 9999px;
+  background: var(--cc-mention-bg);
+  font-size: max(13px, 0.86em);
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: border-color 100ms ease, color 100ms ease;
+}
+.dark :is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill {
+  --cc-mention-bg: color-mix(in oklab, var(--foreground) 4%, var(--canvas));
+  border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+[data-message-column]:not([data-message-column="assistant"]) .bg-surface-recessed a.prompt-mention-pill {
+  --cc-mention-bg: color-mix(in oklab, var(--foreground) 3%, var(--cc-bubble));
+}
+.dark [data-message-column]:not([data-message-column="assistant"]) .bg-surface-recessed a.prompt-mention-pill {
+  --cc-mention-bg: color-mix(in oklab, var(--foreground) 4%, var(--cc-bubble));
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill > [data-icon-root] {
+  width: 13px;
+  height: 13px;
+  align-self: center;
+  color: var(--subtle-foreground);
+  transition: color 100ms ease;
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M7 17L17 7M17 7H9M17 7V15' stroke='%230064f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 7px center / 12px 12px no-repeat,
+    linear-gradient(90deg, transparent 0%, var(--cc-mention-bg) 45%, var(--cc-mention-bg) 100%);
+  transition: opacity 100ms ease;
+}
+.dark :is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M7 17L17 7M17 7H9M17 7V15' stroke='%230082ff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 7px center / 12px 12px no-repeat,
+    linear-gradient(90deg, transparent 0%, var(--cc-mention-bg) 45%, var(--cc-mention-bg) 100%);
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill:is(:hover, :focus-visible) {
+  border-color: var(--cc-send);
+  background: var(--cc-mention-bg);
+  color: var(--cc-send);
+  text-decoration: none;
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill:is(:hover, :focus-visible) > [data-icon-root] {
+  color: var(--cc-send);
+  opacity: 1;
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+/* PROVIDER LOGOS: masks filled with currentColor. The app tints only */
 [data-provider-logo^="/api/v1/system/providers/claude-code/logo"] {
   color: var(--cc-prov-claude-code);
 }
@@ -1580,9 +1632,7 @@ button.underline,
 [data-message-column]:not([data-message-column="assistant"]) [data-markdown-preview] p:not(:last-child) {
   margin-bottom: 10px;
 }
-/* user-bubble image attachments: natural aspect ratio (no object-cover
-   zoom/crop), compact 56px max-height thumbnail, aligned to the left
-   text edge, and symmetric 16px bottom inset inside the bubble [S4][S5] */
+/* user-bubble image attachments: natural aspect ratio (no object-cover */
 [data-message-column]:not([data-message-column="assistant"]) .rounded-xl.bg-surface-recessed:has(> .mt-2) {
   padding-bottom: 16px;
 }
@@ -1605,9 +1655,38 @@ button.underline,
   max-height: 56px;
   object-fit: contain;
 }
-/* zoomable image previews (user bubbles, composer attachments, inline images):
-   restore zoom-in cursor (overridden by global button cursor:pointer) and add
-   a clear hover/focus border highlight [S4][S8] */
+/* "Show more / Show less" on a clipped user bubble starts on the bubble's
+   left text edge, like the text it expands [S5] */
+[data-message-column]:not([data-message-column="assistant"]) .rounded-xl.bg-surface-recessed > div.mt-1.flex.justify-end:has(> button[aria-expanded]) {
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+/* message kind label ("Steer"): a tight caption right-aligned above the bubble */
+[data-message-column]:not([data-message-column="assistant"]) > .group\/message > div.mb-1.justify-end:first-child {
+  align-self: flex-end;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+  padding-right: 2px;
+}
+[data-message-column]:not([data-message-column="assistant"]) > .group\/message > div.mb-1.justify-end:first-child > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: var(--text-xs);
+  line-height: 14px;
+  color: var(--subtle-foreground);
+}
+[data-message-column]:not([data-message-column="assistant"]) > .group\/message > div.mb-1.justify-end:first-child [data-icon-root] {
+  width: 12px;
+  height: 12px;
+  margin-right: 0;
+}
+/* timeline rhythm: a message's action strip belongs to the message above, so */
+[data-timeline-row-id]:has(button[aria-label="Copy message"]) + [data-timeline-row-id],
+[data-timeline-row-id] + [data-timeline-row-id]:has([data-message-column]:not([data-message-column="assistant"])) {
+  margin-top: 12px;
+}
+/* zoomable image previews (user bubbles, composer attachments, inline images): */
 button.cursor-zoom-in,
 button.cursor-zoom-in > img {
   cursor: zoom-in;
@@ -1624,59 +1703,357 @@ button.cursor-zoom-in:focus-visible {
   border-color: var(--ring);
   box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 35%, transparent);
 }
-/* inline preview cards in chat (Browser preview, etc.):
-   use --sidebar (#1f1f1f dark / #fafafa light) for the preview backdrop instead
-   of --popover (#303030), so the outer border stays clearly distinct from the
-   backdrop in both themes. [S4][S7] */
+/* inline preview cards in chat (Browser preview, etc.): */
 [data-message-column] section[aria-label="Browser preview"],
 [data-message-column] section:has(> div[role="region"].bg-popover) {
+  border: 0;
   border-radius: 12px;
-  border-color: var(--border);
-  background: var(--sidebar);
+  background: var(--cc-bubble);
+  box-shadow: none;
 }
 [data-message-column] section[aria-label="Browser preview"] > div[role="group"],
 [data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] {
-  background: var(--background);
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: transparent;
   box-shadow: none;
 }
-[data-message-column] section[aria-label="Browser preview"] > div[role="group"] button:hover,
-[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] button:hover {
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button,
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button {
+  min-height: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:first-child,
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:first-child {
+  padding: 0 8px;
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:first-child > span:not(:first-child),
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:first-child > span:not(:first-child) {
+  transform: translateY(1px);
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:first-child .text-2xs,
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:first-child .text-2xs {
+  font-size: var(--text-xs);
+  line-height: 16px;
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:not(:first-child),
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:not(:first-child) {
+  width: 28px;
+  padding: 0;
+  color: var(--subtle-foreground);
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:hover,
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:hover {
   background: var(--state-hover);
+  color: var(--foreground);
 }
 [data-message-column] section[aria-label="Browser preview"] > div[role="region"],
 [data-message-column] section > div[role="region"].bg-popover {
-  background: var(--sidebar);
-  border-top-color: var(--cc-settings-sep);
-  padding: 12px;
+  background: transparent;
+  border-top: 0;
+  padding: 4px 12px 12px;
 }
-/* thread context card (floating, top right of the chat): its rows are r8
-   and sit on an 8px padding, so the concentric outer radius is 16 — the
-   same as the composer field [S4] */
+/* thread context card (floating, top right of the chat): its rows are r8 */
 [data-thread-context-card] {
   border-radius: 16px;
 }
-/* "Worked for …" readable, not 40% */
-[data-timeline-row-id] button[aria-expanded] .opacity-40 {
+/* Info panel & context card interactive rows (Copy directory, Copy branch, */
+:is([data-info-section], [class*="[&_[data-info-section]]"]) dd > span.truncate:has(> button.group\/copy) {
+  overflow: visible;
+}
+button.group\/copy {
+  margin-inline: -6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+button.group\/copy:is(:hover, :focus-visible) {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+button.group\/copy:is(:hover, :focus-visible) :is(.text-muted-foreground, .text-subtle-foreground) {
+  color: var(--foreground);
+}
+[class*="[&_[data-info-section]]"] dd > button.-mx-1.rounded-sm {
+  margin-inline: -6px;
+  padding: 1px 6px;
+  height: auto;
+  border-radius: 6px;
+}
+:is([data-info-section], [data-thread-context-card]) button.rounded-sm.px-1 {
+  margin-inline: -6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+:is([data-info-section], [data-thread-context-card]) button.rounded-sm.px-1:is(:hover, :focus-visible) {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a:not(.prompt-mention-pill):is(:hover, :focus-visible) {
+  color: var(--cc-link-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a:not(.prompt-mention-pill):active {
+  color: var(--cc-link-active);
+}
+/* timeline activity rows & T3-style hierarchy ("Worked for …", "Explored …", */
+[data-timeline-row-id] > div.rounded-md.opacity-40,
+[data-timeline-row-id] .group\/timeline-row .opacity-40 {
   opacity: 1;
 }
-[data-timeline-row-id] button[aria-expanded] {
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]),
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center,
+div.mt-4.flex.min-h-7.items-center:has(> span.bb-motion-shine:not([role="status"])),
+div.flex-1.flex-col > div > div > div.mt-4:not(.flex) :is(button[aria-expanded], div.min-h-7.items-center) {
+  font-size: 13.5px;
+  line-height: 20px;
   color: var(--subtle-foreground);
 }
-/* message actions: a tight strip of S buttons like Claude's [S1][S5].
-   - The app gives the strip a 20px line and clips it, which cut the 24px
-     hover box to 24x20 and pressed it against the text. The line is now 24
-     (the full S box, square) and sits 2px lower, so the glyphs land ~16px
-     under the last line of text, as in Claude.
-   - Buttons butt together (pitch 24, no gap); glyphs are 14 so they keep
-     5px of air inside the box, and recede to the subtle text tier until
-     hovered — secondary, in-content actions (documented exception to the
-     16px icon size of [S2] and the chrome icon colour of [S3]). */
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) .text-sm,
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center .text-sm,
+div.flex-1.flex-col > div > div > div.mt-4:not(.flex) :is(button[aria-expanded], div.min-h-7.items-center) .text-sm {
+  font-size: inherit;
+  line-height: 20px;
+}
+/* uniform 8px icon-to-text gutter across all activity rows */
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) > span > span.inline-flex,
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center > span > span.inline-flex {
+  gap: 8px;
+}
+/* verbs and native leading icons share one uniform subtle tone & 14px size */
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) :is(.text-muted-foreground, .text-subtle-foreground),
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center :is(.text-muted-foreground, .text-subtle-foreground) {
+  color: var(--subtle-foreground);
+}
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) [data-icon-root]:not(svg[viewBox="0 0 16 16"]):not(a.prompt-mention-pill [data-icon-root]),
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center [data-icon-root]:not(a.prompt-mention-pill [data-icon-root]) {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--subtle-foreground);
+}
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) svg[data-icon]:not(a.prompt-mention-pill svg) :is(path, circle, rect, line, polyline, polygon),
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center svg[data-icon]:not(a.prompt-mention-pill svg) :is(path, circle, rect, line, polyline, polygon) {
+  stroke-width: 1.2px;
+  vector-effect: non-scaling-stroke;
+}
+/* matching 14px leading icons for :work-summary: rows that BB renders iconless */
+[data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg))::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background-color: var(--subtle-foreground);
+  transition: background-color var(--cc-motion-fast) var(--cc-ease);
+  mask-repeat: no-repeat;
+  mask-position: center;
+  mask-size: 14px 14px;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: 14px 14px;
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
+}
+[data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Ran " i]), :has(> span[title^="Running " i]))::before {
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M7.5%207.5L8.72654%208.55719C9.24218%209.00163%209.5%209.22386%209.5%209.5C9.5%209.77614%209.24218%209.99836%208.72654%2010.4428L7.5%2011.5%22/%3E%3Cpath%20d=%22M11.5%2012.5H15.5%22/%3E%3Cpath%20d=%22M12%2021C15.7497%2021%2017.6246%2021%2018.9389%2020.0451C19.3634%2019.7367%2019.7367%2019.3634%2020.0451%2018.9389C21%2017.6246%2021%2015.7497%2021%2012C21%208.25027%2021%206.3754%2020.0451%205.06107C19.7367%204.6366%2019.3634%204.26331%2018.9389%203.95491C17.6246%203%2015.7497%203%2012%203C8.25027%203%206.3754%203%205.06107%203.95491C4.6366%204.26331%204.26331%204.6366%203.95491%205.06107C3%206.3754%203%208.25027%203%2012C3%2015.7497%203%2017.6246%203.95491%2018.9389C4.26331%2019.3634%204.6366%2019.7367%205.06107%2020.0451C6.3754%2021%208.25027%2021%2012%2021Z%22/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M7.5%207.5L8.72654%208.55719C9.24218%209.00163%209.5%209.22386%209.5%209.5C9.5%209.77614%209.24218%209.99836%208.72654%2010.4428L7.5%2011.5%22/%3E%3Cpath%20d=%22M11.5%2012.5H15.5%22/%3E%3Cpath%20d=%22M12%2021C15.7497%2021%2017.6246%2021%2018.9389%2020.0451C19.3634%2019.7367%2019.7367%2019.3634%2020.0451%2018.9389C21%2017.6246%2021%2015.7497%2021%2012C21%208.25027%2021%206.3754%2020.0451%205.06107C19.7367%204.6366%2019.3634%204.26331%2018.9389%203.95491C17.6246%203%2015.7497%203%2012%203C8.25027%203%206.3754%203%205.06107%203.95491C4.6366%204.26331%204.26331%204.6366%203.95491%205.06107C3%206.3754%203%208.25027%203%2012C3%2015.7497%203%2017.6246%203.95491%2018.9389C4.26331%2019.3634%204.6366%2019.7367%205.06107%2020.0451C6.3754%2021%208.25027%2021%2012%2021Z%22/%3E%3C/svg%3E");
+}
+[data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Explored " i]), :has(> span[title^="Exploring " i]), :has(> span[title^="Read " i]), :has(> span[title^="Listed " i]), :has(> span[title^="Searched " i]))::before {
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%207H16%22/%3E%3Cpath%20d=%22M8%2011H12%22/%3E%3Cpath%20d=%22M13%2021.5V21C13%2018.1716%2013%2016.7574%2013.8787%2015.8787C14.7574%2015%2016.1716%2015%2019%2015H19.5M20%2013.3431V10C20%206.22876%2020%204.34315%2018.8284%203.17157C17.6569%202%2015.7712%202%2012%202C8.22877%202%206.34315%202%205.17157%203.17157C4%204.34314%204%206.22876%204%2010L4%2014.5442C4%2017.7892%204%2019.4117%204.88607%2020.5107C5.06508%2020.7327%205.26731%2020.9349%205.48933%2021.1139C6.58831%2022%208.21082%2022%2011.4558%2022C12.1614%2022%2012.5141%2022%2012.8372%2021.886C12.9044%2021.8623%2012.9702%2021.835%2013.0345%2021.8043C13.3436%2021.6564%2013.593%2021.407%2014.0919%2020.9081L18.8284%2016.1716C19.4065%2015.5935%2019.6955%2015.3045%2019.8478%2014.9369C20%2014.5694%2020%2014.1606%2020%2013.3431Z%22/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%207H16%22/%3E%3Cpath%20d=%22M8%2011H12%22/%3E%3Cpath%20d=%22M13%2021.5V21C13%2018.1716%2013%2016.7574%2013.8787%2015.8787C14.7574%2015%2016.1716%2015%2019%2015H19.5M20%2013.3431V10C20%206.22876%2020%204.34315%2018.8284%203.17157C17.6569%202%2015.7712%202%2012%202C8.22877%202%206.34315%202%205.17157%203.17157C4%204.34314%204%206.22876%204%2010L4%2014.5442C4%2017.7892%204%2019.4117%204.88607%2020.5107C5.06508%2020.7327%205.26731%2020.9349%205.48933%2021.1139C6.58831%2022%208.21082%2022%2011.4558%2022C12.1614%2022%2012.5141%2022%2012.8372%2021.886C12.9044%2021.8623%2012.9702%2021.835%2013.0345%2021.8043C13.3436%2021.6564%2013.593%2021.407%2014.0919%2020.9081L18.8284%2016.1716C19.4065%2015.5935%2019.6955%2015.3045%2019.8478%2014.9369C20%2014.5694%2020%2014.1606%2020%2013.3431Z%22/%3E%3C/svg%3E");
+}
+[data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Edited " i]), :has(> span[title^="Editing " i]), :has(> span[title^="Created " i]), :has(> span[title^="Deleted " i]))::before {
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8.17151%2019.8284L19.8284%208.17157C20.3736%207.62632%2020.6462%207.3537%2020.792%207.0596C21.0693%206.50005%2021.0693%205.8431%2020.792%205.28354C20.6462%204.98945%2020.3736%204.71682%2019.8284%204.17157C19.2831%203.62632%2019.0105%203.3537%2018.7164%203.20796C18.1568%202.93068%2017.4999%202.93068%2016.9403%203.20796C16.6462%203.3537%2016.3736%203.62632%2015.8284%204.17157L4.17151%2015.8284C3.59345%2016.4064%203.30442%2016.6955%203.15218%2017.063C2.99994%2017.4305%202.99994%2017.8393%202.99994%2018.6568V20.9999H5.34308C6.16059%2020.9999%206.56934%2020.9999%206.93688%2020.8477C7.30442%2020.6955%207.59345%2020.4064%208.17151%2019.8284Z%22/%3E%3Cpath%20d=%22M12%2021H18%22/%3E%3Cpath%20d=%22M14.5%205.5L18.5%209.5%22/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8.17151%2019.8284L19.8284%208.17157C20.3736%207.62632%2020.6462%207.3537%2020.792%207.0596C21.0693%206.50005%2021.0693%205.8431%2020.792%205.28354C20.6462%204.98945%2020.3736%204.71682%2019.8284%204.17157C19.2831%203.62632%2019.0105%203.3537%2018.7164%203.20796C18.1568%202.93068%2017.4999%202.93068%2016.9403%203.20796C16.6462%203.3537%2016.3736%203.62632%2015.8284%204.17157L4.17151%2015.8284C3.59345%2016.4064%203.30442%2016.6955%203.15218%2017.063C2.99994%2017.4305%202.99994%2017.8393%202.99994%2018.6568V20.9999H5.34308C6.16059%2020.9999%206.56934%2020.9999%206.93688%2020.8477C7.30442%2020.6955%207.59345%2020.4064%208.17151%2019.8284Z%22/%3E%3Cpath%20d=%22M12%2021H18%22/%3E%3Cpath%20d=%22M14.5%205.5L18.5%209.5%22/%3E%3C/svg%3E");
+}
+[data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Viewed " i]), :has(> span[title^="Viewing " i]))::before {
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M21.544%2011.045C21.848%2011.4713%2022%2011.6845%2022%2012C22%2012.3155%2021.848%2012.5287%2021.544%2012.955C20.1779%2014.8706%2016.6892%2019%2012%2019C7.31078%2019%203.8221%2014.8706%202.45604%2012.955C2.15201%2012.5287%202%2012.3155%202%2012C2%2011.6845%202.15201%2011.4713%202.45604%2011.045C3.8221%209.12944%207.31078%205%2012%205C16.6892%205%2020.1779%209.12944%2021.544%2011.045Z%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%223%22/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M21.544%2011.045C21.848%2011.4713%2022%2011.6845%2022%2012C22%2012.3155%2021.848%2012.5287%2021.544%2012.955C20.1779%2014.8706%2016.6892%2019%2012%2019C7.31078%2019%203.8221%2014.8706%202.45604%2012.955C2.15201%2012.5287%202%2012.3155%202%2012C2%2011.6845%202.15201%2011.4713%202.45604%2011.045C3.8221%209.12944%207.31078%205%2012%205C16.6892%205%2020.1779%209.12944%2021.544%2011.045Z%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%223%22/%3E%3C/svg%3E");
+}
+/* mixed multi-category summaries ("Explored 20 files, ..., ran 7 commands") get Layers */
+[data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title*=", ran " i]), :has(> span[title*=", edited " i]), :has(> span[title*=", explored " i]), :has(> span[title*=", viewed " i]), :has(> span[title*=", created " i]))::before {
+  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
+}
+/* targets (filenames, commands, durations) sit one calm step darker than verbs */
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) :is(.font-medium, .text-timeline-accent, .tabular-nums),
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center :is(.font-medium, .text-timeline-accent, .tabular-nums) {
+  color: var(--muted-foreground);
+  font-weight: 400;
+  opacity: 1;
+}
+/* error counts ("4 errors", "error"): clean sans instead of jarring 12px mono */
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) .font-mono.text-xs {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 20px;
+  color: var(--destructive-text);
+  opacity: 0.85;
+}
+/* hover/focus lifts verb, target, leading icon (native + mask), and chevron together */
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]):is(:hover, :focus-visible) {
+  color: var(--foreground);
+}
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]):is(:hover, :focus-visible) :is(.text-subtle-foreground, .text-muted-foreground, .font-medium, .text-timeline-accent, .tabular-nums) {
+  color: inherit;
+}
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]):is(:hover, :focus-visible) [data-icon-root]:not(.text-success):not(.text-destructive) {
+  color: inherit;
+}
+[data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded]:is(:hover, :focus-visible) > span > span.inline-flex::before {
+  background-color: var(--foreground);
+}
+/* trailing 16×16 disclosure chevron: exact text color + optical midline; */
+[data-timeline-row-id] button[aria-expanded] > svg[viewBox="0 0 16 16"] {
+  color: currentColor;
+  translate: 0 1px;
+}
+:is([data-timeline-row-id*=":work-summary:"], [data-timeline-row-id*=":turn:"]) > div > .group\/timeline-row > button[aria-expanded="false"] > svg[viewBox="0 0 16 16"] {
+  opacity: 0.7;
+}
+:is([data-timeline-row-id*=":work-summary:"], [data-timeline-row-id*=":turn:"]) > div > .group\/timeline-row > button[aria-expanded]:is(:hover, :focus-visible, [aria-expanded="true"]) > svg[viewBox="0 0 16 16"] {
+  opacity: 1;
+}
+/* T3-style "Worked for …" (:turn:) expanded block: crisp 1px horizontal divider */
+[data-timeline-row-id*=":turn:"] > div > div > div > div > div:has(> [data-timeline-row-list="nested"]) {
+  margin: 6px 0 4px;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--cc-settings-sep);
+}
+[data-timeline-row-id*=":turn:"] > div > div > div > div > div:has(> [data-timeline-row-list="nested"])::before {
+  display: none;
+}
+/* flush nested/bundle row padding so icons align cleanly to their parent axis */
+:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-row-id] > div > .group\/timeline-row > button[aria-expanded],
+:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center {
+  padding-inline: 0;
+}
+/* assistant prose inside an expanded turn already sits on the header's axis; */
+[data-timeline-row-list="nested"] > div > [data-timeline-row-id] .group\/message {
+  padding-left: 0;
+}
+/* clean bottom breathing room above the sticky composer/banners (since we */
+div.flex-1.flex-col:has(> div > div > [data-timeline-row-list="top-level"]) {
+  padding-bottom: 16px;
+}
+/* While a turn is still running, BB prints the live action rows and then */
+div.flex-1.flex-col:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 .bb-motion-shine:not([role="status"])):not(:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 button[aria-expanded="true"])) {
+  position: relative;
+}
+div.flex-1.flex-col:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 .bb-motion-shine:not([role="status"])):not(:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 button[aria-expanded="true"])) [data-timeline-row-list="top-level"] > div > :is([data-timeline-row-id*="user-seed"], [data-timeline-row-id*=":assistant:"]):not(:has(~ :is([data-timeline-row-id*="user-seed"], [data-timeline-row-id*=":assistant:"]))) + [data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"]) {
+  anchor-name: --cc-live-turn;
+  position: relative;
+  margin-top: 32px;
+  padding-top: 11px;
+}
+div.flex-1.flex-col:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 .bb-motion-shine:not([role="status"])):not(:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 button[aria-expanded="true"])) [data-timeline-row-list="top-level"] > div > :is([data-timeline-row-id*="user-seed"], [data-timeline-row-id*=":assistant:"]):not(:has(~ :is([data-timeline-row-id*="user-seed"], [data-timeline-row-id*=":assistant:"]))) + [data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"])::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 0;
+  height: 0;
+  box-sizing: content-box;
+  border-top: 1px solid var(--cc-settings-sep);
+  pointer-events: none;
+}
+div.flex-1.flex-col:has([data-timeline-row-list="top-level"] > div > [data-timeline-row-id]:nth-last-child(1 of [data-timeline-row-id]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"]):not([data-timeline-row-id*=":turn:"])) > div:not([class*="animation-play-state:paused"]) > div > div.mt-4:not(:has(button[aria-expanded="true"])):has(.bb-motion-shine:not([role="status"])) {
+  position: absolute;
+  position-anchor: --cc-live-turn;
+  bottom: calc(anchor(top) + 6px);
+  left: anchor(left);
+  right: auto;
+  z-index: 2;
+  width: anchor-size(width);
+  max-width: anchor-size(width);
+  min-height: 20px;
+  margin: 0;
+  pointer-events: none;
+}
+div.flex-1.flex-col:has([data-timeline-row-list="top-level"] > div > [data-timeline-row-id]:nth-last-child(1 of [data-timeline-row-id]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"]):not([data-timeline-row-id*=":turn:"])) > div:not([class*="animation-play-state:paused"]) > div > div.mt-4.flex.min-h-7.items-center:has(> span.bb-motion-shine:not([role="status"])) {
+  width: max-content;
+  height: 20px;
+  padding: 0 8px;
+}
+div.flex-1.flex-col:has([data-timeline-row-list="top-level"] > div > [data-timeline-row-id]:nth-last-child(1 of [data-timeline-row-id]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"]):not([data-timeline-row-id*=":turn:"])) > div:not([class*="animation-play-state:paused"]) > div > div.mt-4:not(.flex):not(:has(button[aria-expanded="true"])):has(.bb-motion-shine:not([role="status"])) :is(button[aria-expanded], div.min-h-7.items-center) {
+  min-height: 20px;
+  height: 20px;
+  padding: 0 8px;
+  pointer-events: auto;
+}
+div.mt-4.flex.min-h-7.items-center:has(> span.bb-motion-shine:not([role="status"])) > span.bb-motion-shine {
+  font-size: inherit;
+  line-height: 20px;
+  color: inherit;
+}
+/* expanded :work-summary: bundle children: 1px vertical guide line centered */
+[data-timeline-row-id*=":work-summary:"] > div > div > div > div:has(> :is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"])) {
+  position: relative;
+  padding: 4px 8px 4px 30px;
+}
+[data-timeline-row-id*=":work-summary:"] > div > div > div > div:has(> :is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]))::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 3px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--cc-settings-sep);
+  pointer-events: none;
+}
+:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-row-id*=":work-summary:"] > div > div > div > div:has(> :is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"])) {
+  padding: 4px 0 4px 22px;
+}
+:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-row-id*=":work-summary:"] > div > div > div > div:has(> :is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]))::before {
+  left: 7px;
+}
+/* compact vertical rhythm inside expanded step lists */
+:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-items] {
+  gap: 5px !important;
+}
+/* row content is a flex line, not an inline box: an icon-first inline-flex */
+[data-timeline-row-id] .group\/timeline-row > :is(button[aria-expanded], div.items-center) > span.min-w-0.max-w-full,
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center > span.min-w-0.max-w-full {
+  display: flex;
+  align-items: center;
+}
+/* operation rows ("X transferred to Y", "X assigned to you"): thread names */
+[data-timeline-row-id] .group\/timeline-row > div.items-center a.underline {
+  color: var(--foreground);
+  opacity: 1;
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+}
+/* green on the whole row, not only when the pointer is exactly on the name: */
+[data-timeline-row-id] .group\/timeline-row:is(:hover, :focus-within) > div.items-center a.underline {
+  color: var(--cc-link-hover);
+  text-decoration-color: currentColor;
+}
+[data-timeline-row-id] .group\/timeline-row > div.items-center a.underline:active {
+  color: var(--cc-link-active);
+}
+[data-timeline-row-id] .group\/timeline-row > div.items-center [data-icon-root]:not(a [data-icon-root]) {
+  width: 14px;
+  height: 14px;
+  color: var(--subtle-foreground);
+}
+[data-timeline-row-id] .group\/timeline-row:is(:hover, :focus-within) > div.items-center [data-icon-root]:not(a [data-icon-root]) {
+  color: var(--foreground);
+}
+/* message actions: airy Claude-style strip of S buttons under messages [S1][S5]. */
 [data-message-column] div:has(> div > div > button[aria-label="Copy message"]) {
   height: var(--cc-s);
-  margin-top: 2px;
+  margin-top: 8px;
 }
 [data-message-column]:not([data-message-column="assistant"]) div:has(> div > div > button[aria-label="Copy message"]) {
-  margin-top: 4px; /* under a bubble, not under a line of text */
+  margin-top: 8px;
   padding-right: 0;
 }
 [data-message-column]:not([data-message-column="assistant"]) div:has(> div > button[aria-label="Copy message"]) {
@@ -1687,16 +2064,18 @@ button.cursor-zoom-in:focus-visible {
   margin-left: -5px;
 }
 :is(div, span):has(> button[aria-label="Copy message"]) {
-  gap: 0;
+  gap: 2px;
 }
-:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) {
+:is(div, span):has(> button[aria-label="Copy message"]) > button,
+:is(button[aria-label="Copy message"], button[aria-label="Edit message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) {
   width: var(--cc-s);
   height: var(--cc-s);
   margin: 0;
   border-radius: 6px;
-  color: var(--subtle-foreground);
+  color: color-mix(in oklch, var(--subtle-foreground) 76%, var(--canvas));
 }
-:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]):hover {
+:is(div, span):has(> button[aria-label="Copy message"]) > button:hover,
+:is(button[aria-label="Copy message"], button[aria-label="Edit message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]):hover {
   background: var(--state-hover);
   color: var(--foreground);
 }
@@ -1704,19 +2083,24 @@ button[aria-label="Message actions"][data-state="open"] {
   background: var(--state-active);
   color: var(--foreground);
 }
-:is(button[aria-label="Copy message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) [data-icon-root] {
+:is(div, span):has(> button[aria-label="Copy message"]) > button [data-icon-root],
+:is(button[aria-label="Copy message"], button[aria-label="Edit message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) [data-icon-root] {
   width: 14px;
   height: 14px;
 }
-/* the timestamp beside the icons is centred by its digits (cap height),
-   not by the font's line box: where the line box puts the baseline varies
-   between renderers, the height of a digit does not */
+:is(div, span):has(> button[aria-label="Copy message"]) > button svg[data-icon] [stroke-width],
+:is(button[aria-label="Copy message"], button[aria-label="Edit message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) svg[data-icon] [stroke-width] {
+  stroke-width: 1.35px;
+}
+/* the timestamp beside the icons matches their quiet tone and is centred by
+   its digits (cap height), not by the font's line box */
+[data-message-action-metadata] {
+  color: color-mix(in oklch, var(--subtle-foreground) 76%, var(--canvas));
+}
 [data-message-action-metadata] time {
   text-box: trim-both cap alphabetic;
 }
-/* "NEW" unread divider: a signal colour per mode (yellow on dark, blue
-   on light). The rule is a border, so it is exactly one device pixel at
-   a fractional display scale. [S8] */
+/* "NEW" unread divider: a signal colour per mode (yellow on dark, blue */
 [data-testid="thread-unread-divider"] {
   color: var(--cc-new);
 }
@@ -1725,9 +2109,7 @@ button[aria-label="Message actions"][data-state="open"] {
   border-top: 1px solid var(--cc-new);
   background: none;
 }
-/* scroll-to-latest: Claude-style floating 36px circle matching the page
-   canvas with a delicate rim, soft elevation shadow, and solid crisp white/ink
-   arrow (disabling BB's APNG shine mask so the icon never shimmers). [S4][S5][S7] */
+/* scroll-to-latest: Claude-style floating 36px circle matching the page */
 button[aria-label="Scroll to latest event"] {
   align-self: flex-end;
   width: 36px;
@@ -1763,15 +2145,8 @@ button[aria-label="Scroll to latest event"] [data-icon-root] {
   margin-bottom: 0;
 }
 
-/* ---------------------------------------------------------------------
-   10. COMPOSER
-   --------------------------------------------------------------------- */
-/* no fade, no opaque strip: messages run right up to the topmost card's
-   top edge (banner, queue drawer, or composer field). The sticky footer
-   itself is transparent; the canvas colour is painted on the composer
-   shell starting 24px below its top edge (hidden behind the topmost card,
-   below its 16px top radius) so scrolled messages never peek through the
-   gaps between stacked banners and the composer field. */
+/* 10. COMPOSER */
+/* no fade, no opaque strip: messages run right up to the topmost card's */
 :root,
 [data-thread-window] {
   --cc-composer-surface: var(--background);
@@ -1791,9 +2166,7 @@ button[aria-label="Scroll to latest event"] [data-icon-root] {
   padding-inline: 9px;
   background: linear-gradient(transparent 24px, var(--cc-composer-surface) 24px);
 }
-/* 8px under the composer's footer row, not the app's 16: the row is L
-   (32) like the rail and sidebar footer buttons, which sit 8px above the
-   window edge — same bottom inset puts all three on one line. [S5] */
+/* 8px under the composer's footer row, not the app's 16: the row is L */
 [data-scroll-footer] .chat-prompt-box,
 [data-thread-window] :is([data-scroll-footer], .sticky.bottom-0) > div > div:has(> [data-promptbox-shell]) {
   padding-top: 0;
@@ -1813,14 +2186,7 @@ form[data-promptbox] {
   margin-inline: -9px;
   width: calc(100% + 18px);
 }
-/* ABOVE-COMPOSER BANNERS ("Uncommitted · N files | Merge base main",
-   "Forked from ...", "PR #N | Mark ready / Merge", "Thread history",
-   "Machine status", "Child threads", "To-do list", "Workflow", "Plan"):
-   flush with the follow-up composer (-9px outset in both main thread and
-   side chat), 16px outer radius, 44px inner bar (46px total), 14px text
-   aligned on the composer's 17px text edge, and concentric 10px radius
-   (16 - 6) for 32px pills. Excludes Queued messages and nested detail
-   region sections. [S1][S2][S4][S5][S6] */
+/* ABOVE-COMPOSER BANNERS ("Uncommitted · N files | Merge base main", */
 [data-promptbox-shell]:has([data-follow-up-composer]) > .grid > section[aria-label]:not([aria-label="Queued messages"]),
 [data-promptbox-shell]:has([data-follow-up-composer]) > .grid > [data-bb-plugin-root] > section[aria-label],
 [data-promptbox-shell]:has([data-follow-up-composer]) > .grid > div:has(> [data-prompt-stack-peek]) {
@@ -1840,10 +2206,76 @@ form[data-promptbox] {
   border-color: var(--border);
   border-radius: 16px;
 }
-/* Segmented banners (Thread context, Thread history, Machine status) */
-section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child {
+/* Background activity banner ("Running background agent: … · 1m 26s · Stop"): */
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) {
   min-height: 44px;
-  padding: 6px;
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child {
+  min-height: 42px;
+  padding: 0;
+  gap: 0;
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child > :is(div[aria-label], button[aria-expanded]) {
+  min-height: 42px;
+  padding: 0 16px;
+  gap: 8px;
+  border-radius: 0;
+  font-size: var(--text-sm);
+  line-height: 20px;
+  color: var(--foreground);
+  background: transparent;
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]):has(> div:first-child > :is(div[aria-label], button[aria-expanded]):hover) {
+  border-color: color-mix(in oklab, var(--foreground) 32%, transparent);
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child > :is(div[aria-label], button[aria-expanded]):hover {
+  background: transparent;
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child > :is(div[aria-label], button[aria-expanded]) > [data-icon-root],
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child > :is(div[aria-label], button[aria-expanded]) > span > [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+  color: var(--cc-icon);
+}
+/* text: "Running background agent:" muted, task name foreground 500 */
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child > :is(div[aria-label], button[aria-expanded]) > span.flex-1 {
+  gap: 6px;
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child > div[aria-label] > span.flex-1 > span:first-child {
+  color: var(--muted-foreground);
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child > div[aria-label] > span.flex-1 > span:nth-child(2) {
+  font-weight: 500;
+  color: var(--foreground);
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child .font-mono.text-2xs {
+  font-size: var(--text-xs);
+}
+/* right meta: elapsed time · Stop */
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child span.shrink-0.whitespace-nowrap.text-subtle-foreground {
+  gap: 6px;
+  font-size: 13px;
+  color: var(--subtle-foreground);
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) > div:first-child > span.shrink-0.pr-3 {
+  padding-right: 10px;
+  font-size: 13px;
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) button[aria-label^="Stop "] {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+}
+section:is([aria-label="Background agents"], [aria-label="Background commands"], [aria-label="Background scripts"], [aria-label="Background activity"]) button[aria-label^="Stop "]:is(:hover, :focus-visible) {
+  color: var(--destructive-text);
+  text-decoration-color: currentColor;
+}
+/* Segmented banners (Thread context, Thread history, Machine status): */
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child {
+  min-height: 42px;
+  padding: 5px;
   gap: 6px;
   font-size: var(--text-sm);
 }
@@ -1875,7 +2307,10 @@ section:is([aria-label="Thread context before sending"], [aria-label="Thread his
 }
 button#thread-prompt-banner-parent-thread-toggle {
   width: var(--cc-l);
+  height: var(--cc-l);
+  min-height: var(--cc-l);
   padding: 0;
+  border-radius: 10px;
   justify-content: center;
   gap: 0;
 }
@@ -1887,15 +2322,15 @@ section:is([aria-label="Thread context before sending"], [aria-label="Thread his
   width: 14px;
   height: 14px;
 }
-/* Pull request summary pill (single PR link or multi-PR menu — preserve semantic icon hues) */
-section[aria-label="Thread context before sending"] > div:first-child > a,
-section[aria-label="Thread context before sending"] > div:first-child > [data-bb-plugin-root] > a,
-section[aria-label="Thread context before sending"] > div:first-child > button[aria-haspopup="menu"],
-section[aria-label="Thread context before sending"] > div:first-child > [data-bb-plugin-root] > button[aria-haspopup="menu"] {
+/* Pull request summary pill (single PR link or multi-PR menu — wrapped inside */
+section[aria-label="Thread context before sending"] > div:first-child :is(a, button[aria-haspopup="menu"]):not(.ml-auto *) {
+  height: var(--cc-l);
   min-height: var(--cc-l);
+  min-width: var(--cc-l);
   padding: 0 10px;
   border-radius: 10px;
-  gap: 8px;
+  justify-content: center;
+  gap: 6px;
   font-size: var(--text-sm);
   color: var(--foreground);
 }
@@ -1971,8 +2406,8 @@ section:is([aria-label="Thread context before sending"], [aria-label="Thread his
 [data-promptbox-shell] > .grid section:is([aria-label="Child threads"], [aria-label="Workflow"], [aria-label="Workflows"]) > button[aria-expanded],
 [data-promptbox-shell] > .grid section[aria-label="To-do list"] > div:first-child > button[aria-expanded],
 [data-promptbox-shell] > .grid section:is([aria-label="Model fallback"], [aria-label="Failed turn"]) > div[role="status"] {
-  min-height: 44px;
-  padding: 6px 16px;
+  min-height: 42px;
+  padding: 5px 16px;
   gap: 8px;
   font-size: var(--text-sm);
 }
@@ -1983,8 +2418,8 @@ section:is([aria-label="Thread context before sending"], [aria-label="Thread his
   height: var(--cc-icon-m);
 }
 [data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) > div[role="group"]:first-child {
-  min-height: 44px;
-  padding: 6px;
+  min-height: 42px;
+  padding: 5px;
   gap: 6px;
 }
 [data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) > div[role="group"]:first-child > button[aria-expanded] {
@@ -1999,28 +2434,26 @@ section:is([aria-label="Thread context before sending"], [aria-label="Thread his
   height: var(--cc-l);
   border-radius: 10px;
 }
-/* Single-trigger banners (e.g. "Uncommitted · N files"): exact 44px height
-   matching Queue below it, and a clean border-color hover instead of an
-   uneven inner background fill */
+/* Single-trigger banners (e.g. "Uncommitted · N files"): exact 44px height */
 [data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"]:is(.pointer-events-none, [aria-hidden="true"]) {
   border-top-width: 0;
 }
-section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child:not(:has(> .ml-auto > *, > [data-bb-plugin-root] > .ml-auto > *)):not(:has(> a, > [data-bb-plugin-root] > a, > button[aria-haspopup="menu"], > [data-bb-plugin-root] > button[aria-haspopup="menu"])) {
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child:not(:has(div.ml-auto > *, a, button[aria-haspopup="menu"], #thread-prompt-banner-parent-thread-toggle, button ~ button)) {
   min-height: 42px;
   padding: 0;
   gap: 0;
 }
-section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child:not(:has(> .ml-auto > *, > [data-bb-plugin-root] > .ml-auto > *)):not(:has(> a, > [data-bb-plugin-root] > a, > button[aria-haspopup="menu"], > [data-bb-plugin-root] > button[aria-haspopup="menu"])) button[aria-expanded]:not([role="combobox"]):not([aria-haspopup="menu"]) {
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child:not(:has(div.ml-auto > *, a, button[aria-haspopup="menu"], #thread-prompt-banner-parent-thread-toggle, button ~ button)) button[aria-expanded]:not([role="combobox"]):not([aria-haspopup="menu"]) {
   min-height: 42px;
   height: 42px;
   padding: 0 16px;
   border-radius: 0;
 }
-section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child:not(:has(> .ml-auto > *, > [data-bb-plugin-root] > .ml-auto > *)):not(:has(> a, > [data-bb-plugin-root] > a, > button[aria-haspopup="menu"], > [data-bb-plugin-root] > button[aria-haspopup="menu"])) button[aria-expanded]:not([role="combobox"]):not([aria-haspopup="menu"]):hover,
+section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]) > div:first-child:not(:has(div.ml-auto > *, a, button[aria-haspopup="menu"], #thread-prompt-banner-parent-thread-toggle, button ~ button)) button[aria-expanded]:not([role="combobox"]):not([aria-haspopup="menu"]):hover,
 [data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) > div[role="group"]:first-child:not(:has(> button:not([aria-expanded]))) > button[aria-expanded]:hover {
   background: transparent;
 }
-[data-promptbox-shell] > .grid section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]):not(:has(> div:first-child > .ml-auto > *, > div:first-child > [data-bb-plugin-root] > .ml-auto > *)):has(> div:first-child button[aria-expanded]:hover),
+[data-promptbox-shell] > .grid section:is([aria-label="Thread context before sending"], [aria-label="Thread history"], [aria-label="Machine status"]):not(:has(> div:first-child :is(div.ml-auto > *, a, button[aria-haspopup="menu"], #thread-prompt-banner-parent-thread-toggle, button ~ button))):has(> div:first-child button[aria-expanded]:hover),
 [data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]):not(:has(> div[role="group"]:first-child > button:not([aria-expanded]))):has(> div[role="group"]:first-child > button[aria-expanded]:hover) {
   border-color: color-mix(in oklab, var(--foreground) 32%, transparent);
 }
@@ -2035,11 +2468,33 @@ section:is([aria-label="Thread context before sending"], [aria-label="Thread his
   padding: 0 16px;
   border-radius: 0;
 }
-/* Expanded above-composer banner drawers (Uncommitted changed files,
-   Thread history, Machine status, Child threads, etc.): stay flat on the
-   banner's own surface (no bg-popover slab), delicate hairlines, full-bleed
-   rows aligned to the header's 16px/40px grid, and a full-bleed collapse
-   footer matching the Queue card. [S4][S5][S6] */
+/* Expanded above-composer banner drawers (Uncommitted changed files, */
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) button[aria-expanded] > span.ml-auto:is(:empty, :has(> svg[data-icon^="Chevron"])) {
+  margin-left: 0;
+  margin-right: 0;
+  width: 14px;
+  height: 14px;
+}
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) button[aria-expanded] > span.ml-auto > svg[data-icon^="Chevron"] {
+  display: none;
+}
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) button[aria-expanded] > span.ml-auto:is(:empty, :has(> svg[data-icon^="Chevron"]))::after {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--subtle-foreground);
+  --cc-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M18 9C18 9 13.5811 15 12 15C10.4188 15 6 9 6 9' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask: var(--cc-m) center / contain no-repeat;
+  -webkit-mask: var(--cc-m) center / contain no-repeat;
+  transition: transform 150ms ease, background-color 80ms ease;
+}
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) button[aria-expanded="false"] > span.ml-auto:is(:empty, :has(> svg[data-icon^="Chevron"]))::after {
+  transform: rotate(-90deg);
+}
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) button[aria-expanded]:hover > span.ml-auto:is(:empty, :has(> svg[data-icon^="Chevron"]))::after {
+  background: var(--foreground);
+}
 [data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"][aria-hidden="false"] {
   border-top-color: var(--cc-settings-sep);
 }
@@ -2047,36 +2502,33 @@ section:is([aria-label="Thread context before sending"], [aria-label="Thread his
 [data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) > div.bg-popover {
   background: transparent;
 }
-[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"] div:has(> button[aria-expanded="true"][aria-controls]) {
-  padding: 0;
+/* Hide the redundant bottom "collapse" bar. Child threads puts that button */
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"] > div.bg-popover > button[aria-expanded="true"][aria-controls],
+[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"] div:not(.bg-popover):has(> button[aria-expanded="true"][aria-controls]) {
+  display: none;
 }
-[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"] button[aria-expanded="true"][aria-controls] {
+section[aria-label="Child threads"] [role="region"][aria-hidden="false"] ul {
+  margin: 0;
+  padding: 4px 6px 6px;
+}
+section[aria-label="Child threads"] [role="region"] :is(a, button[data-child-question-row]) {
   min-height: 32px;
-  height: 32px;
-  border-radius: 0;
-  border-top: 1px solid var(--cc-settings-sep);
-  background: transparent;
-  color: var(--subtle-foreground);
-  transition: background-color 80ms ease, color 80ms ease;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--foreground);
+  text-decoration: none;
 }
-[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"] button[aria-expanded="true"][aria-controls] [data-icon-root] {
-  width: var(--cc-icon-m);
-  height: var(--cc-icon-m);
-  opacity: 0.65;
-  transition: opacity 120ms ease;
-}
-[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"] button[aria-expanded="true"][aria-controls]:hover {
+section[aria-label="Child threads"] [role="region"] :is(a, button[data-child-question-row]):is(:hover, :focus-visible) {
   background: var(--state-hover);
   color: var(--foreground);
+  text-decoration: none;
 }
-[data-promptbox-shell] > .grid section[aria-label]:not([aria-label="Queued messages"]) section[role="region"] button[aria-expanded="true"][aria-controls]:hover [data-icon-root] {
-  opacity: 1;
+/* Changed-files list inside expanded Uncommitted banner: transparent at rest, */
+section#thread-prompt-banner-git-body {
+  border-top-color: transparent;
 }
-/* Changed-files list inside expanded Uncommitted banner:
-   16px edge inset, 16px monospace status letter centered under the 16px
-   FileDiff icon + 8px gap so paths align pixel-for-pixel with "Uncommitted",
-   36px full-bleed rows, no underline on hover. */
 section#thread-prompt-banner-git-body ul {
+  margin: 2px 6px 6px;
   padding: 0;
   max-height: 180px;
   display: flex;
@@ -2085,22 +2537,24 @@ section#thread-prompt-banner-git-body ul {
 }
 section#thread-prompt-banner-git-body ul > li {
   margin-block: 0;
-  border-bottom: 1px solid var(--cc-settings-sep);
+  border: 0;
+  border-radius: 0;
 }
-section#thread-prompt-banner-git-body ul > li:last-child {
-  border-bottom: 0;
+section#thread-prompt-banner-git-body ul > li:not(:has(> button)) {
+  margin-top: 4px;
+  padding: 0 10px;
 }
 section#thread-prompt-banner-git-body ul > li > button {
-  min-height: 36px;
-  height: 36px;
-  padding: 0 16px;
-  border-radius: 0;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 8px;
   grid-template-columns: 16px minmax(0, 1fr) auto;
   column-gap: 8px;
   align-items: center;
-  transition: background-color 80ms ease;
+  background: transparent;
 }
-section#thread-prompt-banner-git-body ul > li > button:hover {
+section#thread-prompt-banner-git-body ul > li > button:is(:hover, :focus-visible) {
   background: var(--state-hover);
 }
 section#thread-prompt-banner-git-body ul > li > button:focus-visible {
@@ -2124,8 +2578,8 @@ section#thread-prompt-banner-git-body ul > li > button > span:nth-child(2) {
   color: var(--muted-foreground);
   text-decoration: none;
 }
-section#thread-prompt-banner-git-body ul > li > button:hover > span:nth-child(2) {
-  color: var(--foreground);
+section#thread-prompt-banner-git-body ul > li > button:is(:hover, :focus-visible) > span:nth-child(2) {
+  color: var(--muted-foreground);
   text-decoration: none;
 }
 section#thread-prompt-banner-git-body ul > li > button > span:nth-child(3) {
@@ -2133,14 +2587,7 @@ section#thread-prompt-banner-git-body ul > li > button > span:nth-child(3) {
   line-height: 16px;
   font-variant-numeric: tabular-nums;
 }
-/* QUEUE CARD (Claude-style standalone elevated borderless card above composer).
-   Detached full-width rounded-16 borderless card matching the composer and
-   banner width, sitting 8px cleanly above the composer on a softly tinted
-   surface (--cc-queue-bg). Collapsed matches the 44px Uncommitted banner
-   (14px label, 100% edge-to-edge hover fill with non-header children hidden);
-   expanded shows roomy 42px rows (5 × 42 = 210px exact fit inside BB's 288px
-   card with 44px header + 34px footer) separated by delicate 1px hairlines.
-   [S1][S2][S4][S5][S6] */
+/* QUEUE CARD (Claude-style standalone elevated borderless card above composer). */
 section[aria-label="Queued messages"] {
   --cc-queue-bg: color-mix(in oklab, var(--foreground) 4.5%, var(--cc-composer-surface));
   --cc-queue-row-hover: color-mix(in oklab, var(--foreground) 6.5%, var(--cc-queue-bg));
@@ -2154,10 +2601,12 @@ section[aria-label="Queued messages"] {
   background: var(--cc-queue-bg);
   box-shadow: none;
 }
-/* collapsed card: hide the empty flex-1 scroll frame so header/button spans
-   100% of the 44px card edge-to-edge with zero unfilled strip at the bottom */
+/* collapsed card: hide the empty flex-1 scroll frame so header/button spans */
 section[aria-label="Queued messages"]:has(> header > button[aria-expanded="false"]) {
   height: 44px !important;
+}
+section[aria-label="Queued messages"]:has(> header > button[aria-expanded="true"]) {
+  height: auto !important;
 }
 section[aria-label="Queued messages"]:has(> header > button[aria-expanded="false"]) > header {
   flex: 1 1 auto;
@@ -2166,15 +2615,38 @@ section[aria-label="Queued messages"]:has(> header > button[aria-expanded="false
 section[aria-label="Queued messages"]:has(> header > button[aria-expanded="false"]) > :not(header) {
   display: none;
 }
-/* header: 44px bar with 14px text matching Uncommitted banner */
+/* header: 44px bar with 14px text + inline chevron next to title (like sidebar tabs) */
 section[aria-label="Queued messages"] > header > button {
   min-height: 44px;
   height: 44px;
   padding: 0 16px;
-  border-bottom: 1px solid var(--cc-settings-sep);
+  border-bottom: 0;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--foreground);
+}
+section[aria-label="Queued messages"] > header > button > span:first-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+section[aria-label="Queued messages"] > header > button > span:first-child::after {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  background: var(--subtle-foreground);
+  --cc-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M18 9C18 9 13.5811 15 12 15C10.4188 15 6 9 6 9' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask: var(--cc-m) center / contain no-repeat;
+  -webkit-mask: var(--cc-m) center / contain no-repeat;
+  transition: transform 150ms ease, background-color 80ms ease;
+}
+section[aria-label="Queued messages"] > header > button[aria-expanded="false"] > span:first-child::after {
+  transform: rotate(-90deg);
+}
+section[aria-label="Queued messages"] > header > button:hover > span:first-child::after {
+  background: var(--foreground);
 }
 section[aria-label="Queued messages"] > header > button:hover {
   background: var(--cc-queue-row-hover);
@@ -2201,44 +2673,54 @@ section[aria-label="Queued messages"] [data-queued-messages-count] {
 section[aria-label="Queued messages"] [data-queued-messages-count] > span {
   text-box: trim-both cap alphabetic;
 }
-/* list & rows: full-bleed 42px rows (5 × 42px = 210px exact fit inside 288px
-   expanded card with 44px header + 32px footer) separated by 1px hairlines */
+/* list & rows: clean 32px rows transparent at rest; soft opaque r8 hover */
 section[aria-label="Queued messages"] [data-queued-messages-scroll-frame] {
   overflow: hidden;
+}
+section[aria-label="Queued messages"] [data-queued-messages-scroll] {
+  max-height: 168px;
+}
+section[aria-label="Queued messages"]:has(li[data-queued-message-inline-editor]) [data-queued-messages-scroll] {
+  max-height: none;
 }
 section[aria-label="Queued messages"] [data-queued-messages-scroll]::-webkit-scrollbar {
   display: none;
 }
+section[aria-label="Queued messages"] [data-queued-messages-scroll] > div[aria-hidden="true"].h-px {
+  height: 0;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
 section[aria-label="Queued messages"] ul.group\/queue {
-  padding: 0;
+  margin: 0;
+  padding: 2px 6px 6px;
   display: flex;
   flex-direction: column;
   gap: 0;
 }
 section[aria-label="Queued messages"] li[data-queued-message-row] {
-  min-height: 42px;
-  height: 42px;
-  padding: 0 16px 0 38px;
+  min-height: 32px;
+  height: auto;
+  padding: 0 8px;
   border: 0;
-  border-bottom: 1px solid var(--cc-settings-sep);
-  border-radius: 0;
-}
-section[aria-label="Queued messages"] li[data-queued-message-row]:last-child {
-  border-bottom: 0;
+  border-radius: 8px;
+  background: transparent;
+  --surface-raised-solid: var(--cc-queue-bg);
 }
 section[aria-label="Queued messages"] li[data-queued-message-row]:is(:hover, :focus-within) {
   background: var(--cc-queue-row-hover);
   --surface-raised-solid: var(--cc-queue-row-hover);
 }
-section[aria-label="Queued messages"] li[data-queued-message-row] > div {
-  min-height: 41px;
-  height: 41px;
+section[aria-label="Queued messages"] li[data-queued-message-row]:not([data-queued-message-inline-editor]) > div {
+  min-height: 32px;
+  height: auto;
 }
 section[aria-label="Queued messages"] li[data-queued-message-row] span.truncate {
   font-size: var(--text-sm) !important;
   line-height: 20px !important;
 }
-/* batch-send boundary: pill handle rests cleanly on the row hairline */
+/* batch-send boundary: the grip sits on the seam between flush rows */
 section[aria-label="Queued messages"] li[data-queued-message-group-boundary-row] {
   margin-bottom: 0;
 }
@@ -2277,12 +2759,12 @@ section[aria-label="Queued messages"] li[data-queued-message-group-divider] butt
   color: var(--foreground);
   box-shadow: none;
 }
-/* row drag handle: 14px dots aligned under header "Queue" label at 16px */
+/* row drag handle sits inside the plaque, in the row's own flex line */
 section[aria-label="Queued messages"] button[aria-label^="Reorder queued message"] {
-  position: absolute;
-  left: 11px;
-  top: 50%;
-  translate: 0 -50%;
+  position: relative;
+  left: auto;
+  top: auto;
+  translate: none;
   width: 20px;
   height: 28px;
   margin: 0;
@@ -2300,7 +2782,7 @@ section[aria-label="Queued messages"] li[data-queued-message-row]:is(:hover, :fo
   opacity: 0.78;
 }
 section[aria-label="Queued messages"] button[aria-label^="Reorder queued message"]:is(:hover, :focus-visible) {
-  background: var(--state-hover);
+  background: color-mix(in oklab, var(--foreground) 12%, transparent);
   color: var(--foreground);
 }
 section[aria-label="Queued messages"] button[aria-label^="Reorder queued message"]:is(:hover, :focus-visible) [data-icon-root] {
@@ -2319,13 +2801,11 @@ section[aria-label="Queued messages"] [data-queued-message-attachment] [data-ico
   width: 14px;
   height: 14px;
 }
-/* trailing hover actions (desktop strip + narrow "..." button):
-   explicitly revealed on :hover/:focus-within regardless of (hover: none),
-   keeping the full 3-icon strip down to 460px on fine pointers. */
+/* trailing hover actions (desktop strip + narrow "..." button): */
 section[aria-label="Queued messages"] [data-queued-message-actions] {
-  right: 10px;
+  right: 2px;
   gap: 2px;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 section[aria-label="Queued messages"] li[data-queued-message-row]:is(:hover, :focus-within) [data-queued-message-actions],
 section[aria-label="Queued messages"] li[data-queued-message-row]:is(:hover, :focus-within) button[aria-label$=" actions"] {
@@ -2366,40 +2846,12 @@ section[aria-label="Queued messages"] li[data-queued-message-row] button[aria-la
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
-/* bottom collapse footer: clean 34px bar separated by 1px hairline
-   (44px header + 5 × 42px rows + 34px footer = 288px exact fit) */
+/* hide redundant bottom collapse bar — header toggles with its inline chevron */
 section[aria-label="Queued messages"] > div > button[aria-controls] {
-  min-height: 34px;
-  height: 34px;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--cc-settings-sep);
-  background: transparent;
-  color: var(--subtle-foreground);
-}
-section[aria-label="Queued messages"] > div > button[aria-controls] [data-icon-root] {
-  width: var(--cc-icon-m);
-  height: var(--cc-icon-m);
-  opacity: 0.65;
-  transition: opacity 120ms ease;
-}
-section[aria-label="Queued messages"] > div > button[aria-controls]:hover {
-  background: var(--cc-queue-row-hover);
-  color: var(--foreground);
-}
-section[aria-label="Queued messages"] > div > button[aria-controls]:hover [data-icon-root] {
-  opacity: 1;
-}
-section[aria-label="Queued messages"]:has(> header[data-queued-messages-mode="workspace"]) > div > button[aria-controls] {
-  margin-bottom: 0;
-  padding-block: 0;
-  min-height: 34px;
-  height: 34px;
+  display: none;
 }
 
-/* EDITING A QUEUED MESSAGE: clean embedded composer inside the queue card,
-   no overflow-fade bands, no redundant collapse chevron, compact meta row.
-   [S1][S2][S4][S5][S6] */
+/* EDITING A QUEUED MESSAGE: clean embedded composer inside the queue card, */
 section[aria-label="Queued messages"] li[data-queued-message-inline-editor] {
   padding: 8px 10px 10px;
   border: 0;
@@ -2475,6 +2927,337 @@ li[data-queued-message-inline-editor] [data-follow-up-composer-footer] button {
   height: var(--cc-s);
   border-radius: 6px;
 }
+
+/* INTERACTION & QUESTION CARD (AskUserQuestion / Approval / Plan review): */
+section:is([data-testid="user-question-banner"], [data-testid="approval-banner"], [data-testid="plan-review-banner"]) > div:first-child {
+  min-height: 40px;
+  padding: 8px 8px 4px 16px;
+  gap: 8px;
+  border-bottom-color: transparent;
+}
+section:is([data-testid="user-question-banner"], [data-testid="approval-banner"], [data-testid="plan-review-banner"]) > div:first-child > button:first-child {
+  min-height: 28px;
+  padding: 0;
+  border-radius: 6px;
+}
+section:is([data-testid="user-question-banner"], [data-testid="approval-banner"], [data-testid="plan-review-banner"]) > div:first-child > button:first-child > span {
+  align-items: center;
+  gap: 10px;
+}
+section:is([data-testid="user-question-banner"], [data-testid="approval-banner"], [data-testid="plan-review-banner"]) > div:first-child > button:first-child > span > span:last-child {
+  font-size: var(--text-sm);
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--foreground);
+}
+section:is([data-testid="user-question-banner"], [data-testid="approval-banner"], [data-testid="plan-review-banner"]) > div:first-child > button:is([aria-label="Hide details"], [aria-label="Show details"]) {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  color: var(--subtle-foreground);
+}
+section:is([data-testid="user-question-banner"], [data-testid="approval-banner"], [data-testid="plan-review-banner"]) > div:first-child > button:is([aria-label="Hide details"], [aria-label="Show details"]):hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+section:is([data-testid="user-question-banner"], [data-testid="approval-banner"], [data-testid="plan-review-banner"]) > div:not(:first-child) {
+  max-height: min(36rem, 60dvh);
+  padding: 6px 16px 14px;
+}
+[data-question-form] {
+  --surface-recessed: var(--cc-composer-surface);
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+}
+/* question tabs row */
+[data-question-form] > div:has([data-question-tabs]) {
+  margin-bottom: 12px;
+  gap: 10px;
+}
+[data-question-form] [data-question-tabs] {
+  gap: 4px;
+}
+[data-question-form] [data-question-tabs] > div {
+  height: 28px;
+  border-radius: 8px;
+  color: var(--subtle-foreground);
+  transition: background-color 80ms ease, color 80ms ease;
+}
+[data-question-form] [data-question-tabs] > div:has(> button[aria-pressed="true"]) {
+  background: var(--cc-control-bg);
+  color: var(--foreground);
+}
+[data-question-form] [data-question-tabs] > div:not(:has(> button[aria-pressed="true"])):hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-question-form] [data-question-tabs] > div > button {
+  padding: 0 10px;
+  border-radius: 8px;
+}
+[data-question-form] [data-question-tabs] > div > button > span {
+  font-size: var(--text-xs);
+  line-height: 16px;
+  font-weight: 500;
+}
+[data-question-form] [data-question-tabs] > div > button > span.line-through {
+  color: var(--subtle-foreground);
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+}
+[data-question-form] > div:has([data-question-tabs]) > span.shrink-0 {
+  font-size: var(--text-xs);
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--subtle-foreground);
+}
+/* question prompt & optional subtitle */
+[data-question-form] fieldset > .font-medium.text-foreground {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+  color: var(--foreground);
+}
+[data-question-form] fieldset > .font-medium.text-foreground p {
+  margin: 0;
+}
+[data-question-form] fieldset > .font-medium.text-foreground p + p {
+  margin-top: 6px;
+}
+[data-question-form] fieldset > .font-medium.text-foreground code:not(pre code) {
+  font-size: 0.84em;
+  font-weight: 500;
+  padding: 0 3.5px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+.dark [data-question-form] fieldset > .font-medium.text-foreground code:not(pre code) {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+[data-question-form] fieldset > div.text-xs.text-muted-foreground {
+  margin-top: 4px;
+  font-size: var(--text-xs);
+  line-height: 16px;
+  color: var(--subtle-foreground);
+}
+/* options list (Claude's question widget): borderless rows that fill */
+[data-question-form] fieldset > div.space-y-0\.5 {
+  margin: 10px -8px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+[data-question-form] fieldset > div.space-y-0\.5 > * {
+  margin-block: 0;
+}
+[data-question-form] fieldset button[aria-pressed] {
+  position: relative;
+  min-height: 44px;
+  padding: 8px 40px 8px 10px;
+  gap: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  align-items: center;
+  transition: background-color 80ms ease;
+}
+[data-question-form] fieldset button[aria-pressed]:hover {
+  background: var(--state-hover);
+}
+[data-question-form] fieldset button[aria-pressed="true"],
+.dark [data-question-form] fieldset button[aria-pressed="true"] {
+  background: var(--state-active);
+}
+/* indicator: radios hide when a shortcut badge carries the choice; checkboxes
+   (multi-select) stay as crisp 18px boxes in the accent */
+[data-question-form] fieldset button[aria-pressed]:has(> kbd) > span:first-child.rounded-full {
+  display: none;
+}
+[data-question-form] fieldset button[aria-pressed] > span:first-child {
+  width: 18px;
+  height: 18px;
+  border-width: 1.5px;
+  border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  background: transparent;
+  transition: background-color 80ms ease, border-color 80ms ease;
+}
+[data-question-form] fieldset button[aria-pressed] > span:first-child.rounded {
+  border-radius: 5px;
+}
+[data-question-form] fieldset button[aria-pressed="true"] > span:first-child {
+  border-color: var(--cc-send);
+  background: var(--cc-send);
+  color: #ffffff;
+}
+[data-question-form] fieldset button[aria-pressed]:has(> span:first-child.rounded:not(.rounded-full)) > kbd {
+  display: none;
+}
+[data-question-form] fieldset button[aria-pressed] > kbd {
+  order: -1;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: var(--cc-control-bg);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 1;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  transition: background-color 80ms ease, color 80ms ease;
+}
+[data-question-form] fieldset button[aria-pressed]:hover > kbd {
+  background: color-mix(in oklab, var(--foreground) 10%, transparent);
+  color: var(--foreground);
+}
+[data-question-form] fieldset button[aria-pressed="true"] > kbd {
+  background: var(--foreground);
+  color: var(--background);
+}
+/* label + description */
+[data-question-form] fieldset button[aria-pressed] > span:nth-child(2) > span:first-child {
+  font-size: var(--text-sm);
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--foreground);
+}
+[data-question-form] fieldset button[aria-pressed] > span:nth-child(2) > span:nth-child(2) {
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--subtle-foreground);
+}
+/* trailing arrow on single-choice rows (radio options) */
+[data-question-form] fieldset button[aria-pressed]:has(> span:first-child.rounded-full)::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  translate: 0 -50%;
+  background-color: var(--subtle-foreground);
+  opacity: 0.55;
+  --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.75%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M5%2012h14%22/%3E%3Cpath%20d=%22M13%206l6%206-6%206%22/%3E%3C/svg%3E");
+  mask: var(--cc-m) center / 16px 16px no-repeat;
+  -webkit-mask: var(--cc-m) center / 16px 16px no-repeat;
+  transition: opacity 80ms ease;
+}
+[data-question-form] fieldset button[aria-pressed]:is(:hover, [aria-pressed="true"]):has(> span:first-child.rounded-full)::after {
+  opacity: 1;
+  background-color: var(--foreground);
+}
+/* "Other…" (free text) row: muted label, pencil badge instead of a radio/number */
+[data-question-form] fieldset > div.space-y-0\.5 > button[aria-pressed] > kbd {
+  font-size: 0;
+  color: transparent;
+}
+[data-question-form] fieldset > div.space-y-0\.5 > button[aria-pressed] > kbd::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background-color: var(--muted-foreground);
+  --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.75%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8.17%2019.83L19.83%208.17a2.83%202.83%200%200%200-4-4L4.17%2015.83A2%202%200%200%200%203.6%2017.2V20.4h3.2a2%202%200%200%200%201.37-.57Z%22/%3E%3Cpath%20d=%22M14.5%205.5l4%204%22/%3E%3C/svg%3E");
+  mask: var(--cc-m) center / 14px 14px no-repeat;
+  -webkit-mask: var(--cc-m) center / 14px 14px no-repeat;
+}
+[data-question-form] fieldset > div.space-y-0\.5 > button[aria-pressed="true"] > kbd::before {
+  background-color: var(--background);
+}
+[data-question-form] fieldset > div.space-y-0\.5 > button[aria-pressed]::after {
+  display: none;
+}
+[data-question-form] fieldset > div.space-y-0\.5 > button[aria-pressed]:not([aria-pressed="true"]) > span:nth-child(2) > span:first-child {
+  color: var(--subtle-foreground);
+}
+[data-question-form] fieldset pre {
+  margin: 8px 0 2px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border-color: var(--cc-code-border);
+  background: var(--cc-code-bg);
+}
+[data-question-form] fieldset textarea {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--cc-input-bg);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+  color: var(--foreground);
+}
+[data-question-form] fieldset textarea:is(:focus, :focus-visible) {
+  border-color: var(--cc-send);
+  outline: none;
+  box-shadow: var(--cc-focus-glow);
+}
+/* footer: no divider (Claude), Cancel as a quiet text button on the text */
+[data-question-form] > div:last-child {
+  position: sticky;
+  bottom: -14px;
+  margin-top: 12px;
+  margin-bottom: -14px;
+  padding-top: 8px;
+  padding-bottom: 14px;
+  border-top: 0;
+  background: var(--cc-composer-surface);
+}
+[data-question-form] > div:last-child > button:first-child {
+  height: var(--cc-l);
+  margin-left: -10px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+[data-question-form] > div:last-child > button:first-child:not(:disabled):hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-question-form] > div:last-child > div {
+  gap: 4px;
+}
+[data-question-form] > div:last-child > div > button:not(:last-child) {
+  height: var(--cc-l);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--foreground);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  box-shadow: none;
+}
+[data-question-form] > div:last-child > div > button:not(:last-child):not(:disabled):hover {
+  background: var(--state-hover);
+}
+[data-question-form] > div:last-child > div > button:last-child {
+  height: var(--cc-l);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  box-shadow: none;
+}
+[data-question-form] > div:last-child > div > button:last-child:disabled {
+  background: var(--cc-control-bg);
+  color: var(--subtle-foreground);
+  opacity: 1;
+}
+[data-question-form] > div:last-child > div > button:last-child:not(:disabled):hover {
+  opacity: 0.88;
+}
 [data-promptbox-editor-scroll] {
   font-size: var(--text-base);
 }
@@ -2482,8 +3265,14 @@ li[data-queued-message-inline-editor] [data-follow-up-composer-footer] button {
 form[data-promptbox] [data-promptbox-expanded-only] > .mx-3 {
   margin-inline: 16px;
 }
-/* inner buttons: L [S1][S2] — icon-only controls only; labeled submit
-   buttons and the Send options chevron half have their own geometry below */
+/* symmetric 8px right inset in expanded composer (matching 8px left/top/bottom */
+form[data-promptbox] [data-promptbox-action-row] {
+  padding-right: 8px;
+}
+form[data-promptbox] div.absolute:has(> button[aria-label="Collapse prompt box"]) {
+  right: 8px;
+}
+/* inner buttons: L [S1][S2] — icon-only controls only; labeled submit */
 [data-promptbox] button {
   border-radius: 8px;
 }
@@ -2519,31 +3308,24 @@ button[aria-label="Collapse prompt box"] {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
-/* send split button: the one accent control, white glyphs [S8].
-   The app shades hovered/open halves with color-mix(--background 15%,
-   transparent) !important in @layer utilities: overriding --background
-   here keeps the tint a subtle darken (~8% black) in BOTH light and dark
-   modes instead of washing light-mode green out with white, and disables
-   it when the chevron half is collapsed (single button). */
+/* send split button: Deeptalk-style per-segment accent hover — the container
+   stays blue (--cc-send), and ONLY the hovered/open half turns green
+   (--cc-send-hover) or pressed (--cc-send-active). [S8] */
 [data-promptbox-send-menu] {
   --background: transparent;
   background: var(--cc-send);
   color: #ffffff;
   border-radius: 8px;
 }
-[data-promptbox-send-menu]:has(button[aria-label="Send options"]:not([aria-hidden="true"])) {
-  --background: rgba(0, 0, 0, 0.55);
-}
-/* not while send is disabled (empty field): nothing to press there */
-[data-promptbox-send-menu]:not(:has([data-promptbox-submit-action][disabled])):hover {
-  background: var(--cc-send-hover);
-}
-[data-promptbox-send-menu]:not(:has([data-promptbox-submit-action][disabled])):active {
-  background: var(--cc-send-active);
-}
 [data-promptbox-send-menu] button {
   height: var(--cc-l);
   color: #ffffff !important; /* app sets [&_button]:!text-inherit */
+}
+[data-promptbox-send-menu]:not(:has([data-promptbox-submit-action][disabled])) button:not([disabled]):is(:hover, [data-state="open"]) {
+  background: var(--cc-send-hover) !important;
+}
+[data-promptbox-send-menu]:not(:has([data-promptbox-submit-action][disabled])) button:not([disabled]):active {
+  background: var(--cc-send-active) !important;
 }
 [data-promptbox-send-menu] [data-promptbox-submit-action] {
   border-radius: 8px;
@@ -2551,9 +3333,7 @@ button[aria-label="Collapse prompt box"] {
 [data-promptbox-send-menu]:has(button[aria-label="Send options"]:not([aria-hidden="true"])) [data-promptbox-submit-action] {
   border-radius: 8px 0 0 8px;
 }
-/* Send options chevron half: collapsed to 0 when empty (aria-hidden),
-   24px wide with a 16px chevron and a 1px hairline seam when split —
-   matching the page header's split button [S1][S2][S4] */
+/* Send options chevron half: 28px when split, send half stays 32px in both states */
 [data-promptbox-send-menu] button[aria-label="Send options"] {
   min-width: 0;
   padding-inline: 0;
@@ -2565,19 +3345,34 @@ button[aria-label="Collapse prompt box"] {
   overflow: hidden;
 }
 [data-promptbox-send-menu] button[aria-label="Send options"]:not([aria-hidden="true"]) {
-  width: 24px;
-  min-width: 24px;
-  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  width: 28px;
+  min-width: 28px;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
 }
 [data-promptbox-send-menu] button[aria-label="Send options"] [data-icon-root] {
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
+[data-promptbox-send-menu]:hover button[aria-label="Send options"] [data-icon-root],
 [data-promptbox-send-menu] button[aria-label="Send options"][data-state="open"] [data-icon-root] {
   opacity: 1;
 }
 [data-promptbox-send-menu] [data-icon-root] {
   color: #ffffff;
+}
+/* paper-plane glyph for Send (replaces CornerDownLeft while leaving Loading,
+   Queue, Steer, Stop and Schedule icons untouched) */
+:is(button[data-promptbox-submit-action], [data-promptbox-voice-controls] button) svg[data-icon="CornerDownLeft"] {
+  display: inline-block;
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+  background: currentColor;
+  --cc-m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.1 -0.6 24 24' fill='none'%3E%3Cpath d='M21.0477 3.05293C18.8697 0.707363 2.48648 6.4532 2.50001 8.551C2.51535 10.9299 8.89809 11.6617 10.6672 12.1581C11.7311 12.4565 12.016 12.7625 12.2613 13.8781C13.3723 18.9305 13.9301 21.4435 15.2014 21.4996C17.2278 21.5892 23.1733 5.342 21.0477 3.05293Z' stroke='%23000' stroke-width='2.1' stroke-linejoin='round'/%3E%3Cpath d='M11.5 12.5L15 9' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  mask: var(--cc-m) center / contain no-repeat;
+  -webkit-mask: var(--cc-m) center / contain no-repeat;
+}
+:is(button[data-promptbox-submit-action], [data-promptbox-voice-controls] button) svg[data-icon="CornerDownLeft"] > * {
+  display: none;
 }
 
 /* while a run is going the same slot shows "Stop run": same 32 square,
@@ -2600,10 +3395,7 @@ button[aria-label="Collapse prompt box"] {
   width: 12px;
   height: 12px;
 }
-/* a lone submit button (no send menu: editing a queued message, or a
-   composer with no send options) is the same accent control; the app
-   paints it foreground-on-background and the action-row icon colour then
-   made the glyph invisible */
+/* a lone submit button (no send menu: editing a queued message, or a */
 [data-promptbox-submit-group] button[data-promptbox-submit-action]:not([data-promptbox-send-menu] *) {
   margin-left: 4px;
   background: var(--cc-send);
@@ -2619,10 +3411,7 @@ button[aria-label="Collapse prompt box"] {
   background: var(--cc-send-active);
 }
 
-/* voice input overlay: cancel (ghost) · stop & add to draft (neutral
-   fill) · send (the accent — it is the send control in a third state).
-   Same 32 / r8 box as every composer button; the generic action-row icon
-   colour must not reach the two filled buttons. [S1][S4][S8] */
+/* voice input overlay: cancel (ghost) · stop & add to draft (neutral */
 [data-promptbox-voice-controls] button {
   width: var(--cc-l);
   border-radius: 8px;
@@ -2664,11 +3453,7 @@ button[aria-keyshortcuts="Control+Shift+M"] [data-icon-root] {
   height: var(--cc-icon-m);
   color: var(--cc-icon);
 }
-/* COMPOSER FOOTER ROW (under the field — thread & new-thread):
-   Claude-style sleek, uniform 24px (S) low-profile pills on BOTH left and
-   right edges, aligned flush with the composer's inner button edges, 12px
-   regular weight, 14px icons, 12px chevrons, 6px radius, consistent padding
-   and hover fill across every single control. [S1][S4][S5][S6] */
+/* COMPOSER FOOTER ROW (under the field — thread & new-thread): */
 :is([data-follow-up-composer-footer], [data-new-thread-footer]) {
   min-height: var(--cc-s);
   max-height: var(--cc-s);
@@ -2698,8 +3483,7 @@ button[aria-keyshortcuts="Control+Shift+M"] [data-icon-root] {
 :is([data-follow-up-composer-footer], [data-new-thread-footer]) [data-option-display] > span {
   gap: 5px;
 }
-/* every interactive labeled button on the footer row (Project picker,
-   Environment/branch copy, Default, Full Access, etc.) — one unified 24px pill */
+/* every interactive labeled button on the footer row (Project picker, */
 :is([data-follow-up-composer-footer], [data-new-thread-footer]) button {
   height: var(--cc-s);
   min-height: var(--cc-s);
@@ -2715,6 +3499,32 @@ button[aria-keyshortcuts="Control+Shift+M"] [data-icon-root] {
 :is([data-follow-up-composer-footer], [data-new-thread-footer]) button:hover {
   background: var(--state-hover);
   color: var(--foreground);
+}
+/* context-window ring: 2.5px stroke so the arc stays inside its 16px box */
+:is([data-follow-up-composer-footer], [data-new-thread-footer]) button[aria-label^="Context window"] {
+  width: var(--cc-s);
+  min-width: var(--cc-s);
+  padding: 0;
+  margin: 0;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+}
+:is([data-follow-up-composer-footer], [data-new-thread-footer]) button[aria-label^="Context window"]:is(:hover, [data-state="open"]) {
+  background: transparent;
+  color: var(--foreground);
+}
+button[aria-label^="Context window"] svg {
+  overflow: visible;
+  color: inherit;
+}
+button[aria-label^="Context window"] svg circle {
+  stroke-width: 2.5px;
+}
+button[aria-label^="Context window"] svg circle:first-child {
+  stroke: color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+button[aria-label^="Context window"]:is(:hover, [data-state="open"]) svg circle:first-child {
+  stroke: color-mix(in oklab, var(--foreground) 18%, transparent);
 }
 :is([data-follow-up-composer-footer], [data-new-thread-footer]) button[data-state="open"] {
   background: var(--state-active);
@@ -2757,13 +3567,8 @@ button[aria-keyshortcuts="Control+Shift+M"] [data-icon-root] {
   height: 15px;
 }
 
-/* ---------------------------------------------------------------------
-   11. MENUS & POPOVERS — 12 radius, 4 padding, 8-radius 32 items [S4][S7]
-   --------------------------------------------------------------------- */
-/* Cursor-style anchored dropdown motion (exception to [S9]): crisp 150ms
-   exponential ease-out on open (`backwards` releases the composite layer once
-   settled so text stays sharp at 1.25 dppx), snappy 100ms exit (`forwards`
-   prevents a pre-unmount flicker), and subtle 80ms item hover glide. */
+/* 11. MENUS & POPOVERS — 12 radius, 4 padding, 8-radius 32 items [S4][S7] */
+/* Cursor-style anchored dropdown motion (exception to [S9]): crisp 150ms */
 @keyframes cc-dropdown-in {
   from {
     opacity: 0;
@@ -2823,14 +3628,11 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
     animation: none !important;
   }
 }
-/* popover internals paint with bg-background (sticky section labels,
-   tab strips): inside a popover, "background" is the popover surface */
+/* popover internals paint with bg-background (sticky section labels, */
 [data-radix-popper-content-wrapper] > * {
   --background: var(--popover);
 }
-/* every line drawn INSIDE a popover (section borders of the model picker,
-   menu separators) is the one separator colour; the popover's own outline
-   keeps --border because the override starts at its children */
+/* every line drawn INSIDE a popover (section borders of the model picker, */
 [data-radix-popper-content-wrapper] > * > * {
   --border: var(--cc-sep);
   --border-hairline: var(--cc-sep);
@@ -2838,9 +3640,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
 [data-radix-menu-content] {
   padding: 4px;
 }
-/* Model picker rows omit role="option" when a provider has <= 5 models
-   (no Search combobox, e.g. Grok) or inside the "More models" submenu;
-   branch picker rows use [data-branch-picker-row] without role="option". */
+/* Model picker rows omit role="option" when a provider has <= 5 models */
 [data-radix-menu-content] [role^="menuitem"],
 [data-radix-popper-content-wrapper] [role="option"],
 [data-radix-popper-content-wrapper] > [role="dialog"] button:not([role]):has(> span.truncate + span > [data-icon="Check"]),
@@ -2859,17 +3659,12 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
-/* one highlight for every row in every popover: menus and the model
-   picker use --state-hover; searchable pickers (parent thread, project,
-   command lists) paint the app's --accent instead, which in dark is
-   DARKER than the popover itself. Same fill, same text colour. */
+/* one highlight for every row in every popover: menus and the model */
 [cmdk-item][data-selected="true"] {
   background: var(--state-hover);
   color: var(--popover-foreground);
 }
-/* Drawn as a border, not as the app's 1px-high background strip: at a
-   fractional display scale (1.25) a strip lands on 1 or 2 device pixels
-   depending on its position, a border is always snapped to exactly one. */
+/* Drawn as a border, not as the app's 1px-high background strip: at a */
 [data-radix-popper-content-wrapper] [role="separator"]:not([aria-orientation="vertical"]) {
   height: 0;
   margin: 4px -4px;
@@ -2877,8 +3672,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   border-top: 1px solid var(--cc-sep);
   background: none;
 }
-/* message-actions timestamp footer: bleed its top divider edge-to-edge
-   like [role="separator"], keeping the label on the menu items' column */
+/* message-actions timestamp footer: bleed its top divider edge-to-edge */
 [data-radix-menu-content] [data-message-metadata] {
   margin-inline: -4px;
   padding-inline: 12px;
@@ -2901,14 +3695,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   border-radius: 8px;
 }
 
-/* ---------------------------------------------------------------------
-   11b. PICKER POPOVERS (model, project) — the menu language, not a
-   second one. Everything that is a row is a menu row (32 / r8 / 14px /
-   16 icon); icons sit on one 13px column, text on one 37px column;
-   every section label is the same 28px caption; anything that is a
-   "choose one of N" inside a popover is a filled pill, never an
-   underline. [S1][S4][S7]
-   --------------------------------------------------------------------- */
+/* 11b. PICKER POPOVERS (model, project) — the menu language, not a */
 /* section captions: "Model", "Reasoning", "Project", "Permission mode" */
 [data-radix-popper-content-wrapper] > [role="dialog"] .sticky.text-xs,
 [data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-group-heading],
@@ -2920,7 +3707,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   line-height: 16px;
   color: var(--muted-foreground);
 }
-/* search row: 32 high, text in the row size, lens on the icon column */
+/* search row: a real field — 4px inset in the popover (so the focus glow has */
 [data-radix-popper-content-wrapper] > [role="dialog"] input[role="combobox"] {
   height: var(--cc-l);
   font-size: var(--text-sm);
@@ -2929,27 +3716,76 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   color: var(--muted-foreground);
   opacity: 1;
 }
-[data-radix-popper-content-wrapper] > [role="dialog"] div:has(> div > input[role="combobox"]) {
+[data-radix-popper-content-wrapper] > [role="dialog"] div:not([cmdk-root]):has(> div:not([cmdk-input-wrapper]) > input[role="combobox"]) {
+  padding: 4px;
+  border-bottom: 0;
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] div:not([cmdk-root]):has(> div:not([cmdk-input-wrapper]) > input[role="combobox"]) input[role="combobox"] {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--cc-input-bg);
+  box-shadow: none;
+  outline: none;
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] div:not([cmdk-root]):has(> div:not([cmdk-input-wrapper]) > input[role="combobox"]) input[role="combobox"]:hover {
+  background: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] div:not([cmdk-root]):has(> div:not([cmdk-input-wrapper]) > input[role="combobox"]) input[role="combobox"]:is(:focus, :focus-visible) {
+  border-color: var(--cc-send);
+  background: var(--popover);
+  box-shadow: var(--cc-focus-glow);
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] div:not([cmdk-input-wrapper]):has(> input[role="combobox"]) > [data-icon="Search"].absolute {
+  left: 10px;
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] div:not([cmdk-input-wrapper]):has(> [data-icon="Search"].absolute) > input[role="combobox"] {
+  padding-left: 34px;
+}
+/* cmdk search popovers ("Search threads…", project/branch pickers): wrap icon */
+[data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-input-wrapper] {
+  height: var(--cc-l);
+  margin: 4px 4px 0;
+  padding: 0 8px 0 10px;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--cc-input-bg);
+  box-shadow: none;
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-input-wrapper]:hover {
+  background: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-input-wrapper]:focus-within {
+  border-color: var(--cc-send);
+  background: var(--popover);
+  box-shadow: var(--cc-focus-glow);
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-input-wrapper] > [data-icon="Search"] {
+  margin-right: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+[data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-input-wrapper] > input[cmdk-input] {
+  height: 100%;
+  min-height: 0;
   padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  font-size: var(--text-sm);
 }
-[data-radix-popper-content-wrapper] > [role="dialog"] div:has(> input[role="combobox"]) > [data-icon="Search"].absolute {
-  left: 12px;
-}
-[data-radix-popper-content-wrapper] > [role="dialog"] div:has(> [data-icon="Search"].absolute) > input[role="combobox"] {
-  padding-left: 36px;
-}
-/* command-list pickers (project): wide enough that a row label stays on
-   one line at the row text size; the list shows 5.5 rows so the cut row
-   says "scroll" */
+/* command-list pickers (project): wide enough that a row label stays on */
 [data-radix-popper-content-wrapper] > [role="dialog"]:has(> [cmdk-root]) {
   min-width: 240px;
 }
 [data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-group-items] > .overflow-y-auto {
   max-height: calc(5.5 * var(--cc-l));
 }
-/* provider tabs: square row-height pills on the icon column (scoped strictly
-   to the Providers group so vertical button[aria-pressed] lists like the
-   Microphone input-device picker keep full-width rows) */
+/* provider tabs: square row-height pills on the icon column (scoped strictly */
 [data-radix-popper-content-wrapper] > [role="dialog"] [role="group"][aria-label="Providers"]:has(> button[aria-pressed]) {
   padding: 4px 4px 0;
   gap: 2px;
@@ -2982,8 +3818,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   padding: 6px 8px;
   border-radius: 8px;
 }
-/* "More models" is a submenu row: same row, chevron at the far right.
-   Match both [role="listbox"] (searchable) and .overflow-y-auto (<= 5 models). */
+/* "More models" is a submenu row: same row, chevron at the far right. */
 [data-radix-popper-content-wrapper] > [role="dialog"] [role="listbox"] > button[aria-haspopup="menu"],
 [data-radix-popper-content-wrapper] > [role="dialog"] .overflow-y-auto > button[aria-haspopup="menu"] {
   min-height: var(--cc-l);
@@ -3053,8 +3888,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
 [data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-separator][role="separator"] {
   margin: 4px 0 0;
 }
-/* app logos in menus: keep BB's 20px (size-5) so squircle icons stay crisp
-   and legible, and keep fallback glyph slots at 20px so all menu labels align */
+/* app logos in menus: keep BB's 20px (size-5) so squircle icons stay crisp */
 [data-radix-menu-content] [role^="menuitem"] > img {
   width: var(--cc-icon-l);
   height: var(--cc-icon-l);
@@ -3064,20 +3898,13 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   width: var(--cc-icon-l);
   height: var(--cc-icon-l);
 }
-/* the glyph is pinned to 14px by an !important utility in a cascade
-   layer (unbeatable from here), so it is scaled up to 16px inside the 20px box */
+/* the glyph is pinned to 14px by an !important utility in a cascade */
 [data-radix-menu-content] [role^="menuitem"] > span.size-5 > [data-icon-root] {
   transform: scale(1.143);
 }
 
-/* ---------------------------------------------------------------------
-   11c. POPOVER PLACEMENT — nothing touches the window edge [S5]
-   --------------------------------------------------------------------- */
-/* The app lets a popover slide along the window edge with no padding, so
-   one that does not fit lands flush against it. The positioning engine
-   keeps the popover's WRAPPER inside the window, so an 8px margin on the
-   content's far side (the side it grows towards) is an 8px gap exactly
-   when it would otherwise touch, and changes nothing when it fits. */
+/* 11c. POPOVER PLACEMENT — nothing touches the window edge [S5] */
+/* The app lets a popover slide along the window edge with no padding, so */
 [data-radix-popper-content-wrapper] > [data-side="bottom"] { margin-bottom: 8px; }
 [data-radix-popper-content-wrapper] > [data-side="top"] { margin-top: 8px; }
 [data-radix-popper-content-wrapper] > [data-side="right"] { margin-right: 8px; }
@@ -3088,9 +3915,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
 [data-radix-popper-content-wrapper] > :is([data-side="left"], [data-side="right"])[data-align="start"] { margin-bottom: 8px; }
 [data-radix-popper-content-wrapper] > :is([data-side="left"], [data-side="right"])[data-align="end"] { margin-top: 8px; }
 [data-radix-popper-content-wrapper] > :is([data-side="left"], [data-side="right"])[data-align="center"] { margin-block: 8px; }
-/* "Customize navigation" is anchored by the app to the whole rail, which
-   puts it in the top-left corner of the window. Anchor it to the "..."
-   button that opened it instead — the spot where its menu just was. */
+/* "Customize navigation" is anchored by the app to the whole rail, which */
 @supports (anchor-name: --a) {
   [data-testid="app-nav-rail"] button[aria-label="More"] {
     anchor-name: --cc-rail-more;
@@ -3140,10 +3965,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   height: var(--cc-l);
 }
 
-/* scrollbars: the app asks for the standard thin scrollbar, which this
-   platform draws with arrow buttons. Handing control back to the
-   ::-webkit-scrollbar rules the app already ships gives the 8px rounded
-   thumb with no buttons and no track. */
+/* scrollbars: the app asks for the standard thin scrollbar, which this */
 * {
   scrollbar-width: auto;
   scrollbar-color: auto;
@@ -3180,11 +4002,7 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   font-size: var(--text-xs);
 }
 
-/* file trees (thread storage): the "N more" row is the only row without
-   the -4px outset the file rows have, so its indent guide sat 4px to the
-   right of theirs and the line jogged. Pull it back onto the same
-   vertical; its label takes the row text size (12, not 10). Guides are
-   borders so they stay one device pixel wide. [S5][S6] */
+/* file trees (thread storage): the "N more" row is the only row without */
 ul.list-none > li.relative:not(.-mx-1):has(> button[aria-expanded]) > span.w-px[aria-hidden="true"] {
   margin-left: -4px;
 }
@@ -3197,25 +4015,17 @@ ul.list-none > li.relative:not(.-mx-1) > button[aria-expanded] {
   font-size: var(--text-xs);
 }
 
-/* thread minimap (table-of-contents dashes): dashes end on one vertical,
-   which is the right edge of the context card above it (12px from the
-   window edge) — the long "current" dash grows leftwards. [S5] */
+/* thread minimap (table-of-contents dashes): dashes end on one vertical, */
 button[aria-label="Thread table of contents"] > span[aria-hidden="true"] {
   align-items: flex-end;
 }
 
-/* A tooltip belongs to the element under the pointer. The app lets the
-   pointer travel onto the tooltip and keeps it open there, which leaves
-   it hanging after a hover-revealed control (message actions) has already
-   hidden. An open tooltip marks its trigger with aria-describedby, so:
-   no described element hovered or keyboard-focused → no tooltip. */
+/* A tooltip belongs to the element under the pointer. The app lets the */
 html:not(:has([aria-describedby]:is(:hover, :focus-visible))) [data-radix-popper-content-wrapper] > [role="tooltip"] {
   visibility: hidden;
 }
 
-/* selection toolbar ("Add to chat · Reply in side chat"): a tooltip you
-   can click — tooltip surface in both modes, L buttons, row text size.
-   2 padding + 8 inner radius = 10 outer. [S1][S4][S7] */
+/* selection toolbar ("Add to chat · Reply in side chat"): a tooltip you */
 [data-radix-popper-content-wrapper] > [role="group"][aria-label="Selection actions"] {
   gap: 0;
   padding: 2px;
@@ -3251,14 +4061,7 @@ html:not(:has([aria-describedby]:is(:hover, :focus-visible))) [data-radix-popper
   background: color-mix(in oklab, var(--cc-tooltip-fg) 22%, transparent);
 }
 
-/* ---------------------------------------------------------------------
-   12. FORMS & SETTINGS (Claude-style borderless sections & controls)
-   Switches are 36x20 pills with a 16px white thumb on the 4px grid,
-   tinted with the theme accent blue when checked [S4][S8]. Settings
-   pages drop card boxes in favour of flat rows separated by subtle
-   hairlines, borderless inline dropdowns, soft-filled action buttons
-   and soft-filled inputs/textareas [S1][S2][S4][S5][S6].
-   --------------------------------------------------------------------- */
+/* 12. FORMS & SETTINGS (Claude-style borderless sections & controls) */
 /* switches (global: settings, popovers, dialogs) */
 button[role="switch"] {
   width: 36px;
@@ -3329,33 +4132,30 @@ main .rounded-lg.border.bg-card {
   border-radius: 12px;
 }
 
-/* --- SETTINGS PAGES (Unified Claude-style grid, dividers & 3-tier scale) ---
-   One predictable system across every core & plugin settings page:
-     Sections  32px air + 1px section divider (--cc-settings-section-sep)
-     Rows      14-16px padding + 1px quiet row hairline (--cc-settings-sep)
-     Buttons   2 tiers only: soft-filled secondary (--cc-control-bg) & primary CTA
-     Type      T1 18px/600 (section h2 & plugin h1) · T2 14px (rows/controls) ·
-               T3 12px (descriptions, eyebrows, back links)
-   --------------------------------------------------------------------- */
-/* unified top-level section rhythm & 1px section dividers across all pages
-   (handles both flat .space-y-8 > section and Mobile's nested .space-y-8) */
+/* --- SETTINGS PAGES (Unified Claude-style grid, dividers & 3-tier scale) --- */
+/* unified top-level section rhythm — pure whitespace, no floating rules */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .space-y-8:has(> section) > *,
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .space-y-8:has(> .space-y-8) > * {
   margin-block: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .space-y-8:has(> section) > :not(:first-child),
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .space-y-8:has(> .space-y-8) > :not(:first-child) {
-  margin-top: 32px;
-  padding-top: 32px;
-  border-top: 1px solid var(--cc-settings-section-sep);
+  margin-top: 36px;
+  padding-top: 0;
+  border-top: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.divide-y:has(> [data-resource-detail-section]) {
   margin-top: 28px;
-  padding-top: 28px;
-  border-top: 1px solid var(--cc-settings-section-sep);
+  padding-top: 0;
+  border-top: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.divide-y:has(> [data-resource-detail-section]) > [data-resource-detail-section] {
+  padding-block: 0;
+  border-top: 0;
+  border-bottom: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.divide-y:has(> [data-resource-detail-section]) > :not(:first-child) {
-  border-top-color: var(--cc-settings-section-sep);
+  margin-top: 32px;
 }
 
 /* T1: all core section headings + plugin page titles (one unified 18px/600 tier) */
@@ -3371,17 +4171,23 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section:not([data-resource-detail-section]) > div:first-child:has(h2),
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section:not([data-resource-detail-section]) > h2 {
-  margin-block-end: 16px;
+  margin-block-end: 12px;
 }
 
-/* T3 eyebrow: plugin resource section labels ("Configuration", etc.) stay quiet
-   under the 18px plugin h1 instead of fighting it */
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section[data-resource-detail-section] > div:first-child > h2 {
+/* T3 eyebrow for the plugin "Configuration" wrapper above plugin h3s; */
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section[data-resource-detail-section="configuration"] > div:first-child > h2 {
   font-size: var(--text-xs);
   line-height: 1rem;
   font-weight: 500;
   letter-spacing: 0;
   color: var(--subtle-foreground);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section[data-resource-detail-section]:not([data-resource-detail-section="configuration"]) > div:first-child > h2 {
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--foreground);
 }
 
 /* T2 sub-headings: uniform h3 across core & plugin pages */
@@ -3393,8 +4199,7 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) h3 {
   letter-spacing: 0;
   color: var(--foreground);
 }
-/* Plugin sub-section headings (e.g. "Connections" in MCP) sit at 16px/600
-   so they anchor their section cleanly under the 12px "Configuration" eyebrow */
+/* Plugin sub-section headings (e.g. "Connections" in MCP) sit at 16px/600 */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-testid="plugin-settings-sections"] > div > h3 {
   font-size: 1rem;
   line-height: 1.375rem;
@@ -3448,8 +4253,7 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.ro
   padding-inline: 8px;
   border-radius: 8px;
 }
-/* MCP connection rows & similar full-width list rows inside plugin settings:
-   match 14px row typography and -8px hover pill bleed so text stays on grid */
+/* MCP connection rows & similar full-width list rows inside plugin settings: */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-bb-plugin="bb--mcp-gateway"] button.grid {
   margin-inline: -8px;
   width: calc(100% + 16px);
@@ -3462,14 +4266,13 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-
   border-bottom-color: var(--cc-settings-sep);
 }
 
-/* multi-row settings lists: hairline separators ONLY between actual setting rows
-   ([data-settings-anchor]) — never glued onto search inputs or fieldsets */
+/* multi-row settings lists: crisp 10px padding hugged to hairline dividers */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4):has(> [data-settings-anchor]) > [data-settings-anchor] {
   margin-block: 0;
-  padding-block: 14px;
+  padding-block: 10px;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4):has(> [data-settings-anchor]) > [data-settings-anchor]:first-child {
-  padding-top: 4px;
+  padding-top: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4):has(> [data-settings-anchor]) > [data-settings-anchor]:last-child {
   padding-bottom: 0;
@@ -3477,8 +4280,13 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.ro
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4):has(> [data-settings-anchor]) > [data-settings-anchor] + [data-settings-anchor] {
   border-top: 1px solid var(--cc-settings-sep);
 }
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4) > div.not-first\:border-t {
+  margin-top: 0;
+  padding-top: 10px;
+  border-top-color: var(--cc-settings-sep);
+}
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > [data-settings-anchor]:only-child {
-  padding-top: 4px;
+  padding-top: 0;
 }
 /* Keyboard search input & shortcut groups: clean spacing, zero glued hairlines */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > .space-y-5 > input {
@@ -3494,18 +4302,125 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.ro
   margin-block: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section:not(:first-child) {
-  margin-top: 28px;
-  padding-top: 24px;
-  border-top: 1px solid var(--cc-settings-section-sep);
+  margin-top: 32px;
+  padding-top: 0;
+  border-top: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section > h3 {
   margin-bottom: 8px;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section > .divide-y > div {
+  padding-block: 10px;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section > .divide-y > div:first-child {
+  padding-top: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section > .divide-y > div:last-child {
+  padding-bottom: 0;
 }
 
 /* unify existing internal list dividers with the same delicate hairline */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .divide-y > :not(:first-child),
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > .border-t {
   border-top-color: var(--cc-settings-sep);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .divide-y > :not(:last-child) {
+  border-bottom-color: var(--cc-settings-sep);
+}
+
+/* plugin & resource detail tables ("Capabilities", "Background services", */
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-detail-section] hr {
+  border-color: var(--cc-settings-sep);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-detail-section] dl dt {
+  font-size: var(--text-xs);
+  line-height: 1rem;
+  color: var(--subtle-foreground);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-detail-section] dl dd {
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-detail-section] dl dd .font-mono {
+  font-size: var(--text-xs);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table :is(th, td) {
+  background: transparent;
+  border-left: 0;
+  border-right: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tr > :first-child {
+  padding-left: 0;
+  padding-right: 16px;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tr > :not(:first-child) {
+  padding-left: 0;
+  padding-right: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tr > :not(:first-child):not(:last-child) {
+  padding-right: 16px;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table thead tr {
+  border-bottom-color: var(--cc-settings-sep);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table thead th {
+  padding-top: 0;
+  padding-bottom: 8px;
+  font-size: var(--text-xs);
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--subtle-foreground);
+  vertical-align: bottom;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr > :is(th, td) {
+  padding-block: 10px;
+  font-size: var(--text-sm);
+  line-height: 1.25rem;
+  vertical-align: middle;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table:not(:has(> thead)) tbody tr:first-child > :is(th, td) {
+  padding-top: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr:last-child > :is(th, td) {
+  padding-bottom: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr.grid {
+  align-items: start;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr.grid > th {
+  border-bottom: 0;
+  align-items: flex-start;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr.grid > th > span {
+  align-items: flex-start;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr.grid > th > span > span:first-child {
+  height: 1.25rem;
+  align-items: center;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody :is(th, td) :is(.text-xs, .leading-relaxed, a) {
+  font-size: inherit;
+  line-height: 1.25rem;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody :is(th, td) .font-mono,
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody :is(th, td) .font-mono a {
+  font-size: var(--text-xs);
+  line-height: 1.25rem;
+}
+
+/* plugin detail "More from this author" rows: match grid column width to the */
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-row="true"]:has(> span:first-child > span.size-10) {
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-row="true"]:has(> span:first-child > span.size-10) > span:first-child {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-list-panel] > .divide-y > [data-resource-row="true"]:first-child {
+  padding-top: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-list-panel] > .divide-y > [data-resource-row="true"]:last-child {
+  padding-bottom: 0;
 }
 
 /* nested reorderable list (Appearance -> Sidebar footer): flat with hairlines */
@@ -3541,21 +4456,25 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) header
   margin-right: 0;
 }
 
-/* inline status badges ("Installed", "Early access", "Default", "Disabled"):
-   one soft borderless pill style (amber Experimental badge keeps its surface) */
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) span:is(.rounded-sm, .rounded).border.border-border:not(.bg-surface-attention) {
-  border-color: transparent;
-  background: var(--cc-control-bg);
-  border-radius: 6px;
-  padding: 3px 6px;
+/* inline status badges ("Early access", "Beta", "Installed", "Default", */
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span.inline-flex.items-center:is(.rounded-sm, .rounded).border.text-2xs {
+  border: 0;
+  border-radius: 9999px;
+  height: 20px;
+  padding: 0 8px;
   font-size: 11px;
-  line-height: 1;
+  line-height: 16px;
   font-weight: 500;
+}
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span.inline-flex.items-center:is(.rounded-sm, .rounded).border.text-2xs > span {
+  line-height: 16px;
+}
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span.inline-flex.items-center:is(.rounded-sm, .rounded).border.border-border:not(.bg-surface-attention) {
+  background: var(--cc-control-bg);
   color: var(--subtle-foreground);
 }
 
-/* segmented tabs inside settings (e.g. MCP Overview | Tools): Claude-style
-   32px track with lifted lighter active pill (28px / r6 concentric) */
+/* segmented tabs inside settings (e.g. MCP Overview | Tools): Claude-style */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [role="tablist"] {
   height: var(--cc-l);
   padding: 2px;
@@ -3651,8 +4570,7 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button
   height: var(--cc-icon-m);
   color: var(--subtle-foreground);
 }
-/* align chevron flush with right-hand switches/buttons without clamping
-   the button's own intrinsic width (offset on the slot, not the button) */
+/* align chevron flush with right-hand switches/buttons without clamping */
 @container settings (min-width: 36rem) {
   main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-control-placement="inline"] > .shrink-0:has(button:is([aria-haspopup], [role="combobox"]).justify-between:not(.rounded-l-none):not(.rounded-r-none):last-child) {
     margin-right: -8px;
@@ -3672,14 +4590,12 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button
   }
 }
 
-/* soft-filled borderless action buttons — ONE consistent tier for all
-   secondary actions across every settings page (including labeled ghost
-   actions like "+ Add mobile device", "Sign out", "Test") */
+/* soft-filled borderless action buttons — ONE consistent tier for all */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not(.flex):not(.grid) {
   display: inline-flex;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
-  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none),
+  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]),
   button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"])))
 ) {
   align-items: center;
@@ -3699,23 +4615,71 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
   box-shadow: none;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
-  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none),
+  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]),
   button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"])))
 ):not(:disabled):hover {
   background: var(--cc-control-hover);
   color: var(--foreground);
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
-  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none),
+  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]),
   button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"])))
 ):not(:disabled):active {
   background: var(--cc-control-active);
 }
+/* Keyboard shortcut recorder pills + Clear/Reset icon buttons: uniform 32px */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"] {
-  padding-inline: 10px;
-  font-family: var(--font-mono);
+  align-items: center;
+  justify-content: center;
+  height: var(--cc-l);
+  min-height: var(--cc-l);
+  min-width: 112px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--cc-control-bg);
+  color: var(--foreground);
+  font-family: var(--font-sans);
   font-size: var(--text-xs);
+  line-height: 16px;
   font-weight: 500;
+  box-shadow: none;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"]:not(:disabled):hover {
+  background: var(--cc-control-hover);
+  color: var(--foreground);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"]:not(:disabled):active {
+  background: var(--cc-control-active);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"] kbd {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  line-height: 16px;
+  font-weight: 500;
+  color: inherit;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"][aria-label$="unassigned"] {
+  font-weight: 400;
+  color: var(--subtle-foreground);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button:is([aria-label^="Clear shortcut for"], [aria-label^="Reset shortcut for"]) {
+  width: var(--cc-l);
+  height: var(--cc-l);
+  border-radius: 8px;
+  color: var(--subtle-foreground);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button:is([aria-label^="Clear shortcut for"], [aria-label^="Reset shortcut for"]):not(:disabled):hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Clear shortcut for"] [data-icon-root] {
+  width: 15px;
+  height: 15px;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Reset shortcut for"] [data-icon-root] {
+  width: 14px;
+  height: 14px;
 }
 /* primary filled buttons in settings (standalone & split buttons like "+ New plugin | ˅") */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(button, a).bg-foreground:not(.flex):not(.grid) {
@@ -3766,11 +4730,20 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
   textarea
-):is(:focus, :focus-visible) {
-  border-color: var(--border);
-  background: var(--cc-input-bg);
+):is(:focus, :focus-visible),
+:is(main, [role="dialog"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea
+):is(.border-input, .border-border):not([data-promptbox] *):is(:focus, :focus-visible) {
+  border-color: var(--cc-send);
   outline: none;
-  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 25%, transparent);
+  box-shadow: var(--cc-focus-glow);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea
+):is(:focus, :focus-visible) {
+  background: var(--cc-input-bg);
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
@@ -3798,13 +4771,7 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.ro
   border-radius: 10px;
 }
 
-/* ---------------------------------------------------------------------
-   13. DIFFS (Changes panel & @pierre/diffs) — Cursor-style full-bleed diffs
-   Flat single-surface canvas with clean 1px full-bleed horizontal dividers
-   (toolbar / file header / code / next file) and zero nested card wrappers
-   or wasted side margins. Soft opaque line tints, crisp muted bars, and
-   single-row aligned controls. [S1][S2][S4][S5][S6]
-   --------------------------------------------------------------------- */
+/* 13. DIFFS (Changes panel & @pierre/diffs) — Cursor-style full-bleed diffs */
 #thread-detail-secondary-panel {
   --cc-diff-bg: var(--canvas);
 }
@@ -3898,9 +4865,7 @@ diffs-container {
   height: var(--cc-icon-m);
 }
 
-/* Status/truncation banners ("Showing the first 500 changed files...", repo
-   errors) sit with clean breathing room below the toolbar divider, separated
-   from the full-bleed file list by a single 1px hairline */
+/* Status/truncation banners ("Showing the first 500 changed files...", repo */
 [data-bb-plugin="bb--git"]:has([data-testid="git-diff-toolbar-selector-slot"]) div[role="status"] {
   margin: 10px 12px;
   padding: 8px 12px;
@@ -3914,9 +4879,7 @@ diffs-container {
 [data-bb-plugin="bb--git"]:has([data-testid="git-diff-toolbar-selector-slot"]) div[role="status"] + .overflow-y-auto {
   border-top: 1px solid var(--cc-settings-sep);
 }
-/* Scroll list & file blocks: full-bleed edge-to-edge, separated by exact 1px
-   hairlines (bottom border on each file block, bottom border on file header
-   ONLY when expanded — never doubling up to 2px between collapsed files) */
+/* Scroll list & file blocks: full-bleed edge-to-edge, separated by exact 1px */
 [data-bb-plugin="bb--git"]:has([data-testid="git-diff-toolbar-selector-slot"]) .overflow-y-auto.px-4 {
   padding: 0;
 }
@@ -3926,8 +4889,7 @@ diffs-container {
 [data-bb-plugin="bb--git"] [data-index] {
   padding-bottom: 0 !important; /* app: inline padding-bottom: 8px */
 }
-/* multi-repo group headers ("harness 1 file", "openspec-store 2 files"):
-   12px horizontal padding matching toolbar & file headers, clean top air */
+/* multi-repo group headers ("harness 1 file", "openspec-store 2 files"): */
 [data-bb-plugin="bb--git"] [data-repo-header] {
   padding: 12px 12px 8px;
   border-bottom: 1px solid var(--cc-settings-sep);
@@ -4026,4 +4988,313 @@ diffs-container {
 }
 [data-bb-plugin="bb--git"] [data-index] > div.overflow-clip > div:not(.sticky):not(.h-0):not(.overflow-hidden) {
   padding: 12px;
+}
+
+/* 14. IN-APP BROWSER TOOLBAR & FIND BAR (Cursor/Claude-style compact bar) */
+div[role="region"][aria-label="Browser navigation"] {
+  height: 36px;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+}
+.dark div[role="region"][aria-label="Browser navigation"] {
+  background: var(--background);
+}
+div[role="region"][aria-label="Browser navigation"] > div {
+  height: 35px;
+  padding: 0 8px;
+  gap: 4px;
+}
+div[role="region"][aria-label="Browser navigation"] button {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  color: var(--subtle-foreground);
+  transition: background-color 80ms ease, color 80ms ease;
+}
+div[role="region"][aria-label="Browser navigation"] button:not(:disabled):hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+div[role="region"][aria-label="Browser navigation"] button [data-icon-root] {
+  width: 15px;
+  height: 15px;
+}
+div[role="region"][aria-label="Browser navigation"] button[aria-label^="Reload"] [data-icon-root] {
+  width: 14px;
+  height: 14px;
+}
+div[role="region"][aria-label="Browser navigation"] form {
+  margin-inline: 4px;
+}
+div[role="region"][aria-label="Browser navigation"] form > div {
+  height: 26px;
+  padding: 0 10px;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--cc-input-bg);
+  transition: background-color 80ms ease, border-color 100ms ease, box-shadow 100ms ease;
+}
+div[role="region"][aria-label="Browser navigation"] form > div:hover {
+  background: var(--cc-input-hover);
+}
+div[role="region"][aria-label="Browser navigation"] form > div:focus-within {
+  border-color: var(--cc-send);
+  background: var(--canvas);
+  box-shadow: var(--cc-focus-glow);
+}
+.dark div[role="region"][aria-label="Browser navigation"] form > div:focus-within {
+  background: var(--cc-input-bg);
+}
+div[role="region"][aria-label="Browser navigation"] form > div > [data-icon-root] {
+  width: 13px;
+  height: 13px;
+  color: var(--subtle-foreground);
+}
+div[role="region"][aria-label="Browser navigation"] form > div > [data-icon="AlertTriangle"] {
+  color: var(--warning-text);
+}
+div[role="region"][aria-label="Browser navigation"] form input {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 16px;
+  color: var(--foreground);
+}
+div[role="region"][aria-label="Browser navigation"] form input::placeholder {
+  color: var(--subtle-foreground);
+}
+div[role="region"][aria-label="Browser navigation"] > div > span.bottom-0 > * {
+  background: var(--cc-send);
+}
+/* matching compact Find in page bar */
+[data-testid="browser-find-bar"] {
+  height: 36px;
+  padding: 0 8px;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+}
+.dark [data-testid="browser-find-bar"] {
+  background: var(--background);
+}
+[data-testid="browser-find-bar"] > div:first-child {
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--cc-input-bg);
+  transition: background-color 80ms ease, border-color 100ms ease, box-shadow 100ms ease;
+}
+[data-testid="browser-find-bar"] > div:first-child:hover {
+  background: var(--cc-input-hover);
+}
+[data-testid="browser-find-bar"] > div:first-child:focus-within {
+  border-color: var(--cc-send);
+  background: var(--canvas);
+  box-shadow: var(--cc-focus-glow);
+}
+.dark [data-testid="browser-find-bar"] > div:first-child:focus-within {
+  background: var(--cc-input-bg);
+}
+[data-testid="browser-find-bar"] > div:first-child input {
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 16px;
+}
+[data-testid="browser-find-bar"] button {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--subtle-foreground);
+}
+[data-testid="browser-find-bar"] button:not(:disabled):hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-testid="browser-find-bar"] button [data-icon-root] {
+  width: 15px;
+  height: 15px;
+}
+
+/* MODALS (Radix DialogContent: browser lightbox, confirmations, pickers) */
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) {
+  border: 0;
+  border-radius: 16px;
+  box-shadow:
+    0 24px 64px -12px rgba(0, 0, 0, 0.22),
+    0 8px 24px -8px rgba(0, 0, 0, 0.12),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+.dark [role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) {
+  background: var(--popover);
+  box-shadow:
+    0 24px 64px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) > button.absolute.right-4.top-4 {
+  top: 12px;
+  right: 12px;
+  width: var(--cc-l);
+  height: var(--cc-l);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  opacity: 1;
+  color: var(--subtle-foreground);
+  box-shadow: none;
+  outline: none;
+}
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) > button.absolute.right-4.top-4:hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) > button.absolute.right-4.top-4:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) > button.absolute.right-4.top-4:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 45%, transparent);
+}
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) > button.absolute.right-4.top-4 [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+}
+/* dialog title / subtitle: 15px/600 title, 12px muted subtitle */
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) h2 {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+/* the dim overlay behind modals: a touch lighter than the app's black/40 */
+div.fixed.inset-0.z-50.bg-black\/40 {
+  background: rgba(0, 0, 0, 0.32);
+}
+/* browser preview lightbox: the frame sits flush in the card — no light */
+[role="dialog"].fixed.bg-background > div.overflow-hidden.rounded-md.border:has(> img[alt^="Live view of"], > img[alt^="Last view of"], > [aria-label="Loading browser preview"]) {
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+
+/* TOASTS (Sonner): Claude-style compact floating pill — fits its text, */
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  width: fit-content;
+  max-width: var(--width);
+  min-height: 44px;
+  padding: 10px 14px;
+  gap: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--popover);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: 20px;
+  box-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.14),
+    0 2px 6px -2px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.dark [data-sonner-toaster] [data-sonner-toast][data-styled="true"] {
+  box-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-title] {
+  font-size: var(--text-sm);
+  line-height: 20px;
+  font-weight: 400;
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-description] {
+  font-size: var(--text-xs);
+  line-height: 16px;
+  color: var(--muted-foreground);
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] [data-icon] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+[data-sonner-toaster] [data-sonner-toast][data-type="success"] [data-icon] {
+  color: #1a9f4b;
+}
+[data-sonner-toaster] [data-sonner-toast][data-type="error"] [data-icon] {
+  color: var(--destructive-text);
+}
+[data-sonner-toaster] [data-sonner-toast][data-type="warning"] [data-icon] {
+  color: var(--cc-spinner);
+}
+[data-sonner-toaster] [data-sonner-toast][data-type="info"] [data-icon] {
+  color: var(--cc-send);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-styled="true"] [data-close-button] {
+  position: static;
+  order: 99;
+  width: var(--cc-s);
+  height: var(--cc-s);
+  margin: 0 -4px 0 2px;
+  transform: none;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--subtle-foreground);
+}
+[data-sonner-toaster][data-sonner-theme] [data-sonner-toast][data-styled="true"] [data-close-button]:hover {
+  border: 0;
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-sonner-toaster] [data-sonner-toast][data-styled="true"] :is([data-button], [data-cancel]) {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+/* SCROLL-TO-LATEST while the agent is working: the arrow is replaced by the */
+[data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"] {
+  position: relative;
+  --cc-loading-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 3V6' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M12 18V21' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M21 12L18 12' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M6 12L3 12' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M18.3635 5.63672L16.2422 7.75804' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M7.75804 16.2422L5.63672 18.3635' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M18.3635 18.3635L16.2422 16.2422' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M7.75804 7.75804L5.63672 5.63672' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3C/svg%3E");
+}
+[data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"] [data-icon-root] {
+  opacity: 0;
+}
+[data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  background: var(--cc-spinner);
+  pointer-events: none;
+  -webkit-mask: var(--cc-loading-glyph) center / contain no-repeat;
+  mask: var(--cc-loading-glyph) center / contain no-repeat;
+  animation: cc-scroll-spin 1s linear infinite;
+}
+@keyframes cc-scroll-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"]::after {
+    animation: none;
+  }
 }
