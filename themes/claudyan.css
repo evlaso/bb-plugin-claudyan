@@ -836,7 +836,7 @@ body.sidebar-resizing [data-testid$="-sidebar-resize-handle"]::before {
   pointer-events: none;
   background: transparent;
 }
-#thread-detail-secondary-panel-handle:is(:hover, [data-resize-handle-state="hover"])::after {
+#thread-detail-secondary-panel-handle:hover::after {
   background: var(--cc-resize);
   transition: background-color 0s linear var(--cc-resize-delay) !important;
 }

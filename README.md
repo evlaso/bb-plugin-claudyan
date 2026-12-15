@@ -7,17 +7,21 @@ A calm, monochrome light & dark UI redesign for [BB](https://getbb.app) — opti
 
 ## Preview
 
-### Dark Workspace
+### Dark
 
 ![Claudyan dark theme](./screenshots/workspace-dark.jpg)
 
-### Light Workspace
+### Light
 
 ![Claudyan light theme](./screenshots/workspace-light.jpg)
 
-### Centered New Thread & Slash Menu
+### More screenshots
 
-![Claudyan centered new thread and slash menu](./screenshots/home-dark.jpg)
+| Settings & Appearance | Model Picker & Thread Info |
+| :---: | :---: |
+| ![Settings & Appearance](./screenshots/settings-dark.jpg) | ![Model Picker & Thread Info](./screenshots/model-picker-dark.jpg) |
+| **Quick Search Palette** | **Centered New Thread & Slash Menu** |
+| ![Quick Search Palette](./screenshots/search-dark.jpg) | ![Centered New Thread & Slash Menu](./screenshots/home-dark.jpg) |
 
 ## Highlights
 
