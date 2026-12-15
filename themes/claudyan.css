@@ -1779,44 +1779,158 @@ button.cursor-zoom-in:focus-visible {
 [data-thread-context-card] {
   border-radius: 16px;
 }
-/* Info panel & context card interactive rows (Copy directory, Copy branch, */
+/* Info panel & context card interactive controls: one uniform S scale
+   (24px height, r6 radius, 0 6px text pills, 24×24 icon squares, 14px icons /
+   12px chevrons & X, --state-hover fill) matching the composer footer [S1][S4] */
 :is([data-info-section], [class*="[&_[data-info-section]]"]) dd > span.truncate:has(> button.group\/copy) {
   overflow: visible;
 }
-button.group\/copy {
+button.group\/copy,
+[class*="[&_[data-info-section]]"] dd > button.-mx-1.rounded-sm,
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) button.rounded-sm.px-1,
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) dd button:is([role="combobox"], [aria-haspopup="menu"], [aria-haspopup="dialog"], [aria-haspopup="listbox"]):not(:has(> [data-icon-root]:only-child)) {
+  height: var(--cc-s);
+  min-height: var(--cc-s);
   margin-inline: -6px;
-  padding: 1px 6px;
+  padding: 0 6px;
+  gap: 4px;
   border-radius: 6px;
 }
-button.group\/copy:is(:hover, :focus-visible) {
+button.group\/copy:is(:hover, :focus-visible),
+[class*="[&_[data-info-section]]"] dd > button.-mx-1.rounded-sm:is(:hover, :focus-visible, [data-state="open"]),
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) button.rounded-sm.px-1:is(:hover, :focus-visible, [data-state="open"]),
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) dd button:is([role="combobox"], [aria-haspopup="menu"], [aria-haspopup="dialog"], [aria-haspopup="listbox"]):not(:has(> [data-icon-root]:only-child)):is(:hover, :focus-visible, [data-state="open"]) {
   background: var(--state-hover);
   color: var(--foreground);
 }
 button.group\/copy:is(:hover, :focus-visible) :is(.text-muted-foreground, .text-subtle-foreground) {
   color: var(--foreground);
 }
-[class*="[&_[data-info-section]]"] dd > button.-mx-1.rounded-sm {
-  margin-inline: -6px;
-  padding: 1px 6px;
-  height: auto;
-  border-radius: 6px;
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) dd button [data-icon="ChevronDown"] {
+  width: 12px;
+  height: 12px;
+  color: var(--subtle-foreground);
 }
-:is([data-info-section], [data-thread-context-card]) button.rounded-sm.px-1 {
-  margin-inline: -6px;
-  padding: 2px 6px;
-  border-radius: 6px;
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) dd button:is(:hover, :focus-visible, [data-state="open"]) [data-icon="ChevronDown"] {
+  color: var(--foreground);
 }
-:is([data-info-section], [data-thread-context-card]) button.rounded-sm.px-1:is(:hover, :focus-visible) {
+/* square S (24×24 / r6) icon-only buttons in Info panel (Clear parent X,
+   Search files, Close search, add/manage icon buttons) */
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) :is(
+  button[aria-label="Clear parent thread"],
+  button[aria-label="Search files"],
+  button[aria-label="Close search"],
+  dd button:has(> [data-icon-root]:only-child)
+) {
+  width: var(--cc-s);
+  height: var(--cc-s);
+  min-width: var(--cc-s);
+  min-height: var(--cc-s);
+  margin-inline: 0;
+  padding: 0;
+  border-radius: 6px;
+  color: var(--subtle-foreground);
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) :is(
+  button[aria-label="Clear parent thread"],
+  button[aria-label="Search files"],
+  button[aria-label="Close search"],
+  dd button:has(> [data-icon-root]:only-child)
+):is(:hover, :focus-visible, [data-state="open"]) {
   background: var(--state-hover);
   color: var(--foreground);
 }
-:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a:not(.prompt-mention-pill):is(:hover, :focus-visible) {
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) :is(
+  button[aria-label="Search files"],
+  dd button:has(> [data-icon-root]:only-child)
+) > :is([data-icon-root], svg) {
+  width: 14px;
+  height: 14px;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) :is(
+  button[aria-label="Clear parent thread"],
+  button[aria-label="Close search"]
+) > :is([data-icon-root], svg) {
+  width: 12px;
+  height: 12px;
+}
+:is([data-info-section], [class*="[&_[data-info-section]]"]) input[aria-label="Search files"] {
+  height: var(--cc-s);
+  border-radius: 6px;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a:not(.prompt-mention-pill):not([aria-label^="Pull request "]):is(:hover, :focus-visible) {
   color: var(--cc-link-hover);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a:not(.prompt-mention-pill):active {
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a:not(.prompt-mention-pill):not([aria-label^="Pull request "]):active {
   color: var(--cc-link-active);
+}
+/* Pull request composite link in Info panel ([Open] pill · GitHub icon · #N · status):
+   lead with the state pill so it never splits the text and truncation only ever
+   happens cleanly at the trailing edge; on hover tint text, icons, and pill
+   border together with no underline or opacity dim */
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) span:has(> a[aria-label^="Pull request "]) {
+  height: auto;
+  min-height: 20px;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "] {
+  align-items: center;
+  gap: 6px;
+  min-height: 20px;
+  line-height: 16px;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "] > svg:first-child {
+  order: 0;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "] > span:not(.rounded-full) {
+  order: 1;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "] > span.rounded-full.border {
+  order: -1;
+  height: 20px;
+  margin-right: 2px;
+  padding: 0 7px;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "] > span.rounded-full.border [data-icon-root] {
+  width: 12px;
+  height: 12px;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "] > span.rounded-full.border + span {
+  order: 2;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "] > span.rounded-full.border + span::before {
+  content: "·";
+  margin-right: 2px;
+  opacity: 0.6;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "]:is(:hover, :focus-visible) {
+  color: var(--cc-link-hover);
+  text-decoration: none;
+  opacity: 1;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "]:is(:hover, :focus-visible) :is(span, [data-icon-root], svg) {
+  color: var(--cc-link-hover);
+  text-decoration: none;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "]:is(:hover, :focus-visible) span.rounded-full.border {
+  border-color: var(--cc-link-hover);
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "]:active,
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "]:active :is(span, [data-icon-root], svg) {
+  color: var(--cc-link-active);
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) a[aria-label^="Pull request "]:active span.rounded-full.border {
+  border-color: var(--cc-link-active);
 }
 /* timeline activity rows & T3-style hierarchy ("Worked for …", "Explored …", */
 [data-timeline-row-id] > div.rounded-md.opacity-40,
