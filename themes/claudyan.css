@@ -3761,7 +3761,8 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), color 100ms ease-out !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  :is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"])) {
+  :is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"])),
+  [data-promptbox-typeahead-menu] > div {
     animation: none !important;
   }
 }
@@ -4038,6 +4039,87 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
 /* the glyph is pinned to 14px by an !important utility in a cascade */
 [data-radix-menu-content] [role^="menuitem"] > span.size-5 > [data-icon-root] {
   transform: scale(1.143);
+}
+/* Composer typeahead ("/" skills & commands, "@" mentions): same menu surface */
+[data-promptbox-typeahead-menu] {
+  --cc-dd-y: 4px;
+}
+[data-promptbox-typeahead-menu].top-full {
+  --cc-dd-y: -4px;
+}
+[data-promptbox-typeahead-menu] > div {
+  --background: var(--popover);
+  border-radius: 12px;
+  border-color: var(--border);
+  background: var(--popover);
+  box-shadow: var(--cc-pop-shadow);
+  animation: cc-dropdown-in 150ms cubic-bezier(0.16, 1, 0.3, 1) backwards !important;
+}
+[data-promptbox-typeahead-menu] > div > * {
+  --border: var(--cc-sep);
+  --border-hairline: var(--cc-sep);
+}
+[data-promptbox-typeahead-menu] > div > .overflow-y-auto {
+  max-height: min(16.5rem, var(--promptbox-typeahead-max-height, 16.5rem));
+}
+[data-promptbox-typeahead-menu] > div > .overflow-y-auto > div.pb-1 {
+  padding-bottom: 4px;
+}
+[data-promptbox-typeahead-menu] > div > .overflow-y-auto > div.pb-1:not(:has(> div > .sticky)) {
+  padding-top: 4px;
+}
+[data-promptbox-typeahead-menu] > div > .overflow-y-auto > div:not(.pb-1) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 12px;
+  font-size: var(--text-sm);
+  line-height: 20px;
+}
+[data-promptbox-typeahead-menu] .sticky {
+  padding: 8px 12px 4px;
+  background: var(--popover);
+  border: 0;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--muted-foreground);
+}
+[data-promptbox-typeahead-menu] > div > .overflow-y-auto > div > div + div {
+  margin-top: 4px;
+}
+[data-promptbox-typeahead-menu] button {
+  min-height: var(--cc-l);
+  padding: 6px 8px;
+  border-radius: 8px;
+  scroll-margin-top: 32px;
+  font-size: var(--text-sm);
+  line-height: 20px;
+  cursor: pointer;
+  transition: background-color 80ms ease-out, color 80ms ease-out !important;
+}
+[data-promptbox-typeahead-menu] button > div {
+  gap: 8px;
+}
+[data-promptbox-typeahead-menu] button [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+  color: var(--muted-foreground);
+}
+[data-promptbox-typeahead-menu] button .text-subtle-foreground {
+  font-size: var(--text-xs);
+  line-height: 16px;
+}
+[data-promptbox-typeahead-menu] button:hover {
+  background: var(--state-hover);
+  color: var(--popover-foreground);
+}
+[data-promptbox-typeahead-menu] button.bg-state-active {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  color: var(--popover-foreground);
+}
+[data-promptbox-typeahead-menu] button:active {
+  background: var(--state-active);
 }
 
 /* 11c. POPOVER PLACEMENT — nothing touches the window edge [S5] */
