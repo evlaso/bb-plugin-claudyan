@@ -2619,6 +2619,10 @@ section[aria-label="Queued messages"] {
   background: var(--cc-queue-bg);
   box-shadow: none;
 }
+section[aria-label="Queued messages"]:has(> header > button:hover) {
+  background: var(--cc-queue-row-hover);
+  --surface-raised-solid: var(--cc-queue-row-hover);
+}
 /* collapsed card: hide the empty flex-1 scroll frame so header/button spans */
 section[aria-label="Queued messages"]:has(> header > button[aria-expanded="false"]) {
   height: 44px !important;
@@ -2666,8 +2670,9 @@ section[aria-label="Queued messages"] > header > button[aria-expanded="false"] >
 section[aria-label="Queued messages"] > header > button:hover > span:first-child::after {
   background: var(--foreground);
 }
-section[aria-label="Queued messages"] > header > button:hover {
-  background: var(--cc-queue-row-hover);
+section[aria-label="Queued messages"] > header > button:is(:hover, :focus-visible, :active) {
+  background: transparent;
+  box-shadow: none;
   color: var(--foreground);
 }
 section[aria-label="Queued messages"] > header > button[aria-expanded="false"] {
