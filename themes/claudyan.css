@@ -825,12 +825,15 @@ body.sidebar-resizing [data-testid$="-sidebar-resize-handle"]::before {
   clip-path: inset(0 -6px -100vh 0);
 }
 /* right: zero-width separator, seam span at left:100% */
+#thread-detail-secondary-panel-handle {
+  z-index: 40;
+}
 #thread-detail-secondary-panel-handle::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
+  left: -1px;
   width: 2px;
   z-index: 11;
   pointer-events: none;
