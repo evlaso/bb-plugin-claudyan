@@ -967,6 +967,39 @@ div.fixed:has(> button[aria-label^="Hide right panel"]) {
   height: 24px;
   border-radius: 6px;
 }
+/* Plugin header actions (e.g. auto-compact): match the sibling split control
+   (32px L height, hairline r8 outline, transparent at rest, calm hover). */
+[data-testid="app-page-header-content-row"] [data-bb-plugin-root] > span[role="group"] {
+  height: var(--cc-l);
+  max-height: var(--cc-l);
+}
+[data-testid="app-page-header-content-row"] [data-bb-plugin-root] button {
+  height: var(--cc-l);
+}
+[data-testid="app-page-header-content-row"] [data-bb-plugin-root] button[class*="border"] {
+  padding-inline: 10px;
+  gap: 6px;
+  border-color: var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cc-icon);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 80ms ease, color 80ms ease;
+}
+[data-testid="app-page-header-content-row"] [data-bb-plugin-root] button[class*="border"]:is(:hover, [data-state="open"]):not(:disabled) {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-testid="app-page-header-content-row"] [data-bb-plugin-root] button[class*="border"] > svg:not([data-icon]) {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+  flex-shrink: 0;
+}
+[data-testid="app-page-header-content-row"] [data-bb-plugin-root] button[class*="border"] > svg:not([data-icon]):not(.animate-spin) :is(path, circle, rect, line, polyline, polygon, ellipse):not([stroke="none"]) {
+  stroke-width: 1.4px;
+}
 
 /* 8. RIGHT PANEL */
 /* continue the center header's 1px bottom seam cleanly across the right */
