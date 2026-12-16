@@ -1248,16 +1248,29 @@ button.underline,
   padding-inline-start: 24px;
 }
 [data-message-column] [data-markdown-preview] ol {
-  padding-inline-start: calc(24px + (var(--markdown-list-marker-digits, 1) - 1) * 1ch) !important;
-  list-style-type: decimal;
+  list-style: none;
+  padding-inline-start: 0 !important;
 }
-[data-message-column] [data-markdown-preview] ol ol {
-  list-style-type: lower-alpha;
+[data-message-column] [data-markdown-preview] ol > li {
+  position: relative;
+  padding-inline-start: calc(22px + (var(--markdown-list-marker-digits, 1) - 1) * 1ch);
 }
-[data-message-column] [data-markdown-preview] ol ol ol {
-  list-style-type: lower-roman;
+[data-message-column] [data-markdown-preview] ol > li::before {
+  content: counter(list-item) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--subtle-foreground);
+  pointer-events: none;
 }
-/* unordered list bullets: pure foreground ink aligned dead-flush with the */
+[data-message-column] [data-markdown-preview] ol ol > li::before {
+  content: counter(list-item, lower-alpha) ".";
+}
+[data-message-column] [data-markdown-preview] ol ol ol > li::before {
+  content: counter(list-item, lower-roman) ".";
+}
+/* unordered list bullets: subtle ink matching ordered list numbers, flush left */
 [data-message-column] [data-markdown-preview] ul {
   list-style: none;
   padding-inline-start: 0;
@@ -1274,15 +1287,15 @@ button.underline,
   width: 5px;
   height: 5px;
   border-radius: 9999px;
-  background: var(--foreground);
+  background: var(--subtle-foreground);
   pointer-events: none;
 }
 [data-message-column] [data-markdown-preview] ul ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"]))::before {
   background: transparent;
-  border: 1.25px solid var(--foreground);
+  border: 1.25px solid var(--subtle-foreground);
 }
 [data-message-column] [data-markdown-preview] ul ul ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"]))::before {
-  background: var(--foreground);
+  background: var(--subtle-foreground);
   border: 0;
   border-radius: 1px;
   width: 4.5px;
@@ -1702,17 +1715,17 @@ button.underline,
 [data-provider-logo^="/api/v1/system/providers/acp-fx/logo"] {
   color: var(--cc-prov-acp-fx);
 }
-/* user bubble: flat fill, no border, sleek 15px / 1.5 rhythm, radius 12 [S4] */
+/* user bubble: flat fill, no border, unified 16px / 1.52 prose rhythm, radius 12 [S4] */
 [data-message-column]:not([data-message-column="assistant"]) .bg-surface-recessed {
   background: var(--cc-bubble);
   border-color: transparent;
   border-radius: 12px;
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.52;
 }
 [data-message-column]:not([data-message-column="assistant"]) [data-markdown-preview] {
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.52;
 }
 [data-message-column]:not([data-message-column="assistant"]) [data-markdown-preview] p:not(:last-child) {
   margin-bottom: 10px;
@@ -2307,6 +2320,84 @@ button[aria-label="Message actions"][data-state="open"] {
   height: 0;
   border-top: 1px solid var(--cc-new);
   background: none;
+}
+/* Thread table of contents rail & popover: delicate right-aligned ticks */
+button[aria-label="Thread table of contents"] {
+  width: 28px;
+  align-items: flex-end;
+  padding: 8px 6px;
+}
+button[aria-label="Thread table of contents"] > span {
+  align-items: flex-end;
+  gap: 6px;
+}
+button[aria-label="Thread table of contents"] > span > span {
+  height: 2px;
+  border-radius: 9999px;
+  transition: width 160ms ease, background-color 140ms ease;
+}
+button[aria-label="Thread table of contents"] > span > span.w-3 {
+  width: 8px;
+  background: color-mix(in oklab, var(--foreground) 15%, transparent);
+}
+button[aria-label="Thread table of contents"] > span > span.w-5 {
+  width: 16px;
+  background: color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+.group\/toc:hover button[aria-label="Thread table of contents"] > span > span.w-3,
+button[aria-label="Thread table of contents"][aria-expanded="true"] > span > span.w-3 {
+  width: 10px;
+  background: color-mix(in oklab, var(--foreground) 26%, transparent);
+}
+.group\/toc:hover button[aria-label="Thread table of contents"] > span > span.w-5,
+button[aria-label="Thread table of contents"][aria-expanded="true"] > span > span.w-5 {
+  width: 18px;
+  background: var(--foreground);
+}
+[id^="thread-toc-panel-"] {
+  padding-right: 8px;
+}
+[id^="thread-toc-panel-"] > div {
+  padding: 6px;
+  border-radius: 12px;
+  border-color: var(--border);
+  background: var(--popover);
+  box-shadow: var(--cc-pop-shadow);
+}
+[id^="thread-toc-panel-"] > div > div:first-child {
+  padding: 2px;
+  gap: 2px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: var(--cc-input-bg);
+}
+[id^="thread-toc-panel-"] > div > div:first-child > button {
+  height: 26px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--subtle-foreground);
+}
+[id^="thread-toc-panel-"] > div > div:first-child > button:hover {
+  background: transparent;
+  color: var(--foreground);
+}
+[id^="thread-toc-panel-"] > div > div:first-child > button[aria-pressed="true"] {
+  background: var(--cc-seg-thumb);
+  box-shadow: var(--cc-seg-ring);
+  color: var(--foreground);
+}
+[id^="thread-toc-panel-"] ul li button {
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+[id^="thread-toc-panel-"] ul li button > span:not(.text-foreground) {
+  color: var(--subtle-foreground);
+  line-height: 1.35;
+  transition: color 100ms ease;
+}
+[id^="thread-toc-panel-"] ul li button:hover > span,
+[id^="thread-toc-panel-"] ul li button:focus-visible > span {
+  color: var(--foreground);
 }
 /* scroll-to-latest: Claude-style floating 36px circle matching the page */
 button[aria-label="Scroll to latest event"] {
@@ -4426,7 +4517,7 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .space
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .space-y-8:has(> section) > :not(:first-child),
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) .space-y-8:has(> .space-y-8) > :not(:first-child) {
-  margin-top: 36px;
+  margin-top: 28px;
   padding-top: 0;
   border-top: 0;
 }
@@ -4457,7 +4548,7 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section:not([data-resource-detail-section]) > div:first-child:has(h2),
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section:not([data-resource-detail-section]) > h2 {
-  margin-block-end: 12px;
+  margin-block-end: 10px;
 }
 
 /* T3 eyebrow for the plugin "Configuration" wrapper above plugin h3s; */
@@ -4498,53 +4589,74 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-
 
 /* T3 descriptions & secondary text across settings and plugin pages */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
+  section p.text-xs,
   [data-settings-anchor] p.text-xs,
   [data-resource-detail-section] p.text-xs,
   header span.text-xs
-) {
+):not(.text-foreground):not(.text-destructive):not(.text-warning-text):not(.text-success-text) {
   font-size: var(--text-xs);
   line-height: 1.125rem;
   color: var(--subtle-foreground);
 }
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-settings-anchor] p.text-xs {
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
+  section :is(h2, h3) + p.text-xs,
+  [data-settings-anchor] p.text-xs
+):not(.text-destructive) {
   margin-top: 4px;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) header span.text-xs {
   margin-top: 2px;
 }
 
-/* strip outer card borders and fills on settings sections (plugin gallery
-   uses rounded-xl cards and stays untouched) */
+/* whisper-quiet Claude-style section wrappers: same surface as the page,
+   12px radius, barely-there 1px hairline border, no fill or shadow */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card {
-  border: 0;
-  border-radius: 0;
+  border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+  border-radius: 12px;
   background: transparent;
   box-shadow: none;
-  padding: 0;
+  padding: 14px 16px;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card.overflow-hidden {
-  overflow: visible;
+  overflow: hidden;
+  padding: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card.overflow-hidden > .px-4,
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card.overflow-hidden > .divide-y > .px-4 {
-  padding-inline: 0;
+  padding-inline: 16px;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card.overflow-hidden > .border-b.px-4 {
-  padding-inline: 0;
+  padding-inline: 16px;
   border-bottom-color: var(--cc-settings-sep);
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card.overflow-hidden > ul > li > button.px-4 {
-  margin-inline: -8px;
-  width: calc(100% + 16px);
-  padding-inline: 8px;
-  border-radius: 8px;
+  margin-inline: 0;
+  width: 100%;
+  padding-inline: 16px;
+  border-radius: 0;
+}
+/* Machine list rows inside bordered card: full-bleed hover clipped to card radius */
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card:has([data-machine-row="true"]) {
+  overflow: hidden;
+  padding: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card:has([data-machine-row="true"]) > .divide-y > div {
+  padding-block: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-machine-row="true"] {
+  margin-inline: 0;
+  padding: 14px 16px;
+  border-radius: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card:has([data-machine-row="true"]) > .divide-y > div > div > :not([data-machine-row="true"]) {
+  padding: 0 16px 12px;
 }
 /* MCP connection rows & similar full-width list rows inside plugin settings: */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-bb-plugin="bb--mcp-gateway"] button.grid {
-  margin-inline: -8px;
-  width: calc(100% + 16px);
-  padding: 10px 8px;
-  border-radius: 8px;
+  margin-inline: 0;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 0;
   font-size: var(--text-sm);
   line-height: 1.25rem;
 }
@@ -4636,22 +4748,19 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.ro
   border-right: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tr > :first-child {
-  padding-left: 0;
+  padding-left: 16px;
   padding-right: 16px;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tr > :not(:first-child) {
   padding-left: 0;
-  padding-right: 0;
-}
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tr > :not(:first-child):not(:last-child) {
   padding-right: 16px;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table thead tr {
   border-bottom-color: var(--cc-settings-sep);
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table thead th {
-  padding-top: 0;
-  padding-bottom: 8px;
+  padding-top: 12px;
+  padding-bottom: 10px;
   font-size: var(--text-xs);
   line-height: 1rem;
   font-weight: 500;
@@ -4659,16 +4768,10 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.ro
   vertical-align: bottom;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr > :is(th, td) {
-  padding-block: 10px;
+  padding-block: 11px;
   font-size: var(--text-sm);
   line-height: 1.25rem;
   vertical-align: middle;
-}
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table:not(:has(> thead)) tbody tr:first-child > :is(th, td) {
-  padding-top: 0;
-}
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr:last-child > :is(th, td) {
-  padding-bottom: 0;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card > table tbody tr.grid {
   align-items: start;
@@ -4702,11 +4805,12 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-
   width: 2.5rem;
   height: 2.5rem;
 }
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-list-panel] > .divide-y > [data-resource-row="true"]:first-child {
-  padding-top: 0;
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card[data-resource-list-panel] > .divide-y > [data-resource-row="true"] {
+  padding: 12px 16px;
+  transition: background-color 80ms ease;
 }
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-resource-list-panel] > .divide-y > [data-resource-row="true"]:last-child {
-  padding-bottom: 0;
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.rounded-lg.border.bg-card[data-resource-list-panel] > .divide-y > [data-resource-row="true"]:hover {
+  background: var(--state-hover);
 }
 
 /* nested reorderable list (Appearance -> Sidebar footer): flat with hairlines */
@@ -4717,7 +4821,13 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-footer-setting] {
   padding-inline: 0;
-  border-bottom-color: var(--cc-settings-sep);
+  border-bottom: 0;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-footer-setting] + [data-footer-setting] {
+  border-top: 1px solid var(--cc-settings-sep);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-footer-setting]:not(:has(+ [data-footer-setting])) {
+  padding-bottom: 0;
 }
 
 /* row alignment & readable descriptions */
@@ -4737,13 +4847,13 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(a.
   color: var(--cc-link-active);
 }
 
-/* plugin page header switch: BB adds mr-[17px] to align with card padding + border */
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) header button[role="switch"] {
-  margin-right: 0;
-}
+/* plugin page header switch: keep BB's mr-[17px] so it aligns with the
+   16px card padding + 1px hairline border below */
 
-/* inline status badges ("Early access", "Beta", "Installed", "Default", */
-:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span.inline-flex.items-center:is(.rounded-sm, .rounded).border.text-2xs {
+/* inline status badges ("Early access", "Beta", "Installed", "Default", "Disabled", "Early adopter", "server") */
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span:is(.rounded-sm, .rounded).border.text-2xs {
+  display: inline-flex;
+  align-items: center;
   border: 0;
   border-radius: 9999px;
   height: 20px;
@@ -4752,10 +4862,10 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) header
   line-height: 16px;
   font-weight: 500;
 }
-:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span.inline-flex.items-center:is(.rounded-sm, .rounded).border.text-2xs > span {
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span:is(.rounded-sm, .rounded).border.text-2xs > span {
   line-height: 16px;
 }
-:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span.inline-flex.items-center:is(.rounded-sm, .rounded).border.border-border:not(.bg-surface-attention) {
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span:is(.rounded-sm, .rounded).border.border-border:not(.bg-surface-attention) {
   background: var(--cc-control-bg);
   color: var(--subtle-foreground);
 }
@@ -4881,7 +4991,7 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(bu
   display: inline-flex;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
-  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]),
+  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]):not([aria-label^="Recording shortcut for"]),
   button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"])))
 ) {
   align-items: center;
@@ -4901,20 +5011,20 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
   box-shadow: none;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
-  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]),
+  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]):not([aria-label^="Recording shortcut for"]),
   button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"])))
 ):not(:disabled):hover {
   background: var(--cc-control-hover);
   color: var(--foreground);
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
-  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]),
+  :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]):not([aria-label^="Recording shortcut for"]),
   button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"])))
 ):not(:disabled):active {
   background: var(--cc-control-active);
 }
 /* Keyboard shortcut recorder pills + Clear/Reset icon buttons: uniform 32px */
-main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"] {
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button:is([aria-label^="Record shortcut for"], [aria-label^="Recording shortcut for"]) {
   align-items: center;
   justify-content: center;
   height: var(--cc-l);
@@ -4930,6 +5040,8 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button
   line-height: 16px;
   font-weight: 500;
   box-shadow: none;
+  outline: none;
+  transition: background-color 80ms ease, border-color 120ms ease, box-shadow 120ms ease;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"]:not(:disabled):hover {
   background: var(--cc-control-hover);
@@ -4937,6 +5049,19 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"]:not(:disabled):active {
   background: var(--cc-control-active);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Recording shortcut for"] {
+  border-color: var(--cc-send);
+  background: var(--cc-input-bg);
+  color: var(--foreground);
+  box-shadow: var(--cc-focus-glow);
+  --tw-ring-shadow: 0 0 #0000;
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div:has(> button[aria-label^="Recording shortcut for"]) > p.text-destructive {
+  margin-top: 2px;
+  line-height: 16px;
+  color: var(--destructive-text);
+  text-align: right;
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button[aria-label^="Record shortcut for"] kbd {
   font-family: var(--font-sans);
