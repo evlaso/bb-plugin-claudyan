@@ -1859,6 +1859,17 @@ button.cursor-zoom-in:focus-visible {
 [data-thread-context-card] {
   border-radius: 16px;
 }
+/* align context-card section dividers with inner text/icons (8px inset), not
+   the outer hover plaque */
+[data-thread-context-card] section[data-thread-context-card-section] {
+  border-image: linear-gradient(
+    to right,
+    transparent 8px,
+    var(--border) 8px,
+    var(--border) calc(100% - 8px),
+    transparent calc(100% - 8px)
+  ) 1;
+}
 /* Info panel & context card interactive controls: one uniform S scale
    (24px height, r6 radius, 0 6px text pills, 24×24 icon squares, 14px icons /
    12px chevrons & X, --state-hover fill) matching the composer footer [S1][S4] */
