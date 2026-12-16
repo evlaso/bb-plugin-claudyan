@@ -4537,7 +4537,7 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.di
 
 /* T1: all core section headings + plugin page titles (one unified 18px/600 tier) */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
-  header h1,
+  h1,
   section:not([data-resource-detail-section]) h2
 ) {
   font-size: 1.125rem;
@@ -4545,6 +4545,9 @@ main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
   font-weight: 600;
   letter-spacing: -0.015em;
   color: var(--foreground);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) div.items-start:has(h1) > span.h-6.w-4 {
+  transform: translateY(1px);
 }
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section:not([data-resource-detail-section]) > div:first-child:has(h2),
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) section:not([data-resource-detail-section]) > h2 {

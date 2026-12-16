@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-claudyan",
-  "version": "0.3.11",
+  "version": "0.3.12",
   "type": "module",
   "description": "Redesign BB with a calm light and dark monochrome UI: centered new thread, unified controls, full-bleed diffs, and matching code themes.",
   "keywords": [
@@ -19,6 +19,7 @@
     "dist",
     "themes",
     "screenshots",
+    "icon.svg",
     "server.ts",
     "PLUGIN_OVERVIEW.md",
     "README.md",
@@ -32,7 +33,7 @@
     "name": "Claudyan",
     "description": "Redesign BB with a calm light and dark monochrome UI: centered new thread, unified controls, full-bleed diffs, and matching code themes.",
     "branding": {
-      "icon": "Palette"
+      "icon": "./icon.svg"
     },
     "server": "./server.ts",
     "themes": [
