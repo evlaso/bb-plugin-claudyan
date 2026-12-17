@@ -191,7 +191,7 @@ button.underline,
   & :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) {
     margin-top: 8px;
   }
-  & :is(h1, h2, h3, h4, h5, h6) + :is(div:has(> pre.bb-code-highlight), div[data-wide-block]:has(table), div:has(> table), blockquote) {
+  & :is(h1, h2, h3, h4, h5, h6) + :is(div:has(> pre.bb-code-highlight), div[data-wide-block], div:has(> table), blockquote) {
     margin-top: 10px;
   }
   /* blockquotes & nested blockquotes: */
@@ -315,6 +315,13 @@ button.underline,
     font-size: inherit;
     line-height: inherit;
   }
+  /* inline-vis / wide fill blocks: stay within the chat text column instead of
+     breaking out to 1100px, with the same vertical breathing room as code/tables */
+  & div[data-wide-block="fill"] {
+    width: 100% !important;
+    margin-inline: 0 !important;
+    margin-block: 16px;
+  }
   /* tables: Claude-style full-width borderless layout — no vertical lines, */
   & div:has(> table),
   & div[data-wide-block]:has(table) {
@@ -382,11 +389,11 @@ button.underline,
   }
   /* trim outer block margins at top/bottom of every markdown container */
   & > :first-child,
-  & > :is(div:has(> pre.bb-code-highlight), div:has(> table), div[data-wide-block]:has(table)):first-child {
+  & > :is(div:has(> pre.bb-code-highlight), div:has(> table), div[data-wide-block]):first-child {
     margin-top: 0;
   }
   & > :last-child,
-  & > :is(div:has(> pre.bb-code-highlight), div:has(> table), div[data-wide-block]:has(table)):last-child {
+  & > :is(div:has(> pre.bb-code-highlight), div:has(> table), div[data-wide-block]):last-child {
     margin-bottom: 0;
   }
   & a [data-icon-root] {
