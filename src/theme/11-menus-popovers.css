@@ -425,36 +425,38 @@ button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [da
   }
 }
 /* 11c. POPOVER PLACEMENT — nothing touches the window edge [S5] */
-/* The app lets a popover slide along the window edge with no padding, so */
-[data-radix-popper-content-wrapper] {
-  & > [data-side="bottom"] {
+/* The app lets popovers/menus slide along the window edge with no padding, so
+   pad them 8px from the edge; skip tooltips because BB's Tooltip already sets
+   collisionPadding: 8 (adding margin doubled the inset to 16px). */
+[data-radix-popper-content-wrapper] > :not([role="tooltip"]) {
+  &[data-side="bottom"] {
     margin-bottom: 8px;
   }
-  & > [data-side="top"] {
+  &[data-side="top"] {
     margin-top: 8px;
   }
-  & > [data-side="right"] {
+  &[data-side="right"] {
     margin-right: 8px;
   }
-  & > [data-side="left"] {
+  &[data-side="left"] {
     margin-left: 8px;
   }
-  & > :is([data-side="top"], [data-side="bottom"])[data-align="start"] {
+  &:is([data-side="top"], [data-side="bottom"])[data-align="start"] {
     margin-right: 8px;
   }
-  & > :is([data-side="top"], [data-side="bottom"])[data-align="end"] {
+  &:is([data-side="top"], [data-side="bottom"])[data-align="end"] {
     margin-left: 8px;
   }
-  & > :is([data-side="top"], [data-side="bottom"])[data-align="center"] {
+  &:is([data-side="top"], [data-side="bottom"])[data-align="center"] {
     margin-inline: 8px;
   }
-  & > :is([data-side="left"], [data-side="right"])[data-align="start"] {
+  &:is([data-side="left"], [data-side="right"])[data-align="start"] {
     margin-bottom: 8px;
   }
-  & > :is([data-side="left"], [data-side="right"])[data-align="end"] {
+  &:is([data-side="left"], [data-side="right"])[data-align="end"] {
     margin-top: 8px;
   }
-  & > :is([data-side="left"], [data-side="right"])[data-align="center"] {
+  &:is([data-side="left"], [data-side="right"])[data-align="center"] {
     margin-block: 8px;
   }
 }
