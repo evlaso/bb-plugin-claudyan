@@ -946,6 +946,11 @@ div.flex-1.flex-col > div > div > div.mt-4:not(.flex) :is(button[aria-expanded],
 div.flex-1.flex-col:has(> div > div > [data-timeline-row-list="top-level"]) {
   padding-bottom: 16px;
 }
+/* separate standalone activity/system rows (e.g. "Context compacted", mid-turn
+   work rows) from a following user message so they don't glue to the new turn */
+[data-timeline-row-list="top-level"] > div > [data-timeline-row-id]:not(:has([data-message-column])) + [data-timeline-row-id]:has([data-message-column]:not([data-message-column="assistant"])) {
+  margin-top: 28px;
+}
 /* While a turn is still running, BB prints the live action rows and then */
 div.flex-1.flex-col:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 .bb-motion-shine:not([role="status"])):not(:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 button[aria-expanded="true"])) {
   position: relative;
@@ -1121,6 +1126,28 @@ its digits (cap height), not by the font's line box */
   height: 0;
   border-top: 1px solid var(--cc-new);
   background: none;
+}
+/* BB places the "NEW" divider between a settled turn's "Worked for …" row and
+   its assistant reply; lift it visually above "Worked for …" so it marks the
+   start of the whole unread turn (collapsed or expanded) without mutating DOM */
+@supports (anchor-name: --cc-unread-turn) {
+  [data-timeline-row-list="top-level"] > div:has(> [data-timeline-row-id*=":turn:"] + [data-scroll-landmark-id="thread-unread-divider"]) {
+    position: relative;
+  }
+  [data-timeline-row-list="top-level"] > div > [data-timeline-row-id*=":turn:"]:has(+ [data-scroll-landmark-id="thread-unread-divider"]) {
+    anchor-name: --cc-unread-turn;
+    padding-top: 32px;
+    contain: none;
+    content-visibility: visible;
+  }
+  [data-timeline-row-list="top-level"] > div > [data-timeline-row-id*=":turn:"] + [data-scroll-landmark-id="thread-unread-divider"] {
+    position: absolute;
+    position-anchor: --cc-unread-turn;
+    top: anchor(top);
+    left: anchor(left);
+    right: anchor(right);
+    margin: 0;
+  }
 }
 /* Thread table of contents rail & popover: delicate right-aligned ticks */
 button[aria-label="Thread table of contents"] {
