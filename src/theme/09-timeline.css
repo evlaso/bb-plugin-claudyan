@@ -1,0 +1,1231 @@
+/* 9. TIMELINE — Claude-style editorial reading rhythm [S6][S8] */
+/* 1px subtle underlines everywhere (chat, settings, banners) */
+a.underline,
+button.underline,
+[data-markdown-preview] a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, currentColor 38%, transparent);
+}
+:is(a.underline, button.underline, [data-markdown-preview] a):is(:hover, :focus-visible) {
+  text-decoration-color: currentColor;
+}
+/* [S6] chat prose */
+[data-message-column] [data-markdown-preview] {
+  & {
+    font-size: 16px;
+    line-height: 1.52;
+  }
+  /* use Golos Text's real 600 SemiBold weight — 700 is not loaded and causes
+  heavy synthetic faux-bold */
+  & :is(strong, b) {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+  & :is(del, s) {
+    color: var(--subtle-foreground);
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in oklab, currentColor 65%, transparent);
+  }
+  /* paragraph & list spacing */
+  & p {
+    margin-top: 0;
+    margin-bottom: 14px;
+  }
+  & :is(ul, ol) {
+    margin-top: 0;
+    margin-bottom: 20px;
+    list-style: none;
+    padding-inline-start: 12px !important;
+  }
+  & ol > li {
+    position: relative;
+    padding-inline-start: calc(22px + (var(--markdown-list-marker-digits, 1) - 1) * 1ch);
+  }
+  & ol > li::before {
+    content: counter(list-item) ".";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-variant-numeric: tabular-nums;
+    color: var(--subtle-foreground);
+    pointer-events: none;
+  }
+  & ol ol > li::before {
+    content: counter(list-item, lower-alpha) ".";
+  }
+  & ol ol ol > li::before {
+    content: counter(list-item, lower-roman) ".";
+  }
+  /* unordered list bullets: subtle ink matching ordered list numbers */
+  & ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"])) {
+    position: relative;
+    padding-inline-start: 22px;
+  }
+  & ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"]))::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 5px;
+    height: 5px;
+    border-radius: 9999px;
+    background: var(--subtle-foreground);
+    pointer-events: none;
+  }
+  & ul ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"]))::before {
+    background: transparent;
+    border: 1.25px solid var(--subtle-foreground);
+  }
+  & ul ul ul > li:not(:has(> input[type="checkbox"])):not(:has(> p > input[type="checkbox"]))::before {
+    background: var(--subtle-foreground);
+    border: 0;
+    border-radius: 1px;
+    width: 4.5px;
+    height: 4.5px;
+  }
+  & :is(ul, ol) :is(ul, ol) {
+    margin-top: 6px;
+    margin-bottom: 2px;
+    padding-inline-start: 0 !important;
+  }
+  & li {
+    margin-bottom: 10px;
+  }
+  & :is(ul, ol) :is(ul, ol) > li {
+    margin-bottom: 6px;
+  }
+  & li:last-child {
+    margin-bottom: 0;
+  }
+  & li > p {
+    margin-bottom: 6px;
+  }
+  & li > p:last-child {
+    margin-bottom: 0;
+  }
+  & li::marker {
+    color: var(--subtle-foreground);
+  }
+  /* task lists (BB strips remark-gfm task-list classes, so match by checkbox) */
+  & li:has(> input[type="checkbox"]),
+  & li:has(> p > input[type="checkbox"]) {
+    list-style: none;
+    position: relative;
+    padding-left: 24px;
+  }
+  & li:has(> input[type="checkbox"]:checked),
+  & li:has(> p > input[type="checkbox"]:checked) {
+    color: var(--subtle-foreground);
+  }
+  & li input[type="checkbox"] {
+    position: absolute;
+    left: 0;
+    top: 4.5px;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    border: 1.5px solid color-mix(in oklab, var(--foreground) 28%, transparent);
+    border-radius: 4px;
+    background: transparent;
+    pointer-events: none;
+  }
+  & li input[type="checkbox"]:checked {
+    border-color: transparent;
+    background-color: color-mix(in oklab, var(--foreground) 38%, transparent);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.2L5 8.7L9.5 3.5' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 11px 11px;
+  }
+}
+.dark [data-message-column] [data-markdown-preview] li input[type="checkbox"]:checked {
+  background-color: color-mix(in oklab, var(--foreground) 44%, transparent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.2L5 8.7L9.5 3.5' stroke='%23191919' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+/* Claude-style compact heading scale: restrained steps (21/19/17/16), */
+[data-message-column] [data-markdown-preview] {
+  & h1 {
+    font-size: 1.3125rem;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin-top: 24px;
+    margin-bottom: 8px;
+  }
+  & h2 {
+    font-size: 1.1875rem;
+    line-height: 1.38;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    margin-top: 22px;
+    margin-bottom: 6px;
+  }
+  & h3 {
+    font-size: 1.0625rem;
+    line-height: 1.42;
+    font-weight: 600;
+    letter-spacing: -0.008em;
+    margin-top: 18px;
+    margin-bottom: 4px;
+  }
+  & h4 {
+    font-size: 1rem;
+    line-height: 1.45;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    margin-top: 16px;
+    margin-bottom: 4px;
+  }
+  & :is(h5, h6) {
+    font-size: 0.875rem;
+    line-height: 1.45;
+    font-weight: 600;
+    text-transform: none;
+    color: var(--muted-foreground);
+    margin-top: 14px;
+    margin-bottom: 4px;
+  }
+  & :is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 8px;
+  }
+  & :is(h1, h2, h3, h4, h5, h6) + :is(div:has(> pre.bb-code-highlight), div[data-wide-block]:has(table), div:has(> table), blockquote) {
+    margin-top: 10px;
+  }
+  /* blockquotes & nested blockquotes: */
+  & blockquote {
+    position: relative;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    padding: 0 0 0 14px;
+    border-left: 0;
+    color: var(--muted-foreground);
+  }
+  & blockquote::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.28em;
+    bottom: 0.28em;
+    width: 2.5px;
+    border-radius: 9999px;
+    background: color-mix(in oklab, var(--foreground) 22%, transparent);
+    pointer-events: none;
+  }
+  & blockquote + blockquote {
+    margin-top: 10px;
+  }
+  & blockquote > p {
+    margin-bottom: 10px;
+  }
+  & blockquote > p:last-child {
+    margin-bottom: 0;
+  }
+  & blockquote blockquote {
+    margin-top: 8px;
+    margin-bottom: 0;
+  }
+  & hr {
+    margin-block: 24px;
+    border: 0;
+    border-top: 1px solid var(--cc-settings-sep);
+  }
+  /* inline code: tight soft pill that never pushes prose lines apart */
+  & code:not(pre code) {
+    font-size: 0.84em;
+    font-weight: 400;
+    line-height: 1;
+    padding: 0 3.5px;
+    border-radius: 4px; /* text-level, not a control (exception E3) */
+    background: color-mix(in oklab, var(--foreground) 6%, transparent);
+    color: color-mix(in oklab, var(--foreground) 92%, transparent);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}
+.dark [data-message-column] [data-markdown-preview] code:not(pre code) {
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+}
+[data-message-column] [data-markdown-preview] {
+  & :is(h1, h2, h3, h4) code:not(pre code) {
+    font-weight: 500;
+  }
+  /* inside blockquotes, bold text & inline code inherit the quote's muted tone */
+  & blockquote :is(strong, b),
+  & blockquote code:not(pre code) {
+    color: inherit;
+  }
+  /* fenced code blocks: Claude-style clean framed canvas card (10px radius, */
+  & div:has(> pre.bb-code-highlight) {
+    margin-block: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--cc-code-border);
+    background: var(--cc-code-bg);
+  }
+  & div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] {
+    min-height: 32px;
+    padding: 8px 8px 0 16px;
+  }
+  & div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] > span {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: 16px;
+    font-weight: 400;
+    text-transform: lowercase;
+    color: var(--subtle-foreground);
+  }
+  & div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--cc-icon);
+  }
+  & div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button[aria-label="Wrap lines"]:not([aria-pressed="true"]) {
+    color: var(--subtle-foreground);
+  }
+  & div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button:hover {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  & div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button [data-icon-root] {
+    width: 15px;
+    height: 15px;
+  }
+  & div:has(> pre.bb-code-highlight) > div[data-clipboard-ignore] button svg[data-icon] [stroke-width] {
+    stroke-width: 1.4px;
+  }
+  & pre.bb-code-highlight {
+    margin: 0;
+    padding: 8px 16px 16px 16px;
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  & pre.bb-code-highlight > code {
+    display: block;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  /* tables: Claude-style full-width borderless layout — no vertical lines, */
+  & div:has(> table),
+  & div[data-wide-block]:has(table) {
+    margin-block: 18px;
+  }
+  & table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0;
+    font-size: var(--text-sm);
+    line-height: 1.55;
+  }
+  & thead {
+    background: transparent;
+  }
+  & th {
+    border: 0;
+    border-bottom: 1px solid var(--cc-settings-section-sep);
+    padding: 10px 16px 10px 0;
+    font-weight: 600;
+    color: var(--foreground);
+    vertical-align: bottom;
+  }
+  & td {
+    border: 0;
+    border-bottom: 1px solid var(--cc-settings-sep);
+    padding: 12px 16px 12px 0;
+    vertical-align: top;
+    color: var(--foreground);
+  }
+  & :is(th, td):first-child {
+    padding-left: 0;
+  }
+  & :is(th, td):last-child {
+    padding-right: 0;
+  }
+  & tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  & td code:not(pre code) {
+    font-size: 0.86em;
+  }
+  /* footnotes & superscripts */
+  & sup {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    top: -0.35em;
+    vertical-align: baseline;
+  }
+  & sup a {
+    text-decoration: none;
+    color: var(--muted-foreground);
+  }
+  & sup a:hover {
+    color: var(--cc-link-hover);
+  }
+  & :is(section.footnotes, [data-footnotes]) {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px solid var(--cc-settings-sep);
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+  }
+  /* trim outer block margins at top/bottom of every markdown container */
+  & > :first-child,
+  & > :is(div:has(> pre.bb-code-highlight), div:has(> table), div[data-wide-block]:has(table)):first-child {
+    margin-top: 0;
+  }
+  & > :last-child,
+  & > :is(div:has(> pre.bb-code-highlight), div:has(> table), div[data-wide-block]:has(table)):last-child {
+    margin-bottom: 0;
+  }
+  & a [data-icon-root] {
+    color: var(--subtle-foreground);
+    opacity: 0.75;
+  }
+}
+/* text links: the app gives them no hover state at all. On hover they */
+:is([data-markdown-preview], [data-message-column]) a.underline:is(:hover, :focus-visible),
+:is([data-markdown-preview], [data-message-column]) a.underline:is(:hover, :focus-visible) [data-icon-root] {
+  color: var(--cc-link-hover);
+}
+:is([data-markdown-preview], [data-message-column]) a.underline:active,
+:is([data-markdown-preview], [data-message-column]) a.underline:active [data-icon-root] {
+  color: var(--cc-link-active);
+}
+/* inline mention pills in chat & timeline (@thread, @file): Claude-style */
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill {
+  --cc-mention-bg: color-mix(in oklab, var(--foreground) 2.5%, var(--canvas));
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: baseline;
+  vertical-align: baseline;
+  gap: 4px;
+  padding: 1px 8px 1px 6px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  border-radius: 9999px;
+  background: var(--cc-mention-bg);
+  font-size: max(13px, 0.86em);
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: border-color 100ms ease, color 100ms ease;
+}
+.dark :is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill {
+  --cc-mention-bg: color-mix(in oklab, var(--foreground) 4%, var(--canvas));
+  border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+[data-message-column]:not([data-message-column="assistant"]) .bg-surface-recessed a.prompt-mention-pill {
+  --cc-mention-bg: color-mix(in oklab, var(--foreground) 3%, var(--cc-bubble));
+}
+.dark [data-message-column]:not([data-message-column="assistant"]) .bg-surface-recessed a.prompt-mention-pill {
+  --cc-mention-bg: color-mix(in oklab, var(--foreground) 4%, var(--cc-bubble));
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill > [data-icon-root] {
+  width: 13px;
+  height: 13px;
+  align-self: center;
+  color: var(--subtle-foreground);
+  transition: color 100ms ease;
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 34px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M7 17L17 7M17 7H9M17 7V15' stroke='%2300dc00' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 7px center / 12px 12px no-repeat,
+    linear-gradient(90deg, transparent 0%, var(--cc-mention-bg) 45%, var(--cc-mention-bg) 100%);
+  transition: opacity 100ms ease;
+}
+.dark :is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill::after {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M7 17L17 7M17 7H9M17 7V15' stroke='%2300c873' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 7px center / 12px 12px no-repeat,
+    linear-gradient(90deg, transparent 0%, var(--cc-mention-bg) 45%, var(--cc-mention-bg) 100%);
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill:is(:hover, :focus-visible) {
+  border-color: var(--cc-link-hover);
+  background: var(--cc-mention-bg);
+  color: var(--cc-link-hover);
+  text-decoration: none;
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill:is(:hover, :focus-visible) > [data-icon-root] {
+  color: var(--cc-link-hover);
+  opacity: 1;
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill:active {
+  border-color: var(--cc-link-active);
+  color: var(--cc-link-active);
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill:active > [data-icon-root] {
+  color: var(--cc-link-active);
+}
+:is([data-message-column], [data-timeline-row-id]) a.prompt-mention-pill:is(:hover, :focus-visible)::after {
+  opacity: 1;
+}
+/* PROVIDER LOGOS: masks filled with currentColor. The app tints only */
+[data-provider-logo^="/api/v1/system/providers/claude-code/logo"] {
+  color: var(--cc-prov-claude-code);
+}
+[data-provider-logo^="/api/v1/system/providers/codex/logo"] {
+  color: var(--cc-prov-codex);
+}
+[data-provider-logo^="/api/v1/system/providers/acp-antigravity/logo"] {
+  color: var(--cc-prov-acp-antigravity);
+}
+[data-provider-logo^="/api/v1/system/providers/acp-grok/logo"] {
+  color: var(--cc-prov-acp-grok);
+}
+[data-provider-logo^="/api/v1/system/providers/pi/logo"] {
+  color: var(--cc-prov-pi);
+}
+[data-provider-logo^="/api/v1/system/providers/acp-opencode/logo"] {
+  color: var(--cc-prov-acp-opencode);
+}
+[data-provider-logo^="/api/v1/system/providers/acp-omp/logo"] {
+  color: var(--cc-prov-acp-omp);
+}
+[data-provider-logo^="/api/v1/system/providers/acp-hermes-agent/logo"] {
+  color: var(--cc-prov-acp-hermes-agent);
+}
+[data-provider-logo^="/api/v1/system/providers/acp-fx/logo"] {
+  color: var(--cc-prov-acp-fx);
+}
+/* user bubble: flat fill, no border, unified 16px / 1.52 prose rhythm, radius 12 [S4] */
+[data-message-column]:not([data-message-column="assistant"]) {
+  & .bg-surface-recessed {
+    background: var(--cc-bubble);
+    border-color: transparent;
+    border-radius: 12px;
+    font-size: 16px;
+    line-height: 1.52;
+  }
+  & [data-markdown-preview] {
+    font-size: 16px;
+    line-height: 1.52;
+  }
+  & [data-markdown-preview] p:not(:last-child) {
+    margin-bottom: 10px;
+  }
+  /* user-bubble image attachments: natural aspect ratio (no object-cover */
+  & .rounded-xl.bg-surface-recessed:has(> .mt-2) {
+    padding-bottom: 16px;
+  }
+  & .rounded-xl.bg-surface-recessed > .mt-2 {
+    margin-top: 12px;
+  }
+  & .rounded-xl.bg-surface-recessed :is(.justify-end, .items-end):has(button.cursor-zoom-in) {
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+  & .rounded-xl.bg-surface-recessed button.cursor-zoom-in {
+    display: inline-flex;
+    border-radius: 8px;
+  }
+  & .rounded-xl.bg-surface-recessed button.cursor-zoom-in > img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 128px;
+    max-height: 56px;
+    object-fit: contain;
+  }
+  /* "Show more / Show less" on a clipped user bubble starts on the bubble's
+  left text edge, like the text it expands [S5] */
+  & .rounded-xl.bg-surface-recessed > div.mt-1.flex.justify-end:has(> button[aria-expanded]) {
+    justify-content: flex-start;
+    margin-top: 6px;
+  }
+  /* message kind label ("Steer"): a tight caption right-aligned above the bubble */
+  & > .group\/message > div.mb-1.justify-end:first-child {
+    align-self: flex-end;
+    justify-content: flex-end;
+    margin-bottom: 4px;
+    padding-right: 2px;
+  }
+  & > .group\/message > div.mb-1.justify-end:first-child > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: var(--text-xs);
+    line-height: 14px;
+    color: var(--subtle-foreground);
+  }
+  & > .group\/message > div.mb-1.justify-end:first-child [data-icon-root] {
+    width: 12px;
+    height: 12px;
+    margin-right: 0;
+  }
+}
+/* timeline rhythm: a message's action strip belongs to the message above, so */
+[data-timeline-row-id]:has(button[aria-label="Copy message"]) + [data-timeline-row-id],
+[data-timeline-row-id] + [data-timeline-row-id]:has([data-message-column]:not([data-message-column="assistant"])) {
+  margin-top: 12px;
+}
+/* zoomable image previews (user bubbles, composer attachments, inline images): */
+button.cursor-zoom-in,
+button.cursor-zoom-in > img {
+  cursor: zoom-in;
+}
+button.cursor-zoom-in {
+  border-color: var(--border);
+}
+button.cursor-zoom-in:hover {
+  border-color: color-mix(in oklab, var(--foreground) 45%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 14%, transparent);
+}
+button.cursor-zoom-in:focus-visible {
+  outline: none;
+  border-color: var(--ring);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 35%, transparent);
+}
+/* inline preview cards in chat (Browser preview, etc.): */
+[data-message-column] section[aria-label="Browser preview"],
+[data-message-column] section:has(> div[role="region"].bg-popover) {
+  border: 0;
+  border-radius: 12px;
+  background: var(--cc-bubble);
+  box-shadow: none;
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"],
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] {
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  background: transparent;
+  box-shadow: none;
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button,
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button {
+  min-height: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:first-child,
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:first-child {
+  padding: 0 8px;
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:first-child > span:not(:first-child),
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:first-child > span:not(:first-child) {
+  transform: translateY(1px);
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:first-child .text-2xs,
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:first-child .text-2xs {
+  font-size: var(--text-xs);
+  line-height: 16px;
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:not(:first-child),
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:not(:first-child) {
+  width: 28px;
+  padding: 0;
+  color: var(--subtle-foreground);
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="group"] > button:hover,
+[data-message-column] section:has(> div[role="region"].bg-popover) > div[role="group"] > button:hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+[data-message-column] section[aria-label="Browser preview"] > div[role="region"],
+[data-message-column] section > div[role="region"].bg-popover {
+  background: transparent;
+  border-top: 0;
+  padding: 4px 12px 12px;
+}
+/* thread context card (floating, top right of the chat): its rows are r8 */
+[data-thread-context-card] {
+  border-radius: 16px;
+}
+/* align context-card section dividers with inner text/icons (8px inset), not
+the outer hover plaque */
+[data-thread-context-card] section[data-thread-context-card-section] {
+  border-image: linear-gradient(
+    to right,
+    transparent 8px,
+    var(--border) 8px,
+    var(--border) calc(100% - 8px),
+    transparent calc(100% - 8px)
+  ) 1;
+}
+/* Info panel & context card interactive controls: one uniform S scale
+(24px height, r6 radius, 0 6px text pills, 24×24 icon squares, 14px icons /
+12px chevrons & X, --state-hover fill) matching the composer footer [S1][S4] */
+:is([data-info-section], [class*="[&_[data-info-section]]"]) dd > span.truncate:has(> button.group\/copy) {
+  overflow: visible;
+}
+button.group\/copy,
+[class*="[&_[data-info-section]]"] dd > button.-mx-1.rounded-sm,
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) button.rounded-sm.px-1,
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) dd button:is([role="combobox"], [aria-haspopup="menu"], [aria-haspopup="dialog"], [aria-haspopup="listbox"]):not(:has(> [data-icon-root]:only-child)) {
+  height: var(--cc-s);
+  min-height: var(--cc-s);
+  margin-inline: -6px;
+  padding: 0 6px;
+  gap: 4px;
+  border-radius: 6px;
+}
+button.group\/copy:is(:hover, :focus-visible),
+[class*="[&_[data-info-section]]"] dd > button.-mx-1.rounded-sm:is(:hover, :focus-visible, [data-state="open"]),
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) button.rounded-sm.px-1:is(:hover, :focus-visible, [data-state="open"]),
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) dd button:is([role="combobox"], [aria-haspopup="menu"], [aria-haspopup="dialog"], [aria-haspopup="listbox"]):not(:has(> [data-icon-root]:only-child)):is(:hover, :focus-visible, [data-state="open"]) {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+button.group\/copy:is(:hover, :focus-visible) :is(.text-muted-foreground, .text-subtle-foreground) {
+  color: var(--foreground);
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) {
+  & dd button [data-icon="ChevronDown"] {
+    width: 12px;
+    height: 12px;
+    color: var(--subtle-foreground);
+  }
+  & dd button:is(:hover, :focus-visible, [data-state="open"]) [data-icon="ChevronDown"] {
+    color: var(--foreground);
+  }
+  /* square S (24×24 / r6) icon-only buttons in Info panel (Clear parent X,
+  Search files, Close search, add/manage icon buttons) */
+  & :is( button[aria-label="Clear parent thread"], button[aria-label="Search files"], button[aria-label="Close search"], dd button:has(> [data-icon-root]:only-child) ) {
+    width: var(--cc-s);
+    height: var(--cc-s);
+    min-width: var(--cc-s);
+    min-height: var(--cc-s);
+    margin-inline: 0;
+    padding: 0;
+    border-radius: 6px;
+    color: var(--subtle-foreground);
+  }
+  & :is( button[aria-label="Clear parent thread"], button[aria-label="Search files"], button[aria-label="Close search"], dd button:has(> [data-icon-root]:only-child) ):is(:hover, :focus-visible, [data-state="open"]) {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  & :is( button[aria-label="Search files"], dd button:has(> [data-icon-root]:only-child) ) > :is([data-icon-root], svg) {
+    width: 14px;
+    height: 14px;
+  }
+  & :is( button[aria-label="Clear parent thread"], button[aria-label="Close search"] ) > :is([data-icon-root], svg) {
+    width: 12px;
+    height: 12px;
+  }
+}
+:is([data-info-section], [class*="[&_[data-info-section]]"]) input[aria-label="Search files"] {
+  height: var(--cc-s);
+  border-radius: 6px;
+}
+:is([data-info-section], [data-thread-context-card], [class*="[&_[data-info-section]]"]) {
+  & a:not(.prompt-mention-pill):not([aria-label^="Pull request "]):is(:hover, :focus-visible) {
+    color: var(--cc-link-hover);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & a:not(.prompt-mention-pill):not([aria-label^="Pull request "]):active {
+    color: var(--cc-link-active);
+  }
+  /* Pull request composite link in Info panel ([Open] pill · GitHub icon · #N · status):
+  lead with the state pill so it never splits the text and truncation only ever
+  happens cleanly at the trailing edge; on hover tint text, icons, and pill
+  border together with no underline or opacity dim */
+  & span:has(> a[aria-label^="Pull request "]) {
+    height: auto;
+    min-height: 20px;
+  }
+  & a[aria-label^="Pull request "] {
+    align-items: center;
+    gap: 6px;
+    min-height: 20px;
+    line-height: 16px;
+  }
+  & a[aria-label^="Pull request "] > svg:first-child {
+    order: 0;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  & a[aria-label^="Pull request "] > span:not(.rounded-full) {
+    order: 1;
+    line-height: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  & a[aria-label^="Pull request "] > span.rounded-full.border {
+    order: -1;
+    height: 20px;
+    margin-right: 2px;
+    padding: 0 7px;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 16px;
+  }
+  & a[aria-label^="Pull request "] > span.rounded-full.border [data-icon-root] {
+    width: 12px;
+    height: 12px;
+  }
+  & a[aria-label^="Pull request "] > span.rounded-full.border + span {
+    order: 2;
+  }
+  & a[aria-label^="Pull request "] > span.rounded-full.border + span::before {
+    content: "·";
+    margin-right: 2px;
+    opacity: 0.6;
+  }
+  & a[aria-label^="Pull request "]:is(:hover, :focus-visible) {
+    color: var(--cc-link-hover);
+    text-decoration: none;
+    opacity: 1;
+  }
+  & a[aria-label^="Pull request "]:is(:hover, :focus-visible) :is(span, [data-icon-root], svg) {
+    color: var(--cc-link-hover);
+    text-decoration: none;
+  }
+  & a[aria-label^="Pull request "]:is(:hover, :focus-visible) span.rounded-full.border {
+    border-color: var(--cc-link-hover);
+  }
+  & a[aria-label^="Pull request "]:active,
+  & a[aria-label^="Pull request "]:active :is(span, [data-icon-root], svg) {
+    color: var(--cc-link-active);
+  }
+  & a[aria-label^="Pull request "]:active span.rounded-full.border {
+    border-color: var(--cc-link-active);
+  }
+}
+/* timeline activity rows & T3-style hierarchy ("Worked for …", "Explored …", */
+[data-timeline-row-id] > div.rounded-md.opacity-40,
+[data-timeline-row-id] .group\/timeline-row .opacity-40 {
+  opacity: 1;
+}
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]),
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center,
+div.mt-4.flex.min-h-7.items-center:has(> span.bb-motion-shine:not([role="status"])),
+div.flex-1.flex-col > div > div > div.mt-4:not(.flex) :is(button[aria-expanded], div.min-h-7.items-center) {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--subtle-foreground);
+}
+[data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) .text-sm,
+[data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center .text-sm,
+div.flex-1.flex-col > div > div > div.mt-4:not(.flex) :is(button[aria-expanded], div.min-h-7.items-center) .text-sm {
+  font-size: inherit;
+  line-height: 20px;
+}
+/* uniform 8px icon-to-text gutter across all activity rows */
+[data-timeline-row-id] {
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) > span > span.inline-flex,
+  & > div.rounded-md.text-muted-foreground > div.items-center > span > span.inline-flex {
+    gap: 8px;
+  }
+  /* verbs and native leading icons share one uniform subtle tone & 14px size */
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) :is(.text-muted-foreground, .text-subtle-foreground),
+  & > div.rounded-md.text-muted-foreground > div.items-center :is(.text-muted-foreground, .text-subtle-foreground) {
+    color: var(--subtle-foreground);
+  }
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) [data-icon-root]:not(svg[viewBox="0 0 16 16"]):not(a.prompt-mention-pill [data-icon-root]),
+  & > div.rounded-md.text-muted-foreground > div.items-center [data-icon-root]:not(a.prompt-mention-pill [data-icon-root]) {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    color: var(--subtle-foreground);
+  }
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) svg[data-icon]:not(a.prompt-mention-pill svg) :is(path, circle, rect, line, polyline, polygon),
+  & > div.rounded-md.text-muted-foreground > div.items-center svg[data-icon]:not(a.prompt-mention-pill svg) :is(path, circle, rect, line, polyline, polygon) {
+    stroke-width: 1.2px;
+    vector-effect: non-scaling-stroke;
+  }
+}
+/* matching 14px leading icons for :work-summary: rows that BB renders iconless */
+[data-timeline-row-id*=":work-summary:"] {
+  & > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg))::before {
+    content: "";
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    background-color: var(--subtle-foreground);
+    transition: background-color var(--cc-motion-fast) var(--cc-ease);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: 14px 14px;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: 14px 14px;
+    --cc-ws-layers: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
+    --cc-m: var(--cc-ws-layers);
+    mask-image: var(--cc-m);
+    -webkit-mask-image: var(--cc-m);
+  }
+  & > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Ran " i]), :has(> span[title^="Running " i]))::before {
+    --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M7.5%207.5L8.72654%208.55719C9.24218%209.00163%209.5%209.22386%209.5%209.5C9.5%209.77614%209.24218%209.99836%208.72654%2010.4428L7.5%2011.5%22/%3E%3Cpath%20d=%22M11.5%2012.5H15.5%22/%3E%3Cpath%20d=%22M12%2021C15.7497%2021%2017.6246%2021%2018.9389%2020.0451C19.3634%2019.7367%2019.7367%2019.3634%2020.0451%2018.9389C21%2017.6246%2021%2015.7497%2021%2012C21%208.25027%2021%206.3754%2020.0451%205.06107C19.7367%204.6366%2019.3634%204.26331%2018.9389%203.95491C17.6246%203%2015.7497%203%2012%203C8.25027%203%206.3754%203%205.06107%203.95491C4.6366%204.26331%204.26331%204.6366%203.95491%205.06107C3%206.3754%203%208.25027%203%2012C3%2015.7497%203%2017.6246%203.95491%2018.9389C4.26331%2019.3634%204.6366%2019.7367%205.06107%2020.0451C6.3754%2021%208.25027%2021%2012%2021Z%22/%3E%3C/svg%3E");
+  }
+  & > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Explored " i]), :has(> span[title^="Exploring " i]), :has(> span[title^="Read " i]), :has(> span[title^="Listed " i]), :has(> span[title^="Searched " i]))::before {
+    --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%207H16%22/%3E%3Cpath%20d=%22M8%2011H12%22/%3E%3Cpath%20d=%22M13%2021.5V21C13%2018.1716%2013%2016.7574%2013.8787%2015.8787C14.7574%2015%2016.1716%2015%2019%2015H19.5M20%2013.3431V10C20%206.22876%2020%204.34315%2018.8284%203.17157C17.6569%202%2015.7712%202%2012%202C8.22877%202%206.34315%202%205.17157%203.17157C4%204.34314%204%206.22876%204%2010L4%2014.5442C4%2017.7892%204%2019.4117%204.88607%2020.5107C5.06508%2020.7327%205.26731%2020.9349%205.48933%2021.1139C6.58831%2022%208.21082%2022%2011.4558%2022C12.1614%2022%2012.5141%2022%2012.8372%2021.886C12.9044%2021.8623%2012.9702%2021.835%2013.0345%2021.8043C13.3436%2021.6564%2013.593%2021.407%2014.0919%2020.9081L18.8284%2016.1716C19.4065%2015.5935%2019.6955%2015.3045%2019.8478%2014.9369C20%2014.5694%2020%2014.1606%2020%2013.3431Z%22/%3E%3C/svg%3E");
+  }
+  & > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Edited " i]), :has(> span[title^="Editing " i]), :has(> span[title^="Created " i]), :has(> span[title^="Deleted " i]))::before {
+    --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8.17151%2019.8284L19.8284%208.17157C20.3736%207.62632%2020.6462%207.3537%2020.792%207.0596C21.0693%206.50005%2021.0693%205.8431%2020.792%205.28354C20.6462%204.98945%2020.3736%204.71682%2019.8284%204.17157C19.2831%203.62632%2019.0105%203.3537%2018.7164%203.20796C18.1568%202.93068%2017.4999%202.93068%2016.9403%203.20796C16.6462%203.3537%2016.3736%203.62632%2015.8284%204.17157L4.17151%2015.8284C3.59345%2016.4064%203.30442%2016.6955%203.15218%2017.063C2.99994%2017.4305%202.99994%2017.8393%202.99994%2018.6568V20.9999H5.34308C6.16059%2020.9999%206.56934%2020.9999%206.93688%2020.8477C7.30442%2020.6955%207.59345%2020.4064%208.17151%2019.8284Z%22/%3E%3Cpath%20d=%22M12%2021H18%22/%3E%3Cpath%20d=%22M14.5%205.5L18.5%209.5%22/%3E%3C/svg%3E");
+  }
+  & > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Viewed " i]), :has(> span[title^="Viewing " i]))::before {
+    --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M21.544%2011.045C21.848%2011.4713%2022%2011.6845%2022%2012C22%2012.3155%2021.848%2012.5287%2021.544%2012.955C20.1779%2014.8706%2016.6892%2019%2012%2019C7.31078%2019%203.8221%2014.8706%202.45604%2012.955C2.15201%2012.5287%202%2012.3155%202%2012C2%2011.6845%202.15201%2011.4713%202.45604%2011.045C3.8221%209.12944%207.31078%205%2012%205C16.6892%205%2020.1779%209.12944%2021.544%2011.045Z%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%223%22/%3E%3C/svg%3E");
+  }
+  & > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title*=", ran " i]), :has(> span[title*=", edited " i]), :has(> span[title*=", explored " i]), :has(> span[title*=", viewed " i]), :has(> span[title*=", created " i]))::before {
+    --cc-m: var(--cc-ws-layers);
+  }
+}
+/* targets (filenames, commands, durations) sit one calm step darker than verbs */
+[data-timeline-row-id] {
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) :is(.font-medium, .text-timeline-accent, .tabular-nums),
+  & > div.rounded-md.text-muted-foreground > div.items-center :is(.font-medium, .text-timeline-accent, .tabular-nums) {
+    color: var(--muted-foreground);
+    font-weight: 400;
+    opacity: 1;
+  }
+  /* error counts ("4 errors", "error"): clean sans instead of jarring 12px mono */
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) .font-mono.text-xs {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: 20px;
+    color: var(--destructive-text);
+    opacity: 0.85;
+  }
+  /* hover/focus lifts verb, target, leading icon (native + mask), and chevron together */
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]):is(:hover, :focus-visible) {
+    color: var(--foreground);
+  }
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]):is(:hover, :focus-visible) :is(.text-subtle-foreground, .text-muted-foreground, .font-medium, .text-timeline-accent, .tabular-nums) {
+    color: inherit;
+  }
+  & .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]):is(:hover, :focus-visible) [data-icon-root]:not(.text-success):not(.text-destructive) {
+    color: inherit;
+  }
+}
+[data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded]:is(:hover, :focus-visible) > span > span.inline-flex::before {
+  background-color: var(--foreground);
+}
+/* trailing 16×16 disclosure chevron: exact text color + optical midline; */
+[data-timeline-row-id] button[aria-expanded] > svg[viewBox="0 0 16 16"] {
+  color: currentColor;
+  translate: 0 1px;
+}
+:is([data-timeline-row-id*=":work-summary:"], [data-timeline-row-id*=":turn:"]) > div > .group\/timeline-row > button[aria-expanded="false"] > svg[viewBox="0 0 16 16"] {
+  opacity: 0.7;
+}
+:is([data-timeline-row-id*=":work-summary:"], [data-timeline-row-id*=":turn:"]) > div > .group\/timeline-row > button[aria-expanded]:is(:hover, :focus-visible, [aria-expanded="true"]) > svg[viewBox="0 0 16 16"] {
+  opacity: 1;
+}
+/* T3-style "Worked for …" (:turn:) expanded block: crisp 1px horizontal divider */
+[data-timeline-row-id*=":turn:"] > div > div > div > div > div:has(> [data-timeline-row-list="nested"]) {
+  margin: 6px 0 4px;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--cc-settings-sep);
+}
+[data-timeline-row-id*=":turn:"] > div > div > div > div > div:has(> [data-timeline-row-list="nested"])::before {
+  display: none;
+}
+/* flush nested/bundle row padding so icons align cleanly to their parent axis */
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-row-id] > div > .group\/timeline-row > button[aria-expanded],
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center {
+  padding-inline: 0;
+}
+/* assistant prose inside an expanded turn already sits on the header's axis; */
+[data-timeline-row-list="nested"] > div > [data-timeline-row-id] .group\/message {
+  padding-left: 0;
+}
+/* clean bottom breathing room above the sticky composer/banners (since we */
+div.flex-1.flex-col:has(> div > div > [data-timeline-row-list="top-level"]) {
+  padding-bottom: 16px;
+}
+/* While a turn is still running, BB prints the live action rows and then */
+div.flex-1.flex-col:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 .bb-motion-shine:not([role="status"])):not(:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 button[aria-expanded="true"])) {
+  position: relative;
+}
+div.flex-1.flex-col:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 .bb-motion-shine:not([role="status"])):not(:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 button[aria-expanded="true"])) [data-timeline-row-list="top-level"] > div > :is([data-timeline-row-id*="user-seed"], [data-timeline-row-id*=":assistant:"]):not(:has(~ :is([data-timeline-row-id*="user-seed"], [data-timeline-row-id*=":assistant:"]))) + [data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"]) {
+  anchor-name: --cc-live-turn;
+  position: relative;
+  margin-top: 32px;
+  padding-top: 11px;
+}
+div.flex-1.flex-col:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 .bb-motion-shine:not([role="status"])):not(:has(> div:not([class*="animation-play-state:paused"]) > div > div.mt-4 button[aria-expanded="true"])) [data-timeline-row-list="top-level"] > div > :is([data-timeline-row-id*="user-seed"], [data-timeline-row-id*=":assistant:"]):not(:has(~ :is([data-timeline-row-id*="user-seed"], [data-timeline-row-id*=":assistant:"]))) + [data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"])::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 0;
+  height: 0;
+  box-sizing: content-box;
+  border-top: 1px solid var(--cc-settings-sep);
+  pointer-events: none;
+}
+div.flex-1.flex-col:has([data-timeline-row-list="top-level"] > div > [data-timeline-row-id]:nth-last-child(1 of [data-timeline-row-id]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"]):not([data-timeline-row-id*=":turn:"])) > div:not([class*="animation-play-state:paused"]) > div > div.mt-4:not(:has(button[aria-expanded="true"])):has(.bb-motion-shine:not([role="status"])) {
+  position: absolute;
+  position-anchor: --cc-live-turn;
+  bottom: calc(anchor(top) + 6px);
+  left: anchor(left);
+  right: auto;
+  z-index: 2;
+  width: anchor-size(width);
+  max-width: anchor-size(width);
+  min-height: 20px;
+  margin: 0;
+  pointer-events: none;
+}
+div.flex-1.flex-col:has([data-timeline-row-list="top-level"] > div > [data-timeline-row-id]:nth-last-child(1 of [data-timeline-row-id]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"]):not([data-timeline-row-id*=":turn:"])) > div:not([class*="animation-play-state:paused"]) > div > div.mt-4.flex.min-h-7.items-center:has(> span.bb-motion-shine:not([role="status"])) {
+  width: max-content;
+  height: 20px;
+  padding: 0 8px;
+}
+div.flex-1.flex-col:has([data-timeline-row-list="top-level"] > div > [data-timeline-row-id]:nth-last-child(1 of [data-timeline-row-id]):not([data-timeline-row-id*="user-seed"]):not([data-timeline-row-id*=":assistant:"]):not([data-timeline-row-id*=":turn:"])) > div:not([class*="animation-play-state:paused"]) > div > div.mt-4:not(.flex):not(:has(button[aria-expanded="true"])):has(.bb-motion-shine:not([role="status"])) :is(button[aria-expanded], div.min-h-7.items-center) {
+  min-height: 20px;
+  height: 20px;
+  padding: 0 8px;
+  pointer-events: auto;
+}
+div.mt-4.flex.min-h-7.items-center:has(> span.bb-motion-shine:not([role="status"])) > span.bb-motion-shine {
+  font-size: inherit;
+  line-height: 20px;
+  color: inherit;
+}
+/* expanded activity group children (work-summary, exploration, tool bundles):
+1px vertical guide line centered under the parent's 14px icon, without
+hardcoding :work-summary: or wrapper div depth */
+[data-timeline-row-id] {
+  &:not([data-timeline-row-id*=":turn:"]) div:has(> [data-timeline-row-list]:not([data-timeline-row-list="top-level"])) {
+    position: relative;
+    padding: 4px 8px 4px 30px;
+  }
+  &:not([data-timeline-row-id*=":turn:"]) div:has(> [data-timeline-row-list]:not([data-timeline-row-list="top-level"]))::before {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 3px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--cc-settings-sep);
+    pointer-events: none;
+  }
+}
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]) div:has(> [data-timeline-row-list]:not([data-timeline-row-list="top-level"])) {
+  padding: 4px 0 4px 22px;
+}
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]) div:has(> [data-timeline-row-list]:not([data-timeline-row-list="top-level"]))::before {
+  left: 7px;
+}
+/* compact vertical rhythm inside expanded step lists */
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-items] {
+  gap: 5px !important;
+}
+/* row content is a flex line, not an inline box: an icon-first inline-flex */
+[data-timeline-row-id] {
+  & .group\/timeline-row > :is(button[aria-expanded], div.items-center) > span.min-w-0.max-w-full,
+  & > div.rounded-md.text-muted-foreground > div.items-center > span.min-w-0.max-w-full {
+    display: flex;
+    align-items: center;
+  }
+  /* operation rows ("X transferred to Y", "X assigned to you"): thread names */
+  & .group\/timeline-row > div.items-center a.underline {
+    color: var(--foreground);
+    opacity: 1;
+    font-weight: 400;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    text-decoration-color: color-mix(in oklab, currentColor 30%, transparent);
+  }
+  /* green on the whole row, not only when the pointer is exactly on the name: */
+  & .group\/timeline-row:is(:hover, :focus-within) > div.items-center a.underline {
+    color: var(--cc-link-hover);
+    text-decoration-color: currentColor;
+  }
+  & .group\/timeline-row > div.items-center a.underline:active {
+    color: var(--cc-link-active);
+  }
+  & .group\/timeline-row > div.items-center [data-icon-root]:not(a [data-icon-root]) {
+    width: 14px;
+    height: 14px;
+    color: var(--subtle-foreground);
+  }
+  & .group\/timeline-row:is(:hover, :focus-within) > div.items-center [data-icon-root]:not(a [data-icon-root]) {
+    color: var(--foreground);
+  }
+}
+/* message actions: airy Claude-style strip of S buttons under messages [S1][S5]. */
+[data-message-column] div:has(> div > div > button[aria-label="Copy message"]) {
+  height: var(--cc-s);
+  margin-top: 8px;
+}
+[data-message-column]:not([data-message-column="assistant"]) {
+  & div:has(> div > div > button[aria-label="Copy message"]) {
+    margin-top: 8px;
+    padding-right: 0;
+  }
+  & div:has(> div > button[aria-label="Copy message"]) {
+    right: 0;
+  }
+}
+/* first glyph on the text edge: 24 box, 14 glyph → 5px inset */
+[data-message-column="assistant"] div:has(> div > button[aria-label="Copy message"]) {
+  margin-left: -5px;
+}
+:is(div, span):has(> button[aria-label="Copy message"]) {
+  gap: 2px;
+}
+:is(div, span):has(> button[aria-label="Copy message"]) > button,
+:is(button[aria-label="Copy message"], button[aria-label="Edit message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) {
+  width: var(--cc-s);
+  height: var(--cc-s);
+  margin: 0;
+  border-radius: 6px;
+  color: color-mix(in oklch, var(--subtle-foreground) 76%, var(--canvas));
+}
+:is(div, span):has(> button[aria-label="Copy message"]) > button:hover,
+:is(button[aria-label="Copy message"], button[aria-label="Edit message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]):hover {
+  background: var(--state-hover);
+  color: var(--foreground);
+}
+button[aria-label="Message actions"][data-state="open"] {
+  background: var(--state-active);
+  color: var(--foreground);
+}
+:is(div, span):has(> button[aria-label="Copy message"]) > button [data-icon-root],
+:is(button[aria-label="Copy message"], button[aria-label="Edit message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) [data-icon-root] {
+  width: 14px;
+  height: 14px;
+}
+:is(div, span):has(> button[aria-label="Copy message"]) > button svg[data-icon] [stroke-width],
+:is(button[aria-label="Copy message"], button[aria-label="Edit message"], button[aria-label="Reply in side chat"], button[aria-label="Send to main thread"], button[aria-label="Message actions"]) svg[data-icon] [stroke-width] {
+  stroke-width: 1.35px;
+}
+/* the timestamp beside the icons matches their quiet tone and is centred by
+its digits (cap height), not by the font's line box */
+[data-message-action-metadata] {
+  color: color-mix(in oklch, var(--subtle-foreground) 76%, var(--canvas));
+}
+[data-message-action-metadata] time {
+  text-box: trim-both cap alphabetic;
+}
+/* "NEW" unread divider: a signal colour per mode (yellow on dark, blue */
+[data-testid="thread-unread-divider"] {
+  color: var(--cc-new);
+}
+[data-testid="thread-unread-divider"] > span[aria-hidden="true"] {
+  height: 0;
+  border-top: 1px solid var(--cc-new);
+  background: none;
+}
+/* Thread table of contents rail & popover: delicate right-aligned ticks */
+button[aria-label="Thread table of contents"] {
+  width: 28px;
+  align-items: flex-end;
+  padding: 8px 6px;
+}
+button[aria-label="Thread table of contents"] > span {
+  align-items: flex-end;
+  gap: 6px;
+}
+button[aria-label="Thread table of contents"] > span > span {
+  height: 2px;
+  border-radius: 9999px;
+  transition: width 160ms ease, background-color 140ms ease;
+}
+button[aria-label="Thread table of contents"] > span > span.w-3 {
+  width: 8px;
+  background: color-mix(in oklab, var(--foreground) 15%, transparent);
+}
+button[aria-label="Thread table of contents"] > span > span.w-5 {
+  width: 16px;
+  background: color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+.group\/toc:hover button[aria-label="Thread table of contents"] > span > span.w-3,
+button[aria-label="Thread table of contents"][aria-expanded="true"] > span > span.w-3 {
+  width: 10px;
+  background: color-mix(in oklab, var(--foreground) 26%, transparent);
+}
+.group\/toc:hover button[aria-label="Thread table of contents"] > span > span.w-5,
+button[aria-label="Thread table of contents"][aria-expanded="true"] > span > span.w-5 {
+  width: 18px;
+  background: var(--foreground);
+}
+[id^="thread-toc-panel-"] {
+  padding-right: 8px;
+}
+[id^="thread-toc-panel-"] > div {
+  padding: 6px;
+  border-radius: 12px;
+  border-color: var(--border);
+  background: var(--popover);
+  box-shadow: var(--cc-pop-shadow);
+}
+[id^="thread-toc-panel-"] > div > div:first-child {
+  padding: 2px;
+  gap: 2px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  background: var(--cc-input-bg);
+}
+[id^="thread-toc-panel-"] > div > div:first-child > button {
+  height: 26px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: var(--subtle-foreground);
+}
+[id^="thread-toc-panel-"] > div > div:first-child > button:hover {
+  background: transparent;
+  color: var(--foreground);
+}
+[id^="thread-toc-panel-"] > div > div:first-child > button[aria-pressed="true"] {
+  background: var(--cc-seg-thumb);
+  box-shadow: var(--cc-seg-ring);
+  color: var(--foreground);
+}
+[id^="thread-toc-panel-"] ul li button {
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+[id^="thread-toc-panel-"] ul li button > span:not(.text-foreground) {
+  color: var(--subtle-foreground);
+  line-height: 1.35;
+  transition: color 100ms ease;
+}
+[id^="thread-toc-panel-"] ul li button:hover > span,
+[id^="thread-toc-panel-"] ul li button:focus-visible > span {
+  color: var(--foreground);
+}
+/* scroll-to-latest: Claude-style floating 36px circle matching the page */
+button[aria-label="Scroll to latest event"] {
+  align-self: flex-end;
+  width: 36px;
+  height: 36px;
+  margin: 0 0 12px;
+  border-radius: 9999px;
+  background: var(--cc-composer-surface);
+  border-color: var(--border);
+  color: var(--foreground);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.dark button[aria-label="Scroll to latest event"] {
+  border-color: color-mix(in oklab, var(--foreground) 12%, transparent);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.40);
+}
+button[aria-label="Scroll to latest event"]:hover {
+  background: color-mix(in oklab, var(--foreground) 6%, var(--cc-composer-surface));
+  border-color: color-mix(in oklab, var(--foreground) 20%, transparent);
+}
+button[aria-label="Scroll to latest event"] .bb-motion-shine,
+button[aria-label="Scroll to latest event"] [data-motion="shine"] {
+  mask-image: none !important;
+  -webkit-mask-image: none !important;
+  animation: none !important;
+}
+button[aria-label="Scroll to latest event"] [data-icon-root] {
+  width: 18px;
+  height: 18px;
+  color: var(--foreground);
+}
+/* the slot holds only empty plugin mounts until something is queued */
+:is([data-scroll-footer], [data-thread-window] .sticky.bottom-0) [data-app-composer] > .grid:not(:has(> :not([data-bb-plugin-root]))):not(:has(> [data-bb-plugin-root] > *)) {
+  margin-bottom: 0;
+}

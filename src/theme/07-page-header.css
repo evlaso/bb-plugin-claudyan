@@ -1,0 +1,174 @@
+/* 7. PAGE HEADER (thread top bar) — L buttons [S1][S2] */
+/* match horizontal header seam to vertical panel seams (100% --border-seam, */
+header:has(> [data-testid="app-page-header-content-row"]) {
+  padding-right: 8px;
+  border-bottom-color: var(--border-seam);
+}
+[data-testid="app-page-header-content-row"] {
+  & {
+    height: 100%;
+  }
+  & .bb-thread-title {
+    text-box: trim-both cap alphabetic;
+  }
+  /* split-pane title pill (focused & unfocused): match 32px L header buttons & 4px gap */
+  & > div:first-child > div:has(> :is([data-pane-header-focus-tab], .-my-1.-ml-2.rounded-md)) {
+    gap: 4px;
+  }
+  & :is([data-pane-header-focus-tab], .-my-1.-ml-2.rounded-md) {
+    display: flex;
+    align-items: center;
+    height: var(--cc-l);
+    margin-block: 0;
+    padding-block: 0;
+    padding-inline: 10px;
+    border-radius: 8px;
+  }
+  & button {
+    border-radius: 8px;
+  }
+  & button:not([class*="border"]):not(:has(span:not(:empty))) {
+    width: var(--cc-l);
+    height: var(--cc-l);
+  }
+  & button:not([class*="border"]) {
+    color: var(--cc-icon);
+  }
+  & button [data-icon-root] {
+    width: var(--cc-icon-l);
+    height: var(--cc-icon-l);
+  }
+}
+/* one 4px gap between all header icon buttons [S5] */
+[data-thread-header-pane-actions],
+[data-thread-header-workflow-actions] {
+  gap: 4px;
+  margin-left: 0;
+}
+/* the right-panel toggle also lives outside the header row on Home */
+button[aria-label^="Show right panel"],
+button[aria-label^="Hide right panel"] {
+  width: var(--cc-l);
+  height: var(--cc-l);
+  border-radius: 8px;
+  color: var(--cc-icon);
+}
+button[aria-label^="Show right panel"] [data-icon-root],
+button[aria-label^="Hide right panel"] [data-icon-root] {
+  width: var(--cc-icon-l);
+  height: var(--cc-icon-l);
+}
+/* Home places the right-panel toggle at top 10px (desktop) / 6px (mobile) */
+div.fixed:has(> button[aria-label^="Show right panel"]),
+div.fixed:has(> button[aria-label^="Hide right panel"]) {
+  top: calc(6px + env(safe-area-inset-top));
+  right: 8px;
+}
+/* Empty New thread / Home screen: optically center the standalone composer
+when no homepage sections or mobile recents sit beside it. */
+div.min-h-0.flex-1.overflow-y-auto > div:has(> [data-testid="root-compose-compact-home"] > [data-testid="root-compose-compact-composer"]:only-child) {
+  display: flex;
+  min-height: 100%;
+}
+[data-testid="root-compose-compact-home"]:has(> [data-testid="root-compose-compact-composer"]:only-child) {
+  padding-top: 56px;
+  padding-bottom: clamp(48px, 12vh, 120px);
+}
+[data-testid="root-compose-compact-home"] > [data-testid="root-compose-compact-composer"]:only-child {
+  margin-block: auto;
+}
+/* Outlined split control "[app | ˅]": hairline r8 box. The halves are wider */
+[data-testid="app-page-header-content-row"] {
+  & div:has(> button[aria-label^="Open folder in"]) {
+    position: relative;
+    height: var(--cc-l);
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  & div:has(> button[aria-label^="Open folder in"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid var(--border);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  & div:has(> button[aria-label^="Open folder in"]) > span {
+    height: 100%;
+  }
+  & button[aria-label^="Open folder in"],
+  & button[aria-label="Choose another app to open folder"] {
+    height: var(--cc-l);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    justify-content: center;
+    background: transparent;
+    transition: background-color 80ms ease, color 80ms ease;
+  }
+  & button[aria-label^="Open folder in"] {
+    width: 36px;
+    min-width: 36px;
+    color: var(--cc-icon);
+  }
+  & button[aria-label="Choose another app to open folder"] {
+    width: 28px;
+    min-width: 28px;
+    color: var(--subtle-foreground);
+    box-shadow: none;
+  }
+  & div:has(> button[aria-label^="Open folder in"]):hover button[aria-label="Choose another app to open folder"],
+  & button[aria-label="Choose another app to open folder"][data-state="open"] {
+    box-shadow: inset 1px 0 0 var(--border);
+  }
+  & button[aria-label="Choose another app to open folder"] [data-icon-root] {
+    width: 14px;
+    height: 14px;
+  }
+  & div:has(> button[aria-label^="Open folder in"]) button[aria-label^="Open folder in"]:hover,
+  & div:has(> button[aria-label^="Open folder in"]) button[aria-label="Choose another app to open folder"]:is(:hover, [data-state="open"]) {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  /* app icons (Cursor, Zed, Antigravity, etc.) carry built-in squircle padding, */
+  & button[aria-label^="Open folder in"] img {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+  /* Plugin header actions (e.g. auto-compact): match the sibling split control
+  (32px L height, hairline r8 outline, transparent at rest, calm hover). */
+  & [data-bb-plugin-root] > span[role="group"] {
+    height: var(--cc-l);
+    max-height: var(--cc-l);
+  }
+  & [data-bb-plugin-root] button {
+    height: var(--cc-l);
+  }
+  & [data-bb-plugin-root] button[class*="border"] {
+    padding-inline: 10px;
+    gap: 6px;
+    border-color: var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--cc-icon);
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: none;
+    transition: background-color 80ms ease, color 80ms ease;
+  }
+  & [data-bb-plugin-root] button[class*="border"]:is(:hover, [data-state="open"]):not(:disabled) {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  & [data-bb-plugin-root] button[class*="border"] > svg:not([data-icon]) {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    flex-shrink: 0;
+  }
+  & [data-bb-plugin-root] button[class*="border"] > svg:not([data-icon]):not(.animate-spin) :is(path, circle, rect, line, polyline, polygon, ellipse):not([stroke="none"]) {
+    stroke-width: 1.4px;
+  }
+}

@@ -1,0 +1,148 @@
+/* 14. IN-APP BROWSER TOOLBAR & FIND BAR (Cursor/Claude-style compact bar) */
+div[role="region"][aria-label="Browser navigation"] {
+  height: 36px;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+}
+.dark div[role="region"][aria-label="Browser navigation"] {
+  background: var(--background);
+}
+div[role="region"][aria-label="Browser navigation"] {
+  & > div {
+    height: 35px;
+    padding: 0 8px;
+    gap: 4px;
+  }
+  & button {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    min-height: 26px;
+    padding: 0;
+    border-radius: 6px;
+    color: var(--subtle-foreground);
+    transition: background-color 80ms ease, color 80ms ease;
+  }
+  & button:not(:disabled):hover {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  & button [data-icon-root] {
+    width: 15px;
+    height: 15px;
+  }
+  & button[aria-label^="Reload"] [data-icon-root] {
+    width: 14px;
+    height: 14px;
+  }
+  & form {
+    & {
+      margin-inline: 4px;
+    }
+    & > div {
+      height: 26px;
+      padding: 0 10px;
+      gap: 6px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: var(--cc-input-bg);
+      transition: background-color 80ms ease, border-color 100ms ease, box-shadow 100ms ease;
+    }
+    & > div:hover {
+      background: var(--cc-input-hover);
+    }
+    & > div:focus-within {
+      border-color: var(--cc-send);
+      background: var(--canvas);
+      box-shadow: var(--cc-focus-glow);
+    }
+  }
+}
+.dark div[role="region"][aria-label="Browser navigation"] form > div:focus-within {
+  background: var(--cc-input-bg);
+}
+div[role="region"][aria-label="Browser navigation"] {
+  & form {
+    & > div > [data-icon-root] {
+      width: 13px;
+      height: 13px;
+      color: var(--subtle-foreground);
+    }
+    & > div > [data-icon="AlertTriangle"] {
+      color: var(--warning-text);
+    }
+    & input {
+      height: 100%;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 16px;
+      color: var(--foreground);
+    }
+    & input::placeholder {
+      color: var(--subtle-foreground);
+    }
+  }
+  & > div > span.bottom-0 > * {
+    background: var(--cc-send);
+  }
+}
+/* matching compact Find in page bar */
+[data-testid="browser-find-bar"] {
+  height: 36px;
+  padding: 0 8px;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  background: var(--canvas);
+}
+.dark [data-testid="browser-find-bar"] {
+  background: var(--background);
+}
+[data-testid="browser-find-bar"] {
+  & > div:first-child {
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--cc-input-bg);
+    transition: background-color 80ms ease, border-color 100ms ease, box-shadow 100ms ease;
+  }
+  & > div:first-child:hover {
+    background: var(--cc-input-hover);
+  }
+  & > div:first-child:focus-within {
+    border-color: var(--cc-send);
+    background: var(--canvas);
+    box-shadow: var(--cc-focus-glow);
+  }
+}
+.dark [data-testid="browser-find-bar"] > div:first-child:focus-within {
+  background: var(--cc-input-bg);
+}
+[data-testid="browser-find-bar"] {
+  & > div:first-child input {
+    height: 100%;
+    min-height: 0;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    line-height: 16px;
+  }
+  & button {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    color: var(--subtle-foreground);
+  }
+  & button:not(:disabled):hover {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  & button [data-icon-root] {
+    width: 15px;
+    height: 15px;
+  }
+}

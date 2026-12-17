@@ -1,0 +1,203 @@
+/* 8. RIGHT PANEL */
+/* continue the center header's 1px bottom seam cleanly across the right */
+[data-testid="thread-secondary-panel-top-chrome"] {
+  & {
+    padding-inline: 8px;
+    border-bottom: 1px solid var(--border-seam);
+  }
+  & button,
+  & [data-tab-pill] {
+    height: var(--cc-l);
+    min-width: var(--cc-l);
+    border-radius: 8px;
+    color: var(--cc-icon);
+  }
+  & [data-tab-pill] button {
+    height: 100%;
+    justify-content: center;
+  }
+  & [data-icon-root],
+  & [data-tab-pill] span:has(> [data-icon-root]) {
+    width: var(--cc-icon-l);
+    height: var(--cc-icon-l);
+  }
+  /* the tab strip keeps two scroll arrows collapsed to width 0 until the */
+  & button[aria-hidden="true"] {
+    min-width: 0;
+  }
+  /* a tab with a label is a row, like a sidebar thread row: 14 text in the */
+  & [data-tab-pill]:has(span.truncate) {
+    font-size: var(--text-sm);
+    color: var(--foreground);
+  }
+  & [data-tab-pill]:has(span.truncate) > button:first-child {
+    padding-inline: 8px;
+  }
+  /* closeable tab with no leading icon: reserve space for the close button */
+  & [data-tab-pill]:has(button[data-tab-pill-close]) > button:first-child:has(> span.truncate:first-child) {
+    padding-left: 32px;
+  }
+  & [data-tab-pill]:has(span.truncate) > button:first-child > span:first-child:not(.truncate) {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    margin-right: 8px;
+  }
+  & [data-tab-pill]:has(span.truncate) > button:first-child > span:first-child:not(.truncate) :is([data-icon-root], img) {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+  }
+  /* close: an S button exactly over the tab's icon (it replaces it on hover) */
+  & [data-tab-pill] button[data-tab-pill-close] {
+    left: 4px;
+    width: var(--cc-s);
+    min-width: 0;
+    height: var(--cc-s);
+    min-height: 0;
+    border-radius: 6px;
+  }
+  & [data-tab-pill] button[data-tab-pill-close] > span {
+    border-radius: 6px;
+  }
+  & [data-tab-pill] button[data-tab-pill-close] [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+  }
+}
+/* mobile tab pager: on touch (< 48rem, pointer: coarse), BB positions the */
+@media not all and (width >= 48rem) {
+  @media (pointer: coarse) {
+    [data-testid="thread-secondary-panel-top-chrome"] [data-testid="mobile-panel-tab-pager"] [data-tab-pill]:has(span.truncate):has(button[data-tab-pill-close]) > button:first-child {
+      padding-left: 32px;
+      padding-right: 10px;
+    }
+    [data-testid="thread-secondary-panel-top-chrome"] [data-testid="mobile-panel-tab-pager"] [data-tab-pill]:has(span.truncate):has(button[data-tab-pill-close]) > button:first-child > span:first-child:not(.truncate) {
+      left: 8px;
+      margin-right: 0;
+    }
+    [data-testid="thread-secondary-panel-top-chrome"] [data-tab-pill] button[data-tab-pill-close] {
+      left: 0;
+      width: var(--cc-l);
+      height: var(--cc-l);
+      border-radius: 8px;
+    }
+    [data-testid="thread-secondary-panel-top-chrome"] [data-testid="mobile-panel-tab-pager"] [data-tab-pill] button[data-tab-pill-close] > span {
+      width: var(--cc-s);
+      height: var(--cc-s);
+    }
+  }
+}
+/* Info panel list/tree rows (Thread storage folders/files, "N more"): hover */
+#thread-detail-secondary-panel {
+  & li.group.-mx-1.rounded:has(button, a) {
+    border-radius: 6px;
+    &:not([aria-current="true"]):hover { background: var(--state-hover); }
+    &:hover :is(.text-subtle-foreground, [data-icon="ChevronRight"]) { color: var(--foreground); }
+  }
+  & li > button.-mx-1.rounded:hover {
+    border-radius: 6px;
+    background: var(--state-hover);
+  }
+  /* NEW TAB (launcher in the right panel): the same list system as menus and */
+  & [data-panel-new-tab-page] {
+    padding: 8px 8px 16px;
+  }
+  & div:has(> div > input[data-panel-new-tab-item]) {
+    gap: 4px;
+  }
+  & input[data-panel-new-tab-item] {
+    height: var(--cc-l);
+    padding-left: 31px;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+  }
+  & div:has(> input[data-panel-new-tab-item]) > [data-icon="Search"] {
+    left: 8px;
+  }
+  & div:has(> div > input[data-panel-new-tab-item]) section > div.text-xs:first-child {
+    padding: 8px 8px 4px;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  & div:has(> div > div.group > button[data-panel-new-tab-item]) {
+    gap: 2px; /* like sidebar rows */
+  }
+  & div.group:has(> button[data-panel-new-tab-item]) {
+    min-height: var(--cc-l);
+    padding: 0 8px;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+  }
+  & button[data-panel-new-tab-item] {
+    gap: 8px;
+  }
+  & button[data-panel-new-tab-item]::after {
+    border-radius: 8px;
+  }
+  & div.group:has(> button[data-panel-new-tab-item]) [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    color: var(--cc-icon);
+  }
+  /* search results & recent items are bare option buttons: the same row */
+  & button[role="option"][data-panel-new-tab-item] {
+    min-height: var(--cc-l);
+    padding: 0 8px;
+    gap: 8px;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+  }
+  & button[role="option"][data-panel-new-tab-item] > div {
+    gap: 8px;
+  }
+  & button[role="option"][data-panel-new-tab-item] [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    color: var(--cc-icon);
+  }
+  /* trailing "open ↗" hint on Recent rows: arrow after label, matched 12px tone */
+  & button[role="option"][data-panel-new-tab-item] span:has(> [data-icon="ArrowUpRight"]) {
+    flex-direction: row-reverse;
+    gap: 3px;
+  }
+  & button[role="option"][data-panel-new-tab-item] [data-icon="ArrowUpRight"] {
+    width: 12px;
+    height: 12px;
+    color: currentColor;
+  }
+  & div:has(> button[role="option"][data-panel-new-tab-item]) {
+    gap: 2px;
+  }
+  /* empty "Recent": a plain muted line on the rows' text edge, not a dashed
+  box that belongs to no other screen */
+  & div:has(> div > input[data-panel-new-tab-item]) section > .border-dashed {
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 0;
+    text-align: left;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    color: var(--muted-foreground);
+  }
+  /* section toggles in the info list ("MCP connections 1",
+  "Thread storage 98") are 24 tall → S radius [S4] */
+  & dl button.rounded-md {
+    border-radius: 6px;
+  }
+  /* inline actions inside the info list → S [S1] */
+  & dl button:has(> [data-icon-root]:only-child),
+  & dl button[aria-label="Search files"] {
+    width: var(--cc-s);
+    height: var(--cc-s);
+    margin-block: -2px;
+    padding: 0;
+    border-radius: 6px;
+    color: var(--cc-icon);
+  }
+  & dl button:has(> [data-icon-root]:only-child) [data-icon-root],
+  & dl button[aria-label="Search files"] [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+  }
+}

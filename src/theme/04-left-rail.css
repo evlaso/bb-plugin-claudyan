@@ -1,0 +1,40 @@
+/* 4. LEFT RAIL  (nav[data-testid=sidebar-navigation-rail]) */
+/* same surface as the thread list, separated by one hairline */
+nav[data-testid="sidebar-navigation-rail"],
+nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 {
+  background: transparent;
+  box-shadow: inset -1px 0 0 var(--border-seam);
+}
+/* collapsed to the rail: the panel's border-right is already the seam at */
+[data-collapsible="rail"][data-state="collapsed"] nav[data-testid="sidebar-navigation-rail"],
+[data-collapsible="rail"][data-state="collapsed"] nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 {
+  box-shadow: none;
+}
+[data-testid="app-nav-rail"] > div {
+  gap: 4px; /* [S5] */
+}
+[data-testid="app-nav-rail"] button,
+nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
+  border-radius: 8px; /* [S4] */
+  color: var(--cc-icon); /* [S3] inactive icons not paler */
+}
+/* bottom-left corner mirrors the top-left one: the settings button is 8px */
+nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
+  margin-block: 0;
+}
+
+/* sidebar toggle: same 32 box, same axis as the rail (centre = 8+16) */
+[data-testid="app-sidebar-trigger-overlay"] {
+  padding-left: var(--bb-sidebar-rail-padding);
+}
+[data-testid="app-sidebar-trigger-overlay"] button {
+  width: var(--cc-l);
+  height: var(--cc-l);
+  border-radius: 8px;
+  color: var(--cc-icon);
+}
+[data-testid="app-sidebar-trigger-overlay"] button [data-icon-root] {
+  width: var(--cc-icon-l);
+  height: var(--cc-icon-l);
+}
+

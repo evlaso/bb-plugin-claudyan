@@ -1,0 +1,109 @@
+/* 2. TOKENS — dark (sampled from claude.ai dark) */
+.dark {
+  --canvas: #191919;
+  --ink: #ececec;
+
+  --popover: #303030;
+  --secondary: #252525;
+  --accent: #2b2b2b;
+  --muted: #2a2a2a;
+
+  --border: #363636;
+  --border-hairline: #363636;
+  --border-seam: #303030;
+  --border-seam-vertical: #303030;
+  --input: #474747;
+
+  --state-hover: rgba(255, 255, 255, 0.07);
+  --state-active: rgba(255, 255, 255, 0.13);
+
+  --sidebar: #1f1f1f;
+  --sidebar-accent: #2b2b2b;
+  --sidebar-border: #303030;
+
+  --primary: #ececec;
+  --primary-foreground: #191919;
+  --ring: #8a8a8a;
+  --sidebar-ring: #8a8a8a;
+  /* lighter than the selected plaque (~#3c3c3c), same job as light */
+  --cc-thread-rail: #585858;
+  --timeline-accent: #b5b5b5;
+
+  --destructive: #d95c5c;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #f28f8f;
+  --warning: #eab308;
+  --warning-text: #f0b45c;
+  --attention: #f5b942;
+  --success: #5cc480;
+  --diff-added: #5cc480;
+  --diff-removed: #f28f8f;
+  --pr-merged: #b197fc;
+
+  --cc-icon: #d9d9d9;
+  --cc-bubble: #252525;
+  --cc-field: #303030;
+  --cc-field-border: #404040;
+  --cc-drawer: #262626;
+  --cc-send: #0082ff;              /* deeptalk blue-400 on dark */
+  --cc-send-hover: #00c873;        /* green-500 on dark */
+  --cc-send-active: #00966e;
+  --cc-link-hover: #00c873;
+  --cc-link-active: #00dc00;
+  --cc-new: #facc15;               /* ...bright yellow on dark */
+  --cc-prov-pi: #a78bfa;
+  --cc-prov-acp-opencode: #22d3ee;
+  --cc-prov-acp-omp: #f472b6;
+  --cc-prov-acp-hermes-agent: #a3e635;
+  --cc-prov-acp-fx: #818cf8;
+  --cc-seg-thumb: rgba(255, 255, 255, 0.13);
+  --cc-seg-ring: none;
+  --cc-field-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --cc-pop-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.45);
+  --cc-sep: #424242;
+  --cc-settings-sep: rgba(255, 255, 255, 0.06);
+  --cc-settings-section-sep: rgba(255, 255, 255, 0.10);
+  --cc-control-bg: #323232;
+  --cc-control-hover: #3d3d3d;
+  --cc-control-active: #474747;
+  --cc-input-bg: #252525;
+  --cc-input-hover: #2b2b2b;
+  --cc-focus-glow: 0 0 0 2px color-mix(in oklab, var(--cc-send) 18%, transparent), 0 0 6px color-mix(in oklab, var(--cc-send) 26%, transparent);
+  --cc-switch-off: #4a4a4a;
+  --cc-switch-off-hover: #575757;
+  --cc-switch-on: var(--cc-send);
+  --cc-switch-on-hover: color-mix(in oklab, var(--cc-send) 86%, #ffffff);
+  --cc-diff-bg: #202020;
+  --cc-code-bg: var(--canvas);
+  --cc-code-border: rgba(255, 255, 255, 0.10);
+  --cc-diff-add-tint: #4ade80;
+  --cc-diff-add-emph: rgba(74, 222, 128, 0.18);
+  --cc-diff-add-bar: rgba(92, 196, 128, 0.58);
+  --cc-diff-del-tint: #f87171;
+  --cc-diff-del-emph: rgba(248, 113, 113, 0.20);
+  --cc-diff-del-bar: rgba(242, 143, 143, 0.58);
+  --cc-diff-num: rgba(236, 236, 236, 0.30);
+  --cc-diff-num-add: rgba(134, 239, 172, 0.52);
+  --cc-diff-num-del: rgba(252, 165, 165, 0.52);
+  --cc-tooltip-bg: #0a0a0a;
+  --cc-spinner: #f5b942;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+
+  --ansi-0: #1f1f1f;  --ansi-1: #f28f8f;  --ansi-2: #6cd490;  --ansi-3: #e5c07b;
+  --ansi-4: #7aa2f7;  --ansi-5: #c099ff;  --ansi-6: #5fd7c9;  --ansi-7: #d4d4d4;
+  --ansi-8: #6b6b6b;  --ansi-9: #ff9e9e;  --ansi-10: #86e1a6; --ansi-11: #f0d090;
+  --ansi-12: #9bbcff; --ansi-13: #d4b8ff; --ansi-14: #7fe3d6; --ansi-15: #ffffff;
+  --ansi-bg-fg-0: #fff; --ansi-bg-fg-1: #0a0a0a; --ansi-bg-fg-2: #0a0a0a; --ansi-bg-fg-3: #0a0a0a;
+  --ansi-bg-fg-4: #0a0a0a; --ansi-bg-fg-5: #0a0a0a; --ansi-bg-fg-6: #0a0a0a; --ansi-bg-fg-7: #0a0a0a;
+  --ansi-bg-fg-8: #fff; --ansi-bg-fg-9: #0a0a0a; --ansi-bg-fg-10: #0a0a0a; --ansi-bg-fg-11: #0a0a0a;
+  --ansi-bg-fg-12: #0a0a0a; --ansi-bg-fg-13: #0a0a0a; --ansi-bg-fg-14: #0a0a0a; --ansi-bg-fg-15: #0a0a0a;
+
+  /* Repeat custom font stacks in .dark so BB's unlayered .dark token reset */
+  --font-sans: "Golos Text", "Inter Variable", Inter, system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-terminal: "JetBrainsMono Nerd Font Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+}
+

@@ -1,0 +1,600 @@
+/* 11. MENUS & POPOVERS — 12 radius, 4 padding, 8-radius 32 items [S4][S7] */
+/* Cursor-style anchored dropdown motion (exception to [S9]): crisp 150ms */
+@keyframes cc-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translate3d(var(--cc-dd-x, 0px), var(--cc-dd-y, 0px), 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@keyframes cc-dropdown-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(calc(var(--cc-dd-x, 0px) * 0.5), calc(var(--cc-dd-y, 0px) * 0.5), 0) scale(0.98);
+  }
+}
+[data-radix-menu-content],
+[data-radix-popper-content-wrapper] > [role="dialog"],
+[data-radix-popper-content-wrapper] > [role="listbox"],
+[data-radix-select-content] {
+  border-radius: 12px;
+  border-color: var(--border);
+  background: var(--popover);
+  box-shadow: var(--cc-pop-shadow);
+  transform-origin: var(--radix-popper-transform-origin, center);
+}
+:is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]))[data-side="bottom"] {
+  --cc-dd-y: -4px;
+}
+:is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]))[data-side="top"] {
+  --cc-dd-y: 4px;
+}
+:is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]))[data-side="right"] {
+  --cc-dd-x: -4px;
+}
+:is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]))[data-side="left"] {
+  --cc-dd-x: 4px;
+}
+:is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]))[data-state="open"] {
+  animation: cc-dropdown-in 150ms cubic-bezier(0.16, 1, 0.3, 1) backwards !important;
+}
+:is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"]))[data-state="closed"] {
+  animation: cc-dropdown-out 100ms cubic-bezier(0.4, 0, 1, 1) forwards !important;
+}
+:is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"])) :is([role^="menuitem"], [role="option"], [cmdk-item], button) {
+  transition: background-color 80ms ease-out, color 80ms ease-out !important;
+}
+button:is([aria-haspopup], [role="combobox"]) :is([data-icon="ChevronDown"], [data-icon^="ArrowDown"]) {
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), color 100ms ease-out !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is([data-radix-menu-content], [data-radix-select-content], [data-radix-popper-content-wrapper] > :is([role="menu"], [role="dialog"], [role="listbox"])),
+  [data-promptbox-typeahead-menu] > div {
+    animation: none !important;
+  }
+}
+/* popover internals paint with bg-background (sticky section labels, */
+[data-radix-popper-content-wrapper] {
+  & > * {
+    --background: var(--popover);
+  }
+  /* every line drawn INSIDE a popover (section borders of the model picker, */
+  & > * > * {
+    --border: var(--cc-sep);
+    --border-hairline: var(--cc-sep);
+  }
+}
+[data-radix-menu-content] {
+  padding: 4px;
+}
+/* Model picker rows omit role="option" when a provider has <= 5 models */
+[data-radix-menu-content] [role^="menuitem"],
+[data-radix-popper-content-wrapper] [role="option"],
+[data-radix-popper-content-wrapper] > [role="dialog"] button:not([role]):has(> span.truncate + span > [data-icon="Check"]),
+[data-radix-popper-content-wrapper] > [role="dialog"] button[data-branch-picker-row],
+[data-radix-select-content] [role="option"] {
+  min-height: var(--cc-l);
+  border-radius: 8px;
+  padding-inline: 8px;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+[data-radix-menu-content] [role^="menuitem"] > [data-icon-root],
+[data-radix-popper-content-wrapper] [role="option"] [data-icon-root],
+[data-radix-popper-content-wrapper] > [role="dialog"] button:not([role]):has(> span.truncate + span > [data-icon="Check"]) [data-icon-root],
+[data-radix-popper-content-wrapper] > [role="dialog"] button[data-branch-picker-row] [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+}
+/* one highlight for every row in every popover: menus and the model */
+[cmdk-item][data-selected="true"] {
+  background: var(--state-hover);
+  color: var(--popover-foreground);
+}
+/* Drawn as a border, not as the app's 1px-high background strip: at a */
+[data-radix-popper-content-wrapper] [role="separator"]:not([aria-orientation="vertical"]) {
+  height: 0;
+  margin: 4px -4px;
+  border: 0;
+  border-top: 1px solid var(--cc-sep);
+  background: none;
+}
+/* message-actions timestamp footer: bleed its top divider edge-to-edge */
+[data-radix-menu-content] [data-message-metadata] {
+  margin-inline: -4px;
+  padding-inline: 12px;
+}
+/* list-style buttons inside popovers (e.g. "Hand off to new thread") */
+[data-radix-popper-content-wrapper] > [role="dialog"] {
+  & button:not([role]):has(> [data-icon-root] + *) {
+    min-height: var(--cc-l);
+    border-radius: 8px;
+    padding-inline: 8px;
+    gap: 8px;
+    font-size: var(--text-sm);
+  }
+  & button:not([role]):has(> [data-icon-root] + *) > [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    color: var(--cc-icon);
+  }
+  & input {
+    min-height: var(--cc-l);
+    border-radius: 8px;
+  }
+}
+/* 11b. PICKER POPOVERS (model, project) — the menu language, not a */
+/* section captions: "Model", "Reasoning", "Project", "Permission mode" */
+[data-radix-popper-content-wrapper] > [role="dialog"] .sticky.text-xs,
+[data-radix-popper-content-wrapper] > [role="dialog"] [cmdk-group-heading],
+[data-radix-menu-content] > .text-xs.font-medium.text-muted-foreground:not([role]) {
+  margin: 0;
+  padding: 8px 8px 4px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--muted-foreground);
+}
+/* search row: a real field — 4px inset in the popover (so the focus glow has */
+[data-radix-popper-content-wrapper] > [role="dialog"] {
+  & input[role="combobox"] {
+    height: var(--cc-l);
+    font-size: var(--text-sm);
+  }
+  & [data-icon="Search"] {
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  & div:not([cmdk-root]):has(> div:not([cmdk-input-wrapper]) > input[role="combobox"]) {
+    padding: 4px;
+    border-bottom: 0;
+  }
+  & div:not([cmdk-root]):has(> div:not([cmdk-input-wrapper]) > input[role="combobox"]) input[role="combobox"] {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--cc-input-bg);
+    box-shadow: none;
+    outline: none;
+  }
+  & div:not([cmdk-root]):has(> div:not([cmdk-input-wrapper]) > input[role="combobox"]) input[role="combobox"]:hover {
+    background: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+  }
+  & div:not([cmdk-root]):has(> div:not([cmdk-input-wrapper]) > input[role="combobox"]) input[role="combobox"]:is(:focus, :focus-visible) {
+    border-color: var(--cc-send);
+    background: var(--popover);
+    box-shadow: var(--cc-focus-glow);
+  }
+  & div:not([cmdk-input-wrapper]):has(> input[role="combobox"]) > [data-icon="Search"].absolute {
+    left: 10px;
+  }
+  & div:not([cmdk-input-wrapper]):has(> [data-icon="Search"].absolute) > input[role="combobox"] {
+    padding-left: 34px;
+  }
+  /* cmdk search popovers ("Search threads…", project/branch pickers): wrap icon */
+  & [cmdk-input-wrapper] {
+    height: var(--cc-l);
+    margin: 4px 4px 0;
+    padding: 0 8px 0 10px;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--cc-input-bg);
+    box-shadow: none;
+  }
+  & [cmdk-input-wrapper]:hover {
+    background: color-mix(in oklab, var(--foreground) 7%, var(--popover));
+  }
+  & [cmdk-input-wrapper]:focus-within {
+    border-color: var(--cc-send);
+    background: var(--popover);
+    box-shadow: var(--cc-focus-glow);
+  }
+  & [cmdk-input-wrapper] > [data-icon="Search"] {
+    margin-right: 0;
+    width: 16px;
+    height: 16px;
+    color: var(--muted-foreground);
+    opacity: 1;
+  }
+  & [cmdk-input-wrapper] > input[cmdk-input] {
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+    font-size: var(--text-sm);
+  }
+  /* command-list pickers (project): wide enough that a row label stays on */
+  &:has(> [cmdk-root]) {
+    min-width: 240px;
+  }
+  & [cmdk-group-items] > .overflow-y-auto {
+    max-height: calc(5.5 * var(--cc-l));
+  }
+  /* provider tabs: square row-height pills on the icon column (scoped strictly */
+  & [role="group"][aria-label="Providers"]:has(> button[aria-pressed]) {
+    padding: 4px 4px 0;
+    gap: 2px;
+    border-bottom: 0;
+  }
+  & [role="group"][aria-label="Providers"] > button[aria-pressed] {
+    width: var(--cc-l);
+    height: var(--cc-l);
+    border: 0;
+    border-radius: 8px;
+  }
+  & [role="group"][aria-label="Providers"] > button[aria-pressed]:hover {
+    background: var(--state-hover);
+  }
+  & [role="group"][aria-label="Providers"] > button[aria-pressed="true"] {
+    background: var(--state-active);
+  }
+  /* Voice preferences ("Microphone") popover: tidy L close button & soft borderless sub-cards */
+  &[aria-label="Voice preferences"] button[aria-label="Close voice preferences"] {
+    width: var(--cc-l);
+    height: var(--cc-l);
+    border-radius: 8px;
+  }
+  &[aria-label="Voice preferences"] [role="group"][aria-label="Microphone"] {
+    border-color: var(--cc-sep);
+    border-radius: 10px;
+  }
+  &[aria-label="Voice preferences"] [role="group"][aria-label="Microphone"] > button[aria-pressed] {
+    min-height: var(--cc-l);
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+  /* "More models" is a submenu row: same row, chevron at the far right. */
+  & [role="listbox"] > button[aria-haspopup="menu"],
+  & .overflow-y-auto > button[aria-haspopup="menu"] {
+    min-height: var(--cc-l);
+    padding-inline: 8px;
+    border-radius: 8px;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    color: var(--foreground);
+  }
+  & [role="listbox"] > button[aria-haspopup="menu"] > [data-icon-root],
+  & .overflow-y-auto > button[aria-haspopup="menu"] > [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    color: var(--muted-foreground);
+  }
+}
+[data-radix-popper-content-wrapper] [role="option"] [data-icon="Check"],
+[data-radix-popper-content-wrapper] > [role="dialog"] button:not([role]):has(> span.truncate + span > [data-icon="Check"]) [data-icon="Check"],
+[data-radix-popper-content-wrapper] > [role="dialog"] button[data-branch-picker-row]:not([role]) [data-icon="Check"] {
+  color: var(--foreground);
+}
+/* reasoning: a segmented control (S pills in a track) under its caption */
+[data-radix-popper-content-wrapper] > [role="dialog"] {
+  & div:has(> [role="radiogroup"]) {
+    padding: 0 4px 4px;
+  }
+  & [role="radiogroup"] {
+    justify-content: stretch;
+    gap: 0;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--state-hover);
+  }
+  & [role="radiogroup"] > [role="radio"] {
+    flex: 1 1 auto;
+    height: var(--cc-s);
+    padding: 0 6px;
+    border-radius: 6px;
+    background: transparent;
+    font-size: var(--text-xs);
+    color: var(--muted-foreground);
+  }
+  & [role="radiogroup"] > [role="radio"]:hover {
+    color: var(--foreground);
+  }
+  & [role="radiogroup"] > [role="radio"][data-state="on"] {
+    background: var(--cc-seg-thumb);
+    box-shadow: var(--cc-seg-ring);
+    color: var(--foreground);
+  }
+  /* a switch row ("Fast mode") is a menu row; it belongs to the model's
+  settings, so no line between it and the reasoning control */
+  & div:has(> [role="switch"]) {
+    min-height: var(--cc-l);
+    padding: 0 8px;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+  }
+  & div:has(> [role="switch"]) [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    color: var(--cc-icon);
+  }
+  & div:has(> [role="radiogroup"]) + .border-t:has(+ div [role="switch"]) {
+    display: none;
+  }
+  /* cmdk separator sits between two padded groups: 4px each side like a
+  menu separator, and no bleed past the popover edge */
+  & [cmdk-separator][role="separator"] {
+    margin: 4px 0 0;
+  }
+}
+/* app logos in menus: keep BB's 20px (size-5) so squircle icons stay crisp */
+[data-radix-menu-content] [role^="menuitem"] > img {
+  width: var(--cc-icon-l);
+  height: var(--cc-icon-l);
+  border-radius: 5px;
+}
+[data-radix-menu-content] [role^="menuitem"] > span.size-5:has(> [data-icon-root]) {
+  width: var(--cc-icon-l);
+  height: var(--cc-icon-l);
+}
+/* the glyph is pinned to 14px by an !important utility in a cascade */
+[data-radix-menu-content] [role^="menuitem"] > span.size-5 > [data-icon-root] {
+  transform: scale(1.143);
+}
+/* Composer typeahead ("/" skills & commands, "@" mentions): same menu surface */
+[data-promptbox-typeahead-menu] {
+  & {
+    --cc-dd-y: 4px;
+  }
+  &.top-full {
+    --cc-dd-y: -4px;
+  }
+  & > div {
+    --background: var(--popover);
+    border-radius: 12px;
+    border-color: var(--border);
+    background: var(--popover);
+    box-shadow: var(--cc-pop-shadow);
+    animation: cc-dropdown-in 150ms cubic-bezier(0.16, 1, 0.3, 1) backwards !important;
+  }
+  & > div > * {
+    --border: var(--cc-sep);
+    --border-hairline: var(--cc-sep);
+  }
+  & > div > .overflow-y-auto {
+    max-height: min(16.5rem, var(--promptbox-typeahead-max-height, 16.5rem));
+  }
+  & > div > .overflow-y-auto > div.pb-1 {
+    padding-bottom: 4px;
+  }
+  & > div > .overflow-y-auto > div.pb-1:not(:has(> div > .sticky)) {
+    padding-top: 4px;
+  }
+  & > div > .overflow-y-auto > div:not(.pb-1) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px;
+    font-size: var(--text-sm);
+    line-height: 20px;
+  }
+  & .sticky {
+    padding: 8px 12px 4px;
+    background: var(--popover);
+    border: 0;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--muted-foreground);
+  }
+  & > div > .overflow-y-auto > div > div + div {
+    margin-top: 4px;
+  }
+  & button {
+    min-height: var(--cc-l);
+    padding: 6px 8px;
+    border-radius: 8px;
+    scroll-margin-top: 32px;
+    font-size: var(--text-sm);
+    line-height: 20px;
+    cursor: pointer;
+    transition: background-color 80ms ease-out, color 80ms ease-out !important;
+  }
+  & button > div {
+    gap: 8px;
+  }
+  & button [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    color: var(--muted-foreground);
+  }
+  & button .text-subtle-foreground {
+    font-size: var(--text-xs);
+    line-height: 16px;
+  }
+  & button:hover {
+    background: var(--state-hover);
+    color: var(--popover-foreground);
+  }
+  & button.bg-state-active {
+    background: color-mix(in oklab, var(--foreground) 8%, transparent);
+    color: var(--popover-foreground);
+  }
+  & button:active {
+    background: var(--state-active);
+  }
+}
+/* 11c. POPOVER PLACEMENT — nothing touches the window edge [S5] */
+/* The app lets a popover slide along the window edge with no padding, so */
+[data-radix-popper-content-wrapper] {
+  & > [data-side="bottom"] {
+    margin-bottom: 8px;
+  }
+  & > [data-side="top"] {
+    margin-top: 8px;
+  }
+  & > [data-side="right"] {
+    margin-right: 8px;
+  }
+  & > [data-side="left"] {
+    margin-left: 8px;
+  }
+  & > :is([data-side="top"], [data-side="bottom"])[data-align="start"] {
+    margin-right: 8px;
+  }
+  & > :is([data-side="top"], [data-side="bottom"])[data-align="end"] {
+    margin-left: 8px;
+  }
+  & > :is([data-side="top"], [data-side="bottom"])[data-align="center"] {
+    margin-inline: 8px;
+  }
+  & > :is([data-side="left"], [data-side="right"])[data-align="start"] {
+    margin-bottom: 8px;
+  }
+  & > :is([data-side="left"], [data-side="right"])[data-align="end"] {
+    margin-top: 8px;
+  }
+  & > :is([data-side="left"], [data-side="right"])[data-align="center"] {
+    margin-block: 8px;
+  }
+}
+/* "Customize navigation" is anchored by the app to the whole rail, which */
+@supports (anchor-name: --a) {
+  [data-testid="app-nav-rail"] button[aria-label="More"] {
+    anchor-name: --cc-rail-more;
+  }
+  [data-radix-popper-content-wrapper]:has(> [data-testid="nav-rail-customize"]) {
+    position-anchor: --cc-rail-more;
+    left: calc(anchor(right) + 12px) !important;
+    top: anchor(top) !important;
+    transform: none !important;
+    position-try-fallbacks: flip-block;
+  }
+}
+/* ...and its contents are menu rows: 4 padding, 32 rows, 14px, S "Done" */
+[data-testid="nav-rail-customize"] {
+  & {
+    padding: 4px;
+  }
+  & [data-testid^="sidebar-navigation-cus"] > div:first-child {
+    min-height: var(--cc-l);
+    padding-right: 4px;
+  }
+  & [data-testid^="sidebar-navigation-cus"] > div:first-child > div {
+    padding-inline: 8px;
+    font-size: var(--text-xs);
+    font-weight: 500;
+    color: var(--muted-foreground);
+  }
+  & [data-testid^="sidebar-navigation-cus"] > div:first-child > button {
+    height: var(--cc-s);
+    border-radius: 6px;
+  }
+  & [data-testid^="sidebar-navigation-cus"] > div.overflow-y-auto {
+    padding-top: 0;
+  }
+  & [role="listitem"] {
+    height: var(--cc-l);
+    min-height: var(--cc-l);
+    margin: 0;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+  }
+  & [role="listitem"] > label {
+    width: var(--cc-l);
+    height: var(--cc-l);
+  }
+  & [role="listitem"] > button[data-sidebar-customize-launch] {
+    height: var(--cc-l);
+  }
+}
+/* scrollbars: the app asks for the standard thin scrollbar, which this */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: auto;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-button {
+  display: none;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background-color: color-mix(in oklab, var(--foreground) 22%, transparent);
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+}
+/* tooltips: black/white in both modes, no border [S4][S7] */
+[data-radix-popper-content-wrapper] > [role="tooltip"] {
+  background: var(--cc-tooltip-bg);
+  color: var(--cc-tooltip-fg);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 6px 10px;
+  font-size: var(--text-xs);
+}
+/* file trees (thread storage): the "N more" row is the only row without */
+ul.list-none > li.relative:not(.-mx-1):has(> button[aria-expanded]) > span.w-px[aria-hidden="true"] {
+  margin-left: -4px;
+}
+ul.list-none > li.relative > span.w-px[aria-hidden="true"] {
+  width: 0;
+  border-left: 1px solid var(--border);
+  background: none;
+}
+ul.list-none > li.relative:not(.-mx-1) > button[aria-expanded] {
+  font-size: var(--text-xs);
+}
+/* thread minimap (table-of-contents dashes): dashes end on one vertical, */
+button[aria-label="Thread table of contents"] > span[aria-hidden="true"] {
+  align-items: flex-end;
+}
+/* A tooltip belongs to the element under the pointer. The app lets the */
+html:not(:has([aria-describedby]:is(:hover, :focus-visible))) [data-radix-popper-content-wrapper] > [role="tooltip"] {
+  visibility: hidden;
+}
+/* selection toolbar ("Add to chat · Reply in side chat"): a tooltip you */
+[data-radix-popper-content-wrapper] > [role="group"][aria-label="Selection actions"] {
+  gap: 0;
+  padding: 2px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--cc-tooltip-bg);
+  color: var(--cc-tooltip-fg);
+  box-shadow: var(--cc-pop-shadow);
+}
+/* near-black on a dark page needs an edge, as in Claude */
+.dark [data-radix-popper-content-wrapper] > [role="group"][aria-label="Selection actions"] {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), var(--cc-pop-shadow);
+}
+[role="group"][aria-label="Selection actions"] button {
+  height: var(--cc-l);
+  padding: 0 10px;
+  gap: 6px;
+  border-radius: 8px;
+  font-size: var(--text-sm);
+  color: var(--cc-tooltip-fg);
+}
+[role="group"][aria-label="Selection actions"] button:hover {
+  background: color-mix(in oklab, var(--cc-tooltip-fg) 16%, transparent);
+}
+[role="group"][aria-label="Selection actions"] button [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+  color: var(--cc-tooltip-fg);
+}
+[role="group"][aria-label="Selection actions"] span.w-px {
+  height: 16px;
+  margin-inline: 2px;
+  background: color-mix(in oklab, var(--cc-tooltip-fg) 22%, transparent);
+}

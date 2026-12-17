@@ -1,0 +1,691 @@
+/* 12. FORMS & SETTINGS (Claude-style borderless sections & controls) */
+/* switches (global: settings, popovers, dialogs) */
+button[role="switch"] {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--cc-switch-off);
+  box-shadow: none;
+}
+button[role="switch"]:not(:disabled):hover {
+  background: var(--cc-switch-off-hover);
+}
+button[role="switch"][data-state="checked"] {
+  background: var(--cc-switch-on);
+}
+button[role="switch"][data-state="checked"]:not(:disabled):hover {
+  background: var(--cc-switch-on-hover);
+}
+button[role="switch"] > span {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  transform: none;
+}
+button[role="switch"] > span[data-state="unchecked"] {
+  background: #ffffff;
+  translate: 0 0;
+}
+button[role="switch"] > span[data-state="checked"] {
+  background: #ffffff;
+  translate: 16px 0;
+}
+/* baseline form control sizing outside settings */
+main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([data-bb-plugin="tasks"] *),
+main button[aria-haspopup]:is([class*="border-input"], [class*="border-border"]):not(.rounded-l-none, .rounded-r-none, .border-l):not([data-promptbox] *):not([data-bb-plugin="tasks"] *) {
+  min-height: var(--cc-l);
+  border-radius: 8px;
+}
+main button[aria-haspopup]:is([class*="border-input"], [class*="border-border"]):not([data-promptbox] *) [data-icon-root] {
+  color: var(--cc-icon);
+}
+/* breadcrumb links in the page header: L tall */
+[data-testid="app-page-header-content-row"] a {
+  min-height: var(--cc-l);
+  border-radius: 8px;
+}
+/* drag handles in reorderable settings lists → quiet S button */
+button[aria-label^="Reorder "] {
+  width: var(--cc-s);
+  height: var(--cc-s);
+  border-radius: 6px;
+  color: var(--subtle-foreground);
+  opacity: 0.55;
+}
+button[aria-label^="Reorder "]:hover {
+  color: var(--foreground);
+  opacity: 1;
+}
+button[aria-label^="Reorder "] [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+}
+main .rounded-lg.border.bg-card {
+  border-radius: 12px;
+}
+/* --- SETTINGS PAGES (Unified Claude-style grid, dividers & 3-tier scale) --- */
+/* unified top-level section rhythm — pure whitespace, no floating rules */
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) {
+  & .space-y-8:has(> section) > *,
+  & .space-y-8:has(> .space-y-8) > * {
+    margin-block: 0;
+  }
+  & .space-y-8:has(> section) > :not(:first-child),
+  & .space-y-8:has(> .space-y-8) > :not(:first-child) {
+    margin-top: 28px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  & div.divide-y:has(> [data-resource-detail-section]) {
+    margin-top: 28px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  & div.divide-y:has(> [data-resource-detail-section]) > [data-resource-detail-section] {
+    padding-block: 0;
+    border-top: 0;
+    border-bottom: 0;
+  }
+  & div.divide-y:has(> [data-resource-detail-section]) > :not(:first-child) {
+    margin-top: 32px;
+  }
+  /* T1: all core section headings + plugin page titles (one unified 18px/600 tier) */
+  & :is( h1, section:not([data-resource-detail-section]) h2 ) {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: var(--foreground);
+  }
+  & div.items-start:has(h1) > span.h-6.w-4 {
+    transform: translateY(1px);
+  }
+  & section:not([data-resource-detail-section]) > div:first-child:has(h2),
+  & section:not([data-resource-detail-section]) > h2 {
+    margin-block-end: 10px;
+  }
+  /* T3 eyebrow for the plugin "Configuration" wrapper above plugin h3s; */
+  & section[data-resource-detail-section="configuration"] > div:first-child > h2 {
+    font-size: var(--text-xs);
+    line-height: 1rem;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--subtle-foreground);
+  }
+  & section[data-resource-detail-section]:not([data-resource-detail-section="configuration"]) > div:first-child > h2 {
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--foreground);
+  }
+  /* T2 sub-headings: uniform h3 across core & plugin pages */
+  & h3 {
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--foreground);
+  }
+  /* Plugin sub-section headings (e.g. "Connections" in MCP) sit at 16px/600 */
+  & [data-testid="plugin-settings-sections"] > div > h3 {
+    font-size: 1rem;
+    line-height: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  & [data-testid="plugin-settings-sections"] > div > h3 + p {
+    margin-top: 4px;
+  }
+  /* T3 descriptions & secondary text across settings and plugin pages */
+  & :is( section p.text-xs, [data-settings-anchor] p.text-xs, [data-resource-detail-section] p.text-xs, header span.text-xs ):not(.text-foreground):not(.text-destructive):not(.text-warning-text):not(.text-success-text) {
+    font-size: var(--text-xs);
+    line-height: 1.125rem;
+    color: var(--subtle-foreground);
+  }
+  & :is( section :is(h2, h3) + p.text-xs, [data-settings-anchor] p.text-xs ):not(.text-destructive) {
+    margin-top: 4px;
+  }
+  & header span.text-xs {
+    margin-top: 2px;
+  }
+  /* whisper-quiet Claude-style section wrappers: same surface as the page,
+  12px radius, barely-there 1px hairline border, no fill or shadow */
+  & div.rounded-lg.border.bg-card {
+    border: 1px solid color-mix(in oklab, var(--foreground) 8%, transparent);
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+    padding: 14px 16px;
+  }
+  & div.rounded-lg.border.bg-card.overflow-hidden {
+    overflow: hidden;
+    padding: 0;
+  }
+  & div.rounded-lg.border.bg-card.overflow-hidden > .px-4,
+  & div.rounded-lg.border.bg-card.overflow-hidden > .divide-y > .px-4 {
+    padding-inline: 16px;
+  }
+  & div.rounded-lg.border.bg-card.overflow-hidden > .border-b.px-4 {
+    padding-inline: 16px;
+    border-bottom-color: var(--cc-settings-sep);
+  }
+  & div.rounded-lg.border.bg-card.overflow-hidden > ul > li > button.px-4 {
+    margin-inline: 0;
+    width: 100%;
+    padding-inline: 16px;
+    border-radius: 0;
+  }
+  /* Machine list rows inside bordered card: full-bleed hover clipped to card radius */
+  & div.rounded-lg.border.bg-card:has([data-machine-row="true"]) {
+    overflow: hidden;
+    padding: 0;
+  }
+  & div.rounded-lg.border.bg-card:has([data-machine-row="true"]) > .divide-y > div {
+    padding-block: 0;
+  }
+  & [data-machine-row="true"] {
+    margin-inline: 0;
+    padding: 14px 16px;
+    border-radius: 0;
+  }
+  & div.rounded-lg.border.bg-card:has([data-machine-row="true"]) > .divide-y > div > div > :not([data-machine-row="true"]) {
+    padding: 0 16px 12px;
+  }
+  /* MCP connection rows & similar full-width list rows inside plugin settings: */
+  & [data-bb-plugin="bb--mcp-gateway"] button.grid {
+    margin-inline: 0;
+    width: 100%;
+    padding: 10px 16px;
+    border-radius: 0;
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+  }
+  & [data-bb-plugin="bb--mcp-gateway"] .border-b {
+    border-bottom-color: var(--cc-settings-sep);
+  }
+  /* multi-row settings lists: crisp 10px padding hugged to hairline dividers */
+  & div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4):has(> [data-settings-anchor]) > [data-settings-anchor] {
+    margin-block: 0;
+    padding-block: 10px;
+  }
+  & div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4):has(> [data-settings-anchor]) > [data-settings-anchor]:first-child {
+    padding-top: 0;
+  }
+  & div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4):has(> [data-settings-anchor]) > [data-settings-anchor]:last-child {
+    padding-bottom: 0;
+  }
+  & div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4):has(> [data-settings-anchor]) > [data-settings-anchor] + [data-settings-anchor] {
+    border-top: 1px solid var(--cc-settings-sep);
+  }
+  & div.rounded-lg.border.bg-card > :is(.space-y-5, .space-y-4) > div.not-first\:border-t {
+    margin-top: 0;
+    padding-top: 10px;
+    border-top-color: var(--cc-settings-sep);
+  }
+  & div.rounded-lg.border.bg-card > [data-settings-anchor]:only-child {
+    padding-top: 0;
+  }
+  /* Keyboard search input & shortcut groups: clean spacing, zero glued hairlines */
+  & div.rounded-lg.border.bg-card > .space-y-5 > input {
+    margin-top: 16px;
+    margin-bottom: 24px;
+  }
+  & div.rounded-lg.border.bg-card > .space-y-5 > fieldset {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  & div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section {
+    margin-block: 0;
+  }
+  & div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section:not(:first-child) {
+    margin-top: 32px;
+    padding-top: 0;
+    border-top: 0;
+  }
+  & div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section > h3 {
+    margin-bottom: 8px;
+  }
+  & div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section > .divide-y > div {
+    padding-block: 10px;
+  }
+  & div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section > .divide-y > div:first-child {
+    padding-top: 0;
+  }
+  & div.rounded-lg.border.bg-card > .space-y-5 > fieldset > section > .divide-y > div:last-child {
+    padding-bottom: 0;
+  }
+  /* unify existing internal list dividers with the same delicate hairline */
+  & .divide-y > :not(:first-child),
+  & div.rounded-lg.border.bg-card > .border-t {
+    border-top-color: var(--cc-settings-sep);
+  }
+  & .divide-y > :not(:last-child) {
+    border-bottom-color: var(--cc-settings-sep);
+  }
+  /* plugin & resource detail tables ("Capabilities", "Background services", */
+  & [data-resource-detail-section] hr {
+    border-color: var(--cc-settings-sep);
+  }
+  & [data-resource-detail-section] dl dt {
+    font-size: var(--text-xs);
+    line-height: 1rem;
+    color: var(--subtle-foreground);
+  }
+  & [data-resource-detail-section] dl dd {
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+  }
+  & [data-resource-detail-section] dl dd .font-mono {
+    font-size: var(--text-xs);
+  }
+  & div.rounded-lg.border.bg-card > table :is(th, td) {
+    background: transparent;
+    border-left: 0;
+    border-right: 0;
+  }
+  & div.rounded-lg.border.bg-card > table tr > :first-child {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  & div.rounded-lg.border.bg-card > table tr > :not(:first-child) {
+    padding-left: 0;
+    padding-right: 16px;
+  }
+  & div.rounded-lg.border.bg-card > table thead tr {
+    border-bottom-color: var(--cc-settings-sep);
+  }
+  & div.rounded-lg.border.bg-card > table thead th {
+    padding-top: 12px;
+    padding-bottom: 10px;
+    font-size: var(--text-xs);
+    line-height: 1rem;
+    font-weight: 500;
+    color: var(--subtle-foreground);
+    vertical-align: bottom;
+  }
+  & div.rounded-lg.border.bg-card > table tbody tr > :is(th, td) {
+    padding-block: 11px;
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+    vertical-align: middle;
+  }
+  & div.rounded-lg.border.bg-card > table tbody tr.grid {
+    align-items: start;
+  }
+  & div.rounded-lg.border.bg-card > table tbody tr.grid > th {
+    border-bottom: 0;
+    align-items: flex-start;
+  }
+  & div.rounded-lg.border.bg-card > table tbody tr.grid > th > span {
+    align-items: flex-start;
+  }
+  & div.rounded-lg.border.bg-card > table tbody tr.grid > th > span > span:first-child {
+    height: 1.25rem;
+    align-items: center;
+  }
+  & div.rounded-lg.border.bg-card > table tbody :is(th, td) :is(.text-xs, .leading-relaxed, a) {
+    font-size: inherit;
+    line-height: 1.25rem;
+  }
+  & div.rounded-lg.border.bg-card > table tbody :is(th, td) .font-mono,
+  & div.rounded-lg.border.bg-card > table tbody :is(th, td) .font-mono a {
+    font-size: var(--text-xs);
+    line-height: 1.25rem;
+  }
+  /* plugin detail "More from this author" rows: match grid column width to the */
+  & [data-resource-row="true"]:has(> span:first-child > span.size-10) {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  }
+  & [data-resource-row="true"]:has(> span:first-child > span.size-10) > span:first-child {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  & div.rounded-lg.border.bg-card[data-resource-list-panel] > .divide-y > [data-resource-row="true"] {
+    padding: 12px 16px;
+    transition: background-color 80ms ease;
+  }
+  & div.rounded-lg.border.bg-card[data-resource-list-panel] > .divide-y > [data-resource-row="true"]:hover {
+    background: var(--state-hover);
+  }
+  /* nested reorderable list (Appearance -> Sidebar footer): flat with hairlines */
+  & [data-settings-anchor="Sidebar footer"] div.rounded-md.border.border-border {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  & [data-footer-setting] {
+    padding-inline: 0;
+    border-bottom: 0;
+  }
+  & [data-footer-setting] + [data-footer-setting] {
+    border-top: 1px solid var(--cc-settings-sep);
+  }
+  & [data-footer-setting]:not(:has(+ [data-footer-setting])) {
+    padding-bottom: 0;
+  }
+  /* row alignment & readable descriptions */
+  & [data-control-placement="trailing"],
+  & [data-control-placement="inline"]:has([role="switch"]) {
+    align-items: center;
+  }
+}
+@container settings (min-width: 36rem) {
+  main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-control-placement="inline"] {
+    align-items: center;
+  }
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) {
+  & :is(a.underline, button.underline):is(:hover, :focus-visible) {
+    color: var(--cc-link-hover);
+  }
+  & :is(a.underline, button.underline):active {
+    color: var(--cc-link-active);
+  }
+}
+/* plugin page header switch: keep BB's mr-[17px] so it aligns with the
+16px card padding + 1px hairline border below */
+/* inline status badges ("Early access", "Beta", "Installed", "Default", "Disabled", "Early adopter", "server") */
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span:is(.rounded-sm, .rounded).border.text-2xs {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 9999px;
+  height: 20px;
+  padding: 0 8px;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+}
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span:is(.rounded-sm, .rounded).border.text-2xs > span {
+  line-height: 16px;
+}
+:is([data-sidebar="content"], main:has([data-testid="app-page-header-content-row"] a[href="/settings"])) span:is(.rounded-sm, .rounded).border.border-border:not(.bg-surface-attention) {
+  background: var(--cc-control-bg);
+  color: var(--subtle-foreground);
+}
+/* segmented tabs inside settings (e.g. MCP Overview | Tools): Claude-style */
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) {
+  & [role="tablist"] {
+    & {
+      height: var(--cc-l);
+      padding: 2px;
+      gap: 2px;
+      border-radius: 8px;
+      background: var(--cc-input-bg);
+    }
+    & [role="tab"] {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 6px;
+      background: transparent;
+      box-shadow: none;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--subtle-foreground);
+    }
+    & [role="tab"]:hover {
+      color: var(--foreground);
+    }
+    & [role="tab"]:is([data-state="active"], [aria-selected="true"]) {
+      background: var(--cc-seg-thumb);
+      box-shadow: var(--cc-seg-ring);
+      color: var(--foreground);
+    }
+  }
+  /* back navigation links ("< Plugin details", "< Back"): quiet 12px flush left */
+  & :is(a, button):has(> :is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"])) {
+    height: 28px;
+    margin-left: -8px;
+    padding-inline: 8px;
+    gap: 4px;
+    border-radius: 6px;
+    font-size: var(--text-xs);
+    font-weight: 400;
+    color: var(--subtle-foreground);
+  }
+  & :is(a, button):has(> :is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"])):hover {
+    color: var(--foreground);
+  }
+  /* borderless inline dropdown triggers (Claude style: "System ˅", "Steer ˅") */
+  & button:is([aria-haspopup], [role="combobox"]).justify-between:not(.rounded-l-none):not(.rounded-r-none) {
+    & {
+      width: auto;
+      min-width: 0;
+      height: var(--cc-l);
+      min-height: var(--cc-l);
+      padding: 0 8px;
+      gap: 6px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      box-shadow: none;
+      font-size: var(--text-sm);
+      font-weight: 400;
+      color: var(--foreground);
+    }
+    &:not(:disabled):hover {
+      background: var(--state-hover);
+      color: var(--foreground);
+    }
+    &:is([data-state="open"], [aria-expanded="true"]) {
+      background: var(--state-active);
+      color: var(--foreground);
+    }
+    & :is([data-icon="ChevronDown"], [data-icon^="ArrowDown"]) {
+      width: 14px;
+      height: 14px;
+      color: var(--subtle-foreground);
+    }
+    &:hover :is([data-icon="ChevronDown"], [data-icon^="ArrowDown"]) {
+      color: var(--foreground);
+    }
+    & [data-icon-root]:not([data-icon="ChevronDown"]):not([data-icon^="ArrowDown"]) {
+      width: var(--cc-icon-m);
+      height: var(--cc-icon-m);
+      color: var(--subtle-foreground);
+    }
+  }
+}
+/* align chevron flush with right-hand switches/buttons without clamping */
+@container settings (min-width: 36rem) {
+  main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-control-placement="inline"] > .shrink-0:has(button:is([aria-haspopup], [role="combobox"]).justify-between:not(.rounded-l-none):not(.rounded-r-none):last-child) {
+    margin-right: -8px;
+  }
+  main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button:is([aria-haspopup], [role="combobox"]).justify-between:not(.rounded-l-none):not(.rounded-r-none) {
+    justify-content: flex-end;
+    max-width: 280px;
+  }
+}
+@container settings (max-width: 35.999rem) {
+  main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) [data-control-placement="inline"] > .shrink-0:has(button:is([aria-haspopup], [role="combobox"]).justify-between:not(.rounded-l-none):not(.rounded-r-none):first-child) {
+    margin-left: -8px;
+  }
+  main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) button:is([aria-haspopup], [role="combobox"]).justify-between:not(.rounded-l-none):not(.rounded-r-none) {
+    justify-content: flex-start;
+    max-width: 100%;
+  }
+}
+/* soft-filled borderless action buttons — ONE consistent tier for all */
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) {
+  & :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not(.flex):not(.grid) {
+    display: inline-flex;
+  }
+  & :is( :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]):not([aria-label^="Recording shortcut for"]), button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"]))) ) {
+    align-items: center;
+    justify-content: center;
+    height: var(--cc-l);
+    min-height: var(--cc-l);
+    gap: 6px;
+    padding-block: 0;
+    padding-inline: 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--cc-control-bg);
+    color: var(--foreground);
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+    font-weight: 500;
+    box-shadow: none;
+  }
+  & :is( :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]):not([aria-label^="Recording shortcut for"]), button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"]))) ):not(:disabled):hover {
+    background: var(--cc-control-hover);
+    color: var(--foreground);
+  }
+  & :is( :is(button, a):is(.border-input, .border-border):not([role="switch"]):not(.justify-between):not(.rounded-l-none):not(.rounded-r-none):not([aria-label^="Record shortcut for"]):not([aria-label^="Recording shortcut for"]), button.h-8.px-3.text-xs:not(.bg-foreground):not([aria-haspopup]):not(.rounded-l-none):not(.rounded-r-none):not(:has(:is([data-icon="ArrowLeft"], [data-icon="ChevronLeft"]))) ):not(:disabled):active {
+    background: var(--cc-control-active);
+  }
+  /* Keyboard shortcut recorder pills + Clear/Reset icon buttons: uniform 32px */
+  & button:is([aria-label^="Record shortcut for"], [aria-label^="Recording shortcut for"]) {
+    align-items: center;
+    justify-content: center;
+    height: var(--cc-l);
+    min-height: var(--cc-l);
+    min-width: 112px;
+    padding: 0 10px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: var(--cc-control-bg);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: 16px;
+    font-weight: 500;
+    box-shadow: none;
+    outline: none;
+    transition: background-color 80ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  }
+  & button[aria-label^="Record shortcut for"]:not(:disabled):hover {
+    background: var(--cc-control-hover);
+    color: var(--foreground);
+  }
+  & button[aria-label^="Record shortcut for"]:not(:disabled):active {
+    background: var(--cc-control-active);
+  }
+  & button[aria-label^="Recording shortcut for"] {
+    border-color: var(--cc-send);
+    background: var(--cc-input-bg);
+    color: var(--foreground);
+    box-shadow: var(--cc-focus-glow);
+    --tw-ring-shadow: 0 0 #0000;
+  }
+  & div:has(> button[aria-label^="Recording shortcut for"]) > p.text-destructive {
+    margin-top: 2px;
+    line-height: 16px;
+    color: var(--destructive-text);
+    text-align: right;
+  }
+  & button[aria-label^="Record shortcut for"] kbd {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    line-height: 16px;
+    font-weight: 500;
+    color: inherit;
+  }
+  & button[aria-label^="Record shortcut for"][aria-label$="unassigned"] {
+    font-weight: 400;
+    color: var(--subtle-foreground);
+  }
+  & button:is([aria-label^="Clear shortcut for"], [aria-label^="Reset shortcut for"]) {
+    width: var(--cc-l);
+    height: var(--cc-l);
+    border-radius: 8px;
+    color: var(--subtle-foreground);
+  }
+  & button:is([aria-label^="Clear shortcut for"], [aria-label^="Reset shortcut for"]):not(:disabled):hover {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  & button[aria-label^="Clear shortcut for"] [data-icon-root] {
+    width: 15px;
+    height: 15px;
+  }
+  & button[aria-label^="Reset shortcut for"] [data-icon-root] {
+    width: 14px;
+    height: 14px;
+  }
+  /* primary filled buttons in settings (standalone & split buttons like "+ New plugin | ˅") */
+  & :is(button, a).bg-foreground:not(.flex):not(.grid) {
+    display: inline-flex;
+  }
+  & :is(button, a).bg-foreground {
+    align-items: center;
+    justify-content: center;
+    height: var(--cc-l);
+    min-height: var(--cc-l);
+    gap: 6px;
+    padding-block: 0;
+    border: 0;
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+    font-weight: 500;
+  }
+  & :is(button, a).bg-foreground:not(.rounded-l-none):not(.rounded-r-none) {
+    padding-inline: 12px;
+    border-radius: 8px;
+  }
+  & :is(button, a).bg-foreground.rounded-r-none {
+    padding: 0 10px 0 12px;
+    border-radius: 8px 0 0 8px;
+  }
+  & :is(button, a).bg-foreground.rounded-l-none {
+    padding: 0 8px;
+    border-radius: 0 8px 8px 0;
+    border-left: 1px solid color-mix(in oklab, var(--background) 18%, transparent);
+  }
+  /* soft-filled borderless inputs & textareas (Claude "Instructions" style) */
+  & :is( input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea ) {
+    border: 1px solid transparent;
+    background: var(--cc-input-bg);
+    color: var(--foreground);
+    box-shadow: none;
+  }
+  & :is( input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea ):not(:disabled):hover {
+    background: var(--cc-input-hover);
+  }
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) :is(
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea
+):is(:focus, :focus-visible),
+:is(main, [role="dialog"]) :is(
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea
+):is(.border-input, .border-border):not([data-promptbox] *):is(:focus, :focus-visible) {
+  border-color: var(--cc-send);
+  outline: none;
+  box-shadow: var(--cc-focus-glow);
+}
+main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) {
+  & :is( input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea ):is(:focus, :focus-visible) {
+    background: var(--cc-input-bg);
+  }
+  & :is( input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea )::placeholder {
+    color: var(--subtle-foreground);
+  }
+  & input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+    height: var(--cc-l);
+    min-height: var(--cc-l);
+    padding-block: 0;
+    border-radius: 8px;
+    font-size: var(--text-sm);
+  }
+  & textarea {
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  /* recessed URL boxes & info callouts inside settings */
+  & div.rounded-lg.border:is(.bg-surface-recessed, [class*="bg-muted/"]) {
+    border-color: transparent;
+    background: var(--cc-input-bg);
+    border-radius: 10px;
+  }
+}

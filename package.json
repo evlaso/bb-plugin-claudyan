@@ -1,7 +1,10 @@
 {
   "name": "bb-plugin-claudyan",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "type": "module",
+  "scripts": {
+    "build:css": "node scripts/build-theme.mjs"
+  },
   "description": "Calm light & dark UI redesign for BB with custom accent colors, unified controls, full-bleed diffs, and matching code themes.",
   "keywords": [
     "bb-plugin",

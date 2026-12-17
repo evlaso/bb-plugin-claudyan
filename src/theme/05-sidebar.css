@@ -1,0 +1,447 @@
+/* 5. SIDEBAR — header, rows, section labels, footer */
+[data-testid$="sidebar-top-reserve-row"] {
+  padding-inline: 8px; /* [S5] */
+  gap: 4px;
+}
+[data-testid$="sidebar-top-reserve-row"] button[aria-label^="Go "] {
+  width: var(--cc-l);
+  height: var(--cc-l);
+  border-radius: 8px;
+  color: var(--cc-icon);
+}
+[data-testid$="sidebar-top-reserve-row"] button[aria-label^="Go "] [data-icon-root] {
+  width: var(--cc-icon-l);
+  height: var(--cc-icon-l);
+}
+/* rows: height via --bb-sidebar-row-height (32) [S1]; radius 8 [S4]. */
+[data-sidebar-rename-row],
+[data-sidebar-header-slot] button,
+[data-sidebar="content"] a[class*="h-[var(--bb-sidebar-row-height)]"] {
+  border-radius: 8px;
+}
+@media (min-width: 768px), (not (pointer: coarse)) {
+  [data-sidebar="content"] [data-sidebar-rename-row].group\/thread-row {
+    min-height: var(--bb-sidebar-row-height);
+    height: auto;
+  }
+}
+/* 2-line thread rows (with metadata like PR #258): center provider logo vertically */
+[data-sidebar="content"] [data-sidebar-rename-row].group\/thread-row:has([data-thread-row-metadata][data-has-items]) {
+  &:has([data-sidebar-thread-provider]) > span:first-child > span:has([data-sidebar-thread-provider]) { padding-left: 24px; }
+  & > span:first-child > span:has([data-sidebar-thread-provider]) > span { position: static; }
+  & [data-sidebar-thread-provider] { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin-right: 0; }
+}
+/* Nested-thread rail. The app's 70% hairline mixes into the plaque and */
+[data-bb-plugin="thread-list"] span.pointer-events-none.absolute.w-px.bg-border-hairline {
+  width: 0;
+  opacity: 1;
+  background: none;
+  box-sizing: content-box;
+  border-left: 1px solid var(--cc-thread-rail);
+}
+/* Unified 20px (--cc-icon-l) interface icons on one cx=24px axis across all
+sidebar navigation rows (top list, rail New thread, Settings sidebar) */
+[data-sidebar-header-slot] button,
+[data-sidebar-navigation-item] > :is(button, a):first-child,
+[data-testid="settings-sidebar-body"] a[class*="h-[var(--bb-sidebar-row-height)]"] {
+  padding-left: 6px;
+}
+[data-sidebar-header-slot] button [data-icon-root],
+[data-sidebar-navigation-item] > :is(button, a):first-child [data-icon-root],
+[data-testid="settings-sidebar-body"] a[class*="h-[var(--bb-sidebar-row-height)]"] [data-icon-root] {
+  width: var(--cc-icon-l);
+  height: var(--cc-icon-l);
+  color: var(--cc-icon);
+}
+/* Thread row provider logos: solid marks at 18px optically match 20px outline
+icons while staying centered on the same cx=24px vertical axis */
+[data-sidebar="content"] [data-sidebar-rename-row] span.size-3\.5:has(> [data-provider-logo]) {
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
+}
+/* Settings sidebar nav: [data-sidebar="content"] already reserves the 10px */
+[data-testid="settings-sidebar-body"] {
+  & [data-sidebar="content"] > div {
+    padding-right: 0;
+  }
+  /* Settings sidebar section labels ("Plugins", "Archived"): exactly the same */
+  & [data-sidebar="content"] > div > div.mt-4 {
+    margin-top: 24px;
+  }
+  & [data-sidebar="content"] > div > div.mt-4 > div {
+    display: flex;
+    align-items: center;
+    height: 24px;
+    color: var(--muted-foreground);
+  }
+}
+/* Top-list navigation (New thread / Search / Plugins / Skills / Automations): */
+[data-bb-plugin="navigation"] > [data-testid="sidebar-navigation-list"] + div.border-t {
+  border-top-color: transparent;
+}
+/* a row whose trailing action is hovered stays highlighted as a whole */
+[data-sidebar-navigation-item]:has(> .bb-sidebar-hover-actions:hover) > button:first-child {
+  background: var(--sidebar-accent);
+  color: var(--sidebar-accent-foreground);
+}
+/* trailing "…" on nav rows: same 24px r6 box, 4px inset as thread rows */
+[data-sidebar-navigation-item] > .bb-sidebar-hover-actions > button {
+  width: var(--cc-s);
+  height: var(--cc-s);
+  margin: 0;
+  border-radius: 6px;
+}
+[data-sidebar-navigation-item] > .bb-sidebar-hover-actions > button [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+}
+/* trailing slot = one 32 square, so the spinner and the action buttons
+share a centre (row right − 16) */
+[data-sidebar-thread-trailing] > span,
+[data-sidebar-thread-trailing] > span > span {
+  height: var(--cc-l);
+}
+[data-sidebar-thread-trailing] > span > span {
+  width: var(--cc-l);
+}
+/* nested row buttons: S = 24, inset 4 top/right/bottom [S1][S4]. */
+.bb-sidebar-hover-actions.absolute {
+  right: 4px;
+}
+[data-sidebar-row-controls] {
+  gap: 2px;
+}
+[data-sidebar-row-controls] button {
+  width: var(--cc-s);
+  height: var(--cc-s);
+  border-radius: 6px;
+}
+/* every trailing sidebar action (archive, "…", "+", nav-row "…") rests in one */
+[data-sidebar-row-controls] button,
+[data-sidebar="group-label"] button,
+[data-sidebar-navigation-item] > .bb-sidebar-hover-actions > button {
+  color: var(--subtle-foreground);
+}
+:is([data-sidebar-row-controls] button, [data-sidebar="group-label"] button, [data-sidebar-navigation-item] > .bb-sidebar-hover-actions > button):is(:hover, [data-state="open"]) {
+  color: var(--foreground);
+}
+[data-sidebar-row-controls] button [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+}
+/* [S8] working spinner in a thread row (sidebar + mobile Home recents) — amber, full opacity */
+[data-sidebar-thread-trailing-indicator] [data-motion="spin"],
+[data-root-compose-mobile-recents] [data-motion="spin"] {
+  color: var(--cc-spinner);
+  opacity: 1;
+}
+/* section label row ("Threads ˅ … + …"): actions are S buttons */
+[data-sidebar="group-label"] {
+  border-radius: 8px;
+}
+[data-sidebar="group-label"] button {
+  width: var(--cc-s);
+  height: var(--cc-s);
+  border-radius: 6px;
+}
+[data-sidebar="group-label"] button [data-icon-root] {
+  width: var(--cc-icon-m);
+  height: var(--cc-icon-m);
+}
+/* sidebar disclosure chevrons (section labels & parent thread rows): */
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]),
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) {
+  width: var(--cc-s);
+  height: var(--cc-s);
+  margin: 0;
+  border-radius: 6px;
+  color: var(--subtle-foreground);
+}
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]):hover,
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]):hover {
+  color: var(--foreground);
+}
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]) [data-icon-root],
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) [data-icon-root] {
+  width: 14px;
+  height: 14px;
+}
+/* footer: size from --bb-title-bar-control-size (32) [S1] */
+[data-sidebar="footer"] [data-sidebar="menu-button"] {
+  border-radius: 8px;
+  color: var(--cc-icon);
+}
+[data-sidebar="footer"] [data-sidebar="menu-button"] > [data-icon-root] {
+  width: var(--cc-icon-l);
+  height: var(--cc-icon-l);
+  opacity: 1;
+}
+[data-sidebar="footer"] [data-sidebar="menu"] {
+  gap: 4px; /* [S5] */
+}
+/* 5b. CUSTOMIZE FOOTER (inline editor above the sidebar footer) */
+[data-testid="sidebar-footer-customize-inline"] {
+  & {
+    padding: 4px;
+    border-radius: 12px;
+    background: var(--sidebar-accent);
+  }
+  /* header line: L tall, label on the 8px inset, Done inset 4 */
+  & > div:not(:has(> ul)) {
+    min-height: var(--cc-l);
+    padding: 0 4px 0 0;
+  }
+  & > div:not(:has(> ul)) > button {
+    height: var(--cc-s);
+    border-radius: 6px;
+  }
+  /* tray: no band of its own; 8px inset lines the first tile up with the label */
+  & > div:has(> ul) {
+    padding: 8px;
+    background: transparent;
+    overflow: visible;
+  }
+  & ul > li {
+    width: var(--cc-l);
+    height: var(--cc-l);
+  }
+  & button[data-footer-icon] {
+    width: var(--cc-l);
+    height: var(--cc-l);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--sidebar);
+    color: var(--cc-icon);
+  }
+  & button[data-footer-icon] > [data-icon-root] {
+    width: var(--cc-icon-l);
+    height: var(--cc-icon-l);
+  }
+  /* empty slot: recessed, same box as a tile */
+  & ul > li[aria-hidden="true"] {
+    border: 0;
+    border-radius: 8px;
+    background: var(--state-hover);
+  }
+  /* remove/add badge: sits on the tile's corner, clear of the glyph */
+  & button[data-footer-placement-toggle] {
+    top: -6px;
+    right: -6px;
+    left: auto;
+    border-color: var(--border);
+    background: var(--popover);
+    color: var(--foreground);
+  }
+}
+/* dark: the popover tone would vanish on the card, so lift the badge */
+.dark [data-testid="sidebar-footer-customize-inline"] button[data-footer-placement-toggle] {
+  border-color: transparent;
+  background: #4d4d4d;
+}
+/* 5c. PROVIDER USAGE (inline card above the sidebar footer) */
+section:has([data-bb-plugin="bb--provider-usage"]) {
+  border-radius: 12px;
+  border-color: var(--border);
+  background: var(--canvas);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.dark section:has([data-bb-plugin="bb--provider-usage"]) {
+  background: color-mix(in oklab, var(--foreground) 3%, var(--sidebar));
+  box-shadow: none;
+}
+[data-bb-plugin="bb--provider-usage"] {
+  & [data-provider-usage-header] {
+    & {
+      height: 36px;
+      padding: 0 6px;
+      gap: 2px;
+      border-bottom-color: var(--cc-settings-sep);
+    }
+    & [role="tablist"] {
+      gap: 2px;
+    }
+    & button {
+      height: var(--cc-s);
+      border-radius: 6px;
+      font-size: var(--text-xs);
+      line-height: 16px;
+      transition: background-color 80ms ease, color 80ms ease;
+    }
+    & button[role="tab"] {
+      min-width: var(--cc-s);
+      padding: 0 8px;
+      color: var(--subtle-foreground);
+    }
+    & button[role="tab"]:has([data-provider-logo]) {
+      width: var(--cc-s);
+      padding: 0;
+    }
+    & button[role="tab"] > span.text-2xs {
+      font-size: var(--text-xs);
+      font-weight: 500;
+      line-height: 16px;
+    }
+    & button[role="tab"][aria-selected="true"] {
+      background: var(--cc-control-bg);
+      color: var(--foreground);
+    }
+    & button[role="tab"][aria-selected="true"] > span {
+      opacity: 1;
+    }
+    & button[role="tab"][aria-selected="false"]:hover {
+      background: var(--state-hover);
+      color: var(--foreground);
+    }
+    & button[aria-haspopup="menu"] {
+      padding: 0 6px;
+      font-size: var(--text-xs);
+      font-weight: 400;
+      color: var(--subtle-foreground);
+    }
+    & button[aria-haspopup="menu"]:hover,
+    & button[aria-haspopup="menu"][data-state="open"] {
+      background: var(--state-hover);
+      color: var(--foreground);
+    }
+    & button[aria-label="Reload provider usage"],
+    & button[aria-label="Collapse provider usage"] {
+      width: var(--cc-s);
+      padding: 0;
+      color: var(--subtle-foreground);
+    }
+    & button[aria-label="Reload provider usage"]:hover,
+    & button[aria-label="Collapse provider usage"]:hover {
+      background: var(--state-hover);
+      color: var(--foreground);
+    }
+    & button[aria-label="Reload provider usage"] [data-icon-root] {
+      width: 13px;
+      height: 13px;
+    }
+    & button[aria-label="Collapse provider usage"] [data-icon-root] {
+      width: 15px;
+      height: 15px;
+    }
+  }
+  /* body: 12px inset, 12px meta typography, crisp 8px/10px subgrid */
+  & [role="tabpanel"] {
+    & {
+      padding: 12px;
+    }
+    & > div:first-child.text-2xs {
+      margin-bottom: 10px;
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 500;
+      color: var(--subtle-foreground);
+    }
+    & > div.grid {
+      column-gap: 8px;
+      row-gap: 10px;
+    }
+    & > div.grid > div.border-t {
+      border-top-color: var(--cc-settings-sep);
+      padding-top: 10px;
+      row-gap: 4px;
+    }
+    & > div.grid > div.border-t:first-child {
+      padding-top: 0;
+    }
+    /* account header row: 14px logo, 12px medium name, subtle plan badge */
+    & section > div:first-child {
+      height: 22px;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    & section > div:first-child > span:first-child {
+      width: 14px;
+      height: 14px;
+    }
+    & section > div:first-child > h3 {
+      font-size: var(--text-xs);
+      line-height: 16px;
+      font-weight: 500;
+      color: var(--foreground);
+    }
+    & section > div:first-child > span.rounded-sm {
+      padding: 3px 6px;
+      border-radius: 5px;
+      background: var(--cc-control-bg);
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 500;
+      color: var(--subtle-foreground);
+    }
+  }
+  /* usage rows: 24px row height, 12px text, 6px horizontal hover pill (concentric with 12px card) */
+  & [role="tabpanel"] section > button[aria-expanded] {
+    & {
+      position: relative;
+      isolation: isolate;
+      min-height: var(--cc-s);
+      border-radius: 6px;
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0 -6px;
+      border-radius: 6px;
+      background: transparent;
+      pointer-events: none;
+      z-index: -1;
+      transition: background-color 80ms ease;
+    }
+    &:hover::before {
+      background: var(--state-hover);
+    }
+    & > span.grid-cols-subgrid {
+      height: var(--cc-s);
+      font-size: var(--text-xs);
+      line-height: 16px;
+    }
+    & > span.grid-cols-subgrid > span:first-child {
+      max-width: 92px;
+      color: var(--muted-foreground);
+    }
+    /* 5px pill track; min 5px dot on non-zero rows, hidden sliver on 0% rows */
+    & span.rounded-full.bg-sidebar-border {
+      height: 5px;
+      background: color-mix(in oklab, var(--foreground) 9%, transparent);
+    }
+    & span.rounded-full.bg-sidebar-border > span {
+      background: color-mix(in oklab, var(--foreground) 78%, transparent);
+    }
+    &:not([aria-label*=": 0% used"]) span.rounded-full.bg-sidebar-border > span {
+      min-width: 5px;
+    }
+    &[aria-label*=": 0% used"] span.rounded-full.bg-sidebar-border > span {
+      opacity: 0;
+    }
+    & > span.grid-cols-subgrid > span:nth-child(3) {
+      font-weight: 500;
+      color: var(--foreground);
+    }
+    &[aria-label*=": 0% used"] > span.grid-cols-subgrid > span:nth-child(3) {
+      font-weight: 400;
+      color: var(--subtle-foreground);
+    }
+    & > span.grid-cols-subgrid > span:nth-child(4) {
+      min-width: 38px;
+      color: var(--subtle-foreground);
+    }
+    & > span.col-span-full:not(.grid-cols-subgrid) {
+      padding-bottom: 4px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: var(--subtle-foreground);
+    }
+  }
+  /* provider error note */
+  & [role="tabpanel"] section > p.text-2xs {
+    margin-top: 2px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--subtle-foreground);
+  }
+}

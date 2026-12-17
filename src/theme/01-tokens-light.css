@@ -1,0 +1,167 @@
+/* 1. TOKENS — light */
+:root,
+.light {
+  /* anchors (sampled from claude.ai light) */
+  --canvas: #ffffff;
+  --ink: #1a1a1a;
+
+  --background: var(--canvas);
+  --card: var(--canvas);
+  --popover: #ffffff;
+  --secondary: #f3f3f3;
+  --accent: #f0f0f0;
+  --muted: #f0f0f0;
+
+  --muted-foreground: color-mix(in oklch, var(--ink) 72%, var(--canvas));
+  --subtle-foreground: color-mix(in oklch, var(--ink) 58%, var(--canvas));
+  --readback-foreground: color-mix(in oklch, var(--ink) 62%, var(--canvas));
+
+  --border: #e5e5e5;
+  --border-hairline: #e5e5e5;
+  --border-seam: #e5e5e5;
+  --border-seam-vertical: #e5e5e5;
+  --input: #d4d4d4;
+
+  --state-hover: rgba(0, 0, 0, 0.05);
+  --state-active: rgba(0, 0, 0, 0.1);
+
+  --sidebar: #fafafa;
+  --sidebar-foreground: var(--ink);
+  --sidebar-accent: #efefef;
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: #e5e5e5;
+
+  --primary: #1a1a1a;
+  --primary-foreground: #ffffff;
+  --ring: #8a8a8a;
+  --sidebar-ring: #8a8a8a;
+  /* nested-thread rail: darker than the selected plaque (#e1e1e1) so a
+     1px stroke stays visible, and the same on the bare sidebar */
+  --cc-thread-rail: #c4c4c4;
+  --file-accent: var(--ink);
+  --timeline-accent: #525252;
+
+  --destructive: #c8372d;
+  --destructive-foreground: #ffffff;
+  --destructive-text: #b3261e;
+  --warning: #b45309;
+  --warning-text: #9a4a07;
+  --attention: #d97706;
+  --success: #15803d;
+  --diff-added: #15803d;
+  --diff-removed: #b91c1c;
+  --pr-merged: #6d28d9;
+
+  /* theme-private tokens */
+  --cc-icon: #262626;              /* [S3] neutral chrome icons */
+  --cc-bubble: #f3f3f3;            /* user message fill */
+  --cc-field: #ffffff;             /* composer field */
+  --cc-field-border: #dbdbdb;
+  --cc-drawer: #fafafa;            /* queue drawer above the composer */
+  --cc-seg-thumb: #ffffff;         /* selected segment of a segmented control */
+  --cc-seg-ring: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --cc-field-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --cc-pop-shadow: 0 2px 6px rgba(0, 0, 0, 0.05), 0 12px 32px rgba(0, 0, 0, 0.09);
+  --cc-sep: #ebebeb;               /* menu separators */
+  --cc-settings-sep: rgba(0, 0, 0, 0.06);         /* settings row hairlines */
+  --cc-settings-section-sep: rgba(0, 0, 0, 0.10); /* settings section dividers */
+  --cc-control-bg: rgba(0, 0, 0, 0.06);   /* borderless filled settings buttons */
+  --cc-control-hover: rgba(0, 0, 0, 0.11);
+  --cc-control-active: rgba(0, 0, 0, 0.16);
+  --cc-input-bg: #f3f3f3;          /* borderless filled inputs & textareas */
+  --cc-input-hover: #ededed;
+  --cc-focus-glow: 0 0 0 2px color-mix(in oklab, var(--cc-send) 14%, transparent), 0 0 4px color-mix(in oklab, var(--cc-send) 22%, transparent);
+  --cc-switch-off: #d4d4d4;
+  --cc-switch-off-hover: #c4c4c4;
+  --cc-switch-on: var(--cc-send);
+  --cc-switch-on-hover: color-mix(in oklab, var(--cc-send) 88%, #000000);
+  --cc-diff-bg: #f7f7f7;
+  --cc-code-bg: var(--canvas);
+  --cc-code-border: rgba(0, 0, 0, 0.08);
+  --cc-diff-add-tint: #16a34a;
+  --cc-diff-add-emph: rgba(22, 163, 74, 0.16);
+  --cc-diff-add-bar: rgba(21, 128, 61, 0.52);
+  --cc-diff-del-tint: #dc2626;
+  --cc-diff-del-emph: rgba(220, 38, 38, 0.16);
+  --cc-diff-del-bar: rgba(185, 28, 28, 0.52);
+  --cc-diff-num: rgba(26, 26, 26, 0.34);
+  --cc-diff-num-add: rgba(21, 128, 61, 0.55);
+  --cc-diff-num-del: rgba(185, 28, 28, 0.55);
+  --cc-tooltip-bg: #111111;
+  --cc-tooltip-fg: #ffffff;
+  --cc-send: #0064f0;              /* [S8] the only accent: deeptalk blue-500 */
+  --cc-send-hover: #00dc00;        /* deeptalk accent-hover: green-400 on light */
+  --cc-send-active: #00966e;       /* deeptalk accent-pressed: green-600 */
+  --cc-link-hover: #00dc00;        /* deeptalk text-link-hover / -pressed */
+  --cc-link-active: #00966e;
+  --cc-spinner: #d97706;           /* [S8] working spinner */
+  --cc-resize: var(--cc-send);     /* [S8] resize line: the same blue */
+  --cc-resize-delay: 0.5s;         /* hover time before the line shows */
+  --cc-new: var(--cc-send);        /* "NEW" unread divider: the same blue on light */
+  /* provider logos: one colour per provider, the same everywhere a logo */
+  --cc-prov-claude-code: #d97757;
+  --cc-prov-codex: #10a37f;
+  --cc-prov-acp-antigravity: #4285f4;
+  --cc-prov-acp-grok: var(--foreground);
+  --cc-prov-pi: #7c3aed;
+  --cc-prov-acp-opencode: #0891b2;
+  --cc-prov-acp-omp: #db2777;
+  --cc-prov-acp-hermes-agent: #65a30d;
+  --cc-prov-acp-fx: #4f46e5;
+
+  /* sizes [S1][S2][S5] */
+  --cc-l: 32px;
+  --cc-s: 24px;
+  --cc-icon-l: 20px;
+  --cc-icon-m: 16px;
+  --cc-stroke: 1.6px;
+
+  /* bb geometry tokens */
+  --radius: 10px; /* rounded-sm 6 · rounded-md 8 · rounded-lg 10 · rounded-xl 14 (lg/xl re-set per component) */
+  --radius-xs: 4px;
+  --radius-2xl: 16px;
+  --bb-sidebar-rail-padding: 8px;
+  --bb-sidebar-control-size: var(--cc-l);
+  --bb-sidebar-control-icon-size: var(--cc-icon-l);
+  --bb-sidebar-row-height: var(--cc-l);
+  --bb-app-chrome-row-height: 44px;
+  /* these four are written inline on <html> by the app → !important */
+  --bb-title-bar-control-size: var(--cc-l) !important;
+  --bb-frame-footer-inset: 8px !important;
+  --bb-title-bar-trailing-edge-gap: 8px !important;
+  --bb-title-bar-sidebar-toggle-gap: 4px !important;
+
+  /* type [S6] — no root font-size hack: rem stays 16px */
+  --text-xs: 0.75rem;
+  --text-xs--line-height: calc(1 / 0.75);
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+  --font-sans: "Golos Text", "Inter Variable", Inter, system-ui, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: "JetBrains Mono", "JetBrainsMono Nerd Font", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-terminal: "JetBrainsMono Nerd Font Mono", "JetBrainsMono Nerd Font", "JetBrains Mono", ui-monospace, monospace;
+
+  /* elevation [S7] */
+  --shadow-2xs: none;
+  --shadow-xs: none;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: var(--cc-pop-shadow);
+  --shadow-lg: var(--cc-pop-shadow);
+  --shadow-xl: var(--cc-pop-shadow);
+  --shadow-2xl: var(--cc-pop-shadow);
+  --shadow-lift: none;
+
+  /* terminal */
+  --ansi-0: #171717;  --ansi-1: #b91c1c;  --ansi-2: #15803d;  --ansi-3: #a16207;
+  --ansi-4: #1d4ed8;  --ansi-5: #7e22ce;  --ansi-6: #0f766e;  --ansi-7: #e5e5e5;
+  --ansi-8: #737373;  --ansi-9: #dc2626;  --ansi-10: #16a34a; --ansi-11: #ca8a04;
+  --ansi-12: #2563eb; --ansi-13: #9333ea; --ansi-14: #0d9488; --ansi-15: #ffffff;
+  --ansi-bg-fg-0: #fff; --ansi-bg-fg-1: #fff; --ansi-bg-fg-2: #fff; --ansi-bg-fg-3: #fff;
+  --ansi-bg-fg-4: #fff; --ansi-bg-fg-5: #fff; --ansi-bg-fg-6: #fff; --ansi-bg-fg-7: #0a0a0a;
+  --ansi-bg-fg-8: #fff; --ansi-bg-fg-9: #fff; --ansi-bg-fg-10: #fff; --ansi-bg-fg-11: #0a0a0a;
+  --ansi-bg-fg-12: #fff; --ansi-bg-fg-13: #fff; --ansi-bg-fg-14: #fff; --ansi-bg-fg-15: #0a0a0a;
+}
+

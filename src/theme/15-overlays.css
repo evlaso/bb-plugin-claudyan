@@ -1,0 +1,273 @@
+/* MODALS (Radix DialogContent: browser lightbox, confirmations, pickers) */
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) {
+  border: 0;
+  border-radius: 16px;
+  box-shadow:
+    0 20px 50px -12px rgba(0, 0, 0, 0.16),
+    0 4px 16px -4px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+.dark [role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) {
+  background: var(--popover);
+  box-shadow:
+    0 24px 64px -12px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+[role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) {
+  & > button.absolute.right-4.top-4 {
+    top: 12px;
+    right: 12px;
+    width: var(--cc-l);
+    height: var(--cc-l);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    opacity: 1;
+    color: var(--subtle-foreground);
+    box-shadow: none;
+    outline: none;
+  }
+  & > button.absolute.right-4.top-4:hover {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  & > button.absolute.right-4.top-4:focus:not(:focus-visible) {
+    box-shadow: none;
+  }
+  & > button.absolute.right-4.top-4:focus-visible {
+    box-shadow: 0 0 0 2px color-mix(in oklab, var(--ring) 45%, transparent);
+  }
+  & > button.absolute.right-4.top-4 [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+  }
+  /* dialog title / subtitle: 15px/600 title, 12px muted subtitle */
+  & h2 {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+/* the dim overlay behind modals: a touch lighter than the app's black/40 */
+div.fixed.inset-0.z-50.bg-black\/40 {
+  background: rgba(0, 0, 0, 0.32);
+}
+/* browser preview lightbox: the frame sits flush in the card — no light */
+[role="dialog"].fixed.bg-background > div.overflow-hidden.rounded-md.border:has(> img[alt^="Live view of"], > img[alt^="Last view of"], > [aria-label="Loading browser preview"]) {
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 6%, transparent);
+}
+/* TOASTS (BB custom Sonner toast .bb-app-toast): Claude-style compact
+floating pill card — tight to the corner (16px), fits its text, 16px
+concentric radius, soft layered shadow, inline Undo button before X. */
+[data-sonner-toaster] {
+  --offset-top: 16px !important;
+  --offset-right: 16px !important;
+  --offset-bottom: 16px !important;
+  --offset-left: 16px !important;
+}
+[data-sonner-toaster] li.bb-app-toast {
+  &[data-x-position="right"] {
+    display: flex;
+    justify-content: flex-end;
+  }
+  & > [data-content],
+  & > [data-content] > [data-title] {
+    display: contents;
+  }
+  & [data-title] > div {
+    width: max-content;
+    min-width: 0;
+    max-width: min(400px, calc(100vw - 32px));
+    padding: 8px 8px 8px 14px;
+    border: 1px solid color-mix(in oklab, var(--foreground) 7%, transparent);
+    border-radius: 16px;
+    background: var(--popover);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    box-shadow:
+      0 10px 30px -6px rgba(0, 0, 0, 0.12),
+      0 4px 12px -2px rgba(0, 0, 0, 0.06),
+      0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+}
+.dark [data-sonner-toaster] li.bb-app-toast [data-title] > div {
+  border-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+  box-shadow:
+    0 12px 32px -4px rgba(0, 0, 0, 0.55),
+    0 4px 12px -2px rgba(0, 0, 0, 0.35);
+}
+[data-sonner-toaster] li.bb-app-toast {
+  & [data-title] > div > div {
+    align-items: center;
+    gap: 10px;
+  }
+  /* leading status icon: optically centered + semantic tone */
+  & [data-title] > div > div > div:first-child {
+    & {
+      margin-top: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--cc-icon);
+    }
+    &:has([data-icon^="Check"]) {
+      color: var(--success);
+    }
+    &:has([data-icon="AlertCircle"]) {
+      color: var(--destructive-text);
+    }
+    &:has([data-icon="AlertTriangle"]) {
+      color: var(--cc-spinner);
+    }
+    &:has([data-icon="Info"]) {
+      color: var(--cc-send);
+    }
+    &:has([data-icon="Loading"]) {
+      color: var(--cc-spinner);
+    }
+  }
+  /* content grid: title + optional description in col 1, action button(s)
+  centered inline in col 2 (right before the close X) */
+  & [data-title] > div > div > div.flex-1 {
+    & {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 12px;
+      row-gap: 1px;
+    }
+    & > div:first-child {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    & > div:nth-child(2) {
+      display: contents;
+    }
+    & > div:nth-child(2) > :not(.flex-wrap) {
+      grid-column: 1;
+      grid-row: 2;
+      color: var(--muted-foreground);
+      font-size: var(--text-xs);
+      line-height: 16px;
+    }
+    & > div:nth-child(2) > div.flex-wrap {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      flex-wrap: nowrap;
+      gap: 6px;
+    }
+  }
+  &:not(:has([data-testid="app-toast-description"])) [data-title] > div > div > div.flex-1 {
+    row-gap: 0;
+  }
+  &:not(:has([data-testid="app-toast-description"])) [data-title] > div > div > div.flex-1 > div:nth-child(2) > div.flex-wrap {
+    grid-row: 1;
+  }
+  & [data-testid="app-toast-title"] {
+    font-size: var(--text-sm);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--foreground);
+  }
+  &:not(:has([data-testid="app-toast-description"])) [data-testid="app-toast-title"] {
+    font-weight: 400;
+  }
+  & [data-testid="app-toast-description"] {
+    font-size: var(--text-xs);
+    line-height: 16px;
+    color: var(--muted-foreground);
+  }
+  /* inline action button (e.g. Undo): Claude-style soft filled pill — scoped
+  strictly to the .flex-wrap actions container so description controls stay text */
+  & [data-title] > div > div > div.flex-1 {
+    & > div:nth-child(2) > div.flex-wrap > button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--cc-control-bg);
+      color: var(--foreground);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      text-decoration: none;
+      transition: background-color 80ms ease;
+    }
+    & > div:nth-child(2) > div.flex-wrap > button:hover {
+      background: var(--cc-control-hover);
+      text-decoration: none;
+    }
+    & > div:nth-child(2) > div.flex-wrap > button:active {
+      background: var(--cc-control-active);
+    }
+  }
+}
+.dark [data-sonner-toaster] li.bb-app-toast [data-title] > div > div > div.flex-1 > div:nth-child(2) > div.flex-wrap > button {
+  background: rgba(255, 255, 255, 0.09);
+}
+.dark [data-sonner-toaster] li.bb-app-toast [data-title] > div > div > div.flex-1 > div:nth-child(2) > div.flex-wrap > button:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.dark [data-sonner-toaster] li.bb-app-toast [data-title] > div > div > div.flex-1 > div:nth-child(2) > div.flex-wrap > button:active {
+  background: rgba(255, 255, 255, 0.20);
+}
+/* close X button: concentric 28px r8 target centered vertically */
+[data-sonner-toaster] li.bb-app-toast {
+  & button[aria-label="Dismiss notification"] {
+    width: 28px;
+    height: 28px;
+    margin: 0;
+    border-radius: 8px;
+    color: var(--subtle-foreground);
+    transition: background-color 80ms ease, color 80ms ease;
+  }
+  & button[aria-label="Dismiss notification"]:hover {
+    background: var(--state-hover);
+    color: var(--foreground);
+  }
+  & button[aria-label="Dismiss notification"] [data-icon-root] {
+    width: 14px;
+    height: 14px;
+  }
+}
+/* SCROLL-TO-LATEST while the agent is working: the arrow is replaced by the */
+[data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"] {
+  position: relative;
+  --cc-loading-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 3V6' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M12 18V21' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M21 12L18 12' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M6 12L3 12' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M18.3635 5.63672L16.2422 7.75804' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M7.75804 16.2422L5.63672 18.3635' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M18.3635 18.3635L16.2422 16.2422' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3Cpath d='M7.75804 7.75804L5.63672 5.63672' stroke='%23000' stroke-linecap='round' stroke-width='2.1'/%3E%3C/svg%3E");
+}
+[data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"] [data-icon-root] {
+  opacity: 0;
+}
+[data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  margin: auto;
+  background: var(--cc-spinner);
+  pointer-events: none;
+  -webkit-mask: var(--cc-loading-glyph) center / contain no-repeat;
+  mask: var(--cc-loading-glyph) center / contain no-repeat;
+  animation: cc-scroll-spin 1s linear infinite;
+}
+@keyframes cc-scroll-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"]::after {
+    animation: none;
+  }
+}
