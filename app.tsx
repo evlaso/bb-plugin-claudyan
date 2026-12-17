@@ -302,7 +302,9 @@ function buildOverrideCss(settings: ClaudyanSettings): string {
   if (settings.chatFontSize !== "16") {
     blocks.push(`[data-message-column] [data-markdown-preview],
 [data-message-column]:not([data-message-column="assistant"]) .bg-surface-recessed,
-[data-message-column]:not([data-message-column="assistant"]) [data-markdown-preview] {
+[data-message-column]:not([data-message-column="assistant"]) [data-markdown-preview],
+[data-promptbox-editor-scroll],
+[data-promptbox-editor-scroll] :is([contenteditable="true"], textarea, .ProseMirror) {
   font-size: ${settings.chatFontSize}px;
 }`);
   }
@@ -1147,7 +1149,7 @@ function ClaudyanSettingsSection() {
             <span
               style={{
                 fontSize: Number(settings.chatFontSize),
-                lineHeight: 1.45,
+                lineHeight: 1.4,
                 color: "var(--foreground)",
               }}
             >

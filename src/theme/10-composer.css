@@ -1143,8 +1143,10 @@ section:is([data-testid="user-question-banner"], [data-testid="approval-banner"]
     opacity: 0.88;
   }
 }
-[data-promptbox-editor-scroll] {
+[data-promptbox-editor-scroll],
+[data-promptbox-editor-scroll] :is([contenteditable="true"], textarea, .ProseMirror) {
   font-size: var(--text-base);
+  line-height: 1.4;
 }
 /* attachments start on the text edge (app: 12, text is at 16) */
 form[data-promptbox] [data-promptbox-expanded-only] > .mx-3 {

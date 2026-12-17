@@ -14,7 +14,7 @@ button.underline,
 [data-message-column] [data-markdown-preview] {
   & {
     font-size: 16px;
-    line-height: 1.52;
+    line-height: 1.4;
   }
   /* use Golos Text's real 600 SemiBold weight — 700 is not loaded and causes
   heavy synthetic faux-bold */
@@ -66,7 +66,7 @@ button.underline,
     content: "";
     position: absolute;
     left: 0;
-    top: 0.65em;
+    top: 0.57em;
     width: 5px;
     height: 5px;
     border-radius: 9999px;
@@ -121,7 +121,7 @@ button.underline,
   & li input[type="checkbox"] {
     position: absolute;
     left: 0;
-    top: 4.5px;
+    top: 3.5px;
     width: 15px;
     height: 15px;
     margin: 0;
@@ -505,30 +505,30 @@ button.underline,
 [data-provider-logo^="/api/v1/system/providers/acp-fx/logo"] {
   color: var(--cc-prov-acp-fx);
 }
-/* user bubble: flat fill, no border, unified 16px / 1.52 prose rhythm, radius 12 [S4] */
+/* user bubble: flat fill, no border, unified 16px / 1.4 prose rhythm, radius 12 [S4] */
 [data-message-column]:not([data-message-column="assistant"]) {
   & .bg-surface-recessed {
     background: var(--cc-bubble);
     border-color: transparent;
     border-radius: 12px;
     font-size: 16px;
-    line-height: 1.52;
+    line-height: 1.4;
   }
   & [data-markdown-preview] {
     font-size: 16px;
-    line-height: 1.52;
+    line-height: 1.4;
   }
   & [data-markdown-preview] p:not(:last-child) {
     margin-bottom: 10px;
   }
-  /* user-bubble image attachments: natural aspect ratio (no object-cover */
+  /* user-bubble attachments (images, audio, files) & "Show more": align left [S5] */
   & .rounded-xl.bg-surface-recessed:has(> .mt-2) {
     padding-bottom: 16px;
   }
   & .rounded-xl.bg-surface-recessed > .mt-2 {
     margin-top: 12px;
   }
-  & .rounded-xl.bg-surface-recessed :is(.justify-end, .items-end):has(button.cursor-zoom-in) {
+  & .rounded-xl.bg-surface-recessed :is(.justify-end, .items-end) {
     justify-content: flex-start;
     align-items: flex-start;
   }
