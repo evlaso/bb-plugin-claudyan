@@ -17,9 +17,9 @@ A calm, monochrome light & dark UI redesign for [BB](https://getbb.app) — opti
 
 ### More screenshots
 
-| Settings & Appearance | Model Picker & Thread Info |
+| Claudyan Settings & Customization | Model Picker & Thread Info |
 | :---: | :---: |
-| ![Settings & Appearance](./screenshots/settings-dark.jpg) | ![Model Picker & Thread Info](./screenshots/model-picker-dark.jpg) |
+| ![Claudyan Settings & Customization](./screenshots/settings-dark.jpg) | ![Model Picker & Thread Info](./screenshots/model-picker-dark.jpg) |
 | **Quick Search Palette** | **Centered New Thread & Slash Menu** |
 | ![Quick Search Palette](./screenshots/search-dark.jpg) | ![Centered New Thread & Slash Menu](./screenshots/home-dark.jpg) |
 
@@ -31,6 +31,7 @@ A calm, monochrome light & dark UI redesign for [BB](https://getbb.app) — opti
 - **Refined chat & developer surfaces**: full-bleed diffs, detached `Queue` / `Uncommitted` banners, quiet `Worked for` / `Working…` activity headers, flat settings, and redesigned `/` & `@` typeahead popovers.
 - **Third-party plugin polish**: styles plugin header controls (such as `auto-compact`) and sidebar widgets (`provider-usage`) to match native chrome, plus distinct brand hues for provider logos.
 - **Typography & syntax themes**: `Golos Text` + `JetBrains Mono` bundled with `pierre-light` and `pierre-dark` code themes.
+- **Built-in customization** (**Settings → Plugins → Claudyan**): switch accent colors (`Blue`, `Monochrome`, `Orange`, `Green`, `Purple`, `Pink`, or custom `#hex`), choose `Green` vs `Match accent` hover highlights, toggle `Color` / `Mono` / `Muted` provider logos, and pick chat text size (`12px`–`20px`) with live preview.
 
 ## Install
 

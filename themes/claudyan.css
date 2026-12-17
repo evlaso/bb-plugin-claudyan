@@ -413,11 +413,26 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
   box-sizing: content-box;
   border-left: 1px solid var(--cc-thread-rail);
 }
+/* Unified 20px (--cc-icon-l) interface icons on one cx=24px axis across all
+   sidebar navigation rows (top list, rail New thread, Settings sidebar) */
+[data-sidebar-header-slot] button,
+[data-sidebar-navigation-item] > :is(button, a):first-child,
+[data-testid="settings-sidebar-body"] a[class*="h-[var(--bb-sidebar-row-height)]"] {
+  padding-left: 6px;
+}
 [data-sidebar-header-slot] button [data-icon-root],
-[data-sidebar="content"] a [data-icon-root] {
-  width: var(--cc-icon-m);
-  height: var(--cc-icon-m);
+[data-sidebar-navigation-item] > :is(button, a):first-child [data-icon-root],
+[data-testid="settings-sidebar-body"] a[class*="h-[var(--bb-sidebar-row-height)]"] [data-icon-root] {
+  width: var(--cc-icon-l);
+  height: var(--cc-icon-l);
   color: var(--cc-icon);
+}
+/* Thread row provider logos: solid marks at 18px optically match 20px outline
+   icons while staying centered on the same cx=24px vertical axis */
+[data-sidebar="content"] [data-sidebar-rename-row] span.size-3\.5:has(> [data-provider-logo]) {
+  width: 18px;
+  height: 18px;
+  margin-right: 2px;
 }
 /* Settings sidebar nav: [data-sidebar="content"] already reserves the 10px */
 [data-testid="settings-sidebar-body"] [data-sidebar="content"] > div {

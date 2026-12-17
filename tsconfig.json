@@ -6,8 +6,10 @@
     "moduleResolution": "bundler",
     "lib": [
       "ES2022",
-      "DOM"
+      "DOM",
+      "DOM.Iterable"
     ],
+    "jsx": "react-jsx",
     "types": [
       "node"
     ],
@@ -15,6 +17,8 @@
     "skipLibCheck": false
   },
   "include": [
-    "server.ts"
+    "server.ts",
+    "app.tsx",
+    "shared.ts"
   ]
 }
