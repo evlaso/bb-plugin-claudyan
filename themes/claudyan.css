@@ -402,8 +402,15 @@ nav[data-testid="sidebar-navigation-rail"] ~ .col-start-1.row-start-2 button {
 }
 @media (min-width: 768px), (not (pointer: coarse)) {
   [data-sidebar="content"] [data-sidebar-rename-row].group\/thread-row {
-    height: var(--bb-sidebar-row-height);
+    min-height: var(--bb-sidebar-row-height);
+    height: auto;
   }
+}
+/* 2-line thread rows (with metadata like PR #258): center provider logo vertically */
+[data-sidebar="content"] [data-sidebar-rename-row].group\/thread-row:has([data-thread-row-metadata][data-has-items]) {
+  &:has([data-sidebar-thread-provider]) > span:first-child > span:has([data-sidebar-thread-provider]) { padding-left: 24px; }
+  & > span:first-child > span:has([data-sidebar-thread-provider]) > span { position: static; }
+  & [data-sidebar-thread-provider] { position: absolute; left: 0; top: 50%; transform: translateY(-50%); margin-right: 0; }
 }
 /* Nested-thread rail. The app's 70% hairline mixes into the plaque and */
 [data-bb-plugin="thread-list"] span.pointer-events-none.absolute.w-px.bg-border-hairline {
@@ -915,6 +922,19 @@ header:has(> [data-testid="app-page-header-content-row"]) {
 [data-testid="app-page-header-content-row"] .bb-thread-title {
   text-box: trim-both cap alphabetic;
 }
+/* split-pane title pill (focused & unfocused): match 32px L header buttons & 4px gap */
+[data-testid="app-page-header-content-row"] > div:first-child > div:has(> :is([data-pane-header-focus-tab], .-my-1.-ml-2.rounded-md)) {
+  gap: 4px;
+}
+[data-testid="app-page-header-content-row"] :is([data-pane-header-focus-tab], .-my-1.-ml-2.rounded-md) {
+  display: flex;
+  align-items: center;
+  height: var(--cc-l);
+  margin-block: 0;
+  padding-block: 0;
+  padding-inline: 10px;
+  border-radius: 8px;
+}
 [data-testid="app-page-header-content-row"] button {
   border-radius: 8px;
 }
@@ -1146,6 +1166,17 @@ div.min-h-0.flex-1.overflow-y-auto > div:has(> [data-testid="root-compose-compac
       height: var(--cc-s);
     }
   }
+}
+
+/* Info panel list/tree rows (Thread storage folders/files, "N more"): hover */
+#thread-detail-secondary-panel li.group.-mx-1.rounded:has(button, a) {
+  border-radius: 6px;
+  &:not([aria-current="true"]):hover { background: var(--state-hover); }
+  &:hover :is(.text-subtle-foreground, [data-icon="ChevronRight"]) { color: var(--foreground); }
+}
+#thread-detail-secondary-panel li > button.-mx-1.rounded:hover {
+  border-radius: 6px;
+  background: var(--state-hover);
 }
 
 /* NEW TAB (launcher in the right panel): the same list system as menus and */
@@ -2123,29 +2154,25 @@ div.flex-1.flex-col > div > div > div.mt-4:not(.flex) :is(button[aria-expanded],
   -webkit-mask-repeat: no-repeat;
   -webkit-mask-position: center;
   -webkit-mask-size: 14px 14px;
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
+  --cc-ws-layers: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
+  --cc-m: var(--cc-ws-layers);
+  mask-image: var(--cc-m);
+  -webkit-mask-image: var(--cc-m);
 }
 [data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Ran " i]), :has(> span[title^="Running " i]))::before {
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M7.5%207.5L8.72654%208.55719C9.24218%209.00163%209.5%209.22386%209.5%209.5C9.5%209.77614%209.24218%209.99836%208.72654%2010.4428L7.5%2011.5%22/%3E%3Cpath%20d=%22M11.5%2012.5H15.5%22/%3E%3Cpath%20d=%22M12%2021C15.7497%2021%2017.6246%2021%2018.9389%2020.0451C19.3634%2019.7367%2019.7367%2019.3634%2020.0451%2018.9389C21%2017.6246%2021%2015.7497%2021%2012C21%208.25027%2021%206.3754%2020.0451%205.06107C19.7367%204.6366%2019.3634%204.26331%2018.9389%203.95491C17.6246%203%2015.7497%203%2012%203C8.25027%203%206.3754%203%205.06107%203.95491C4.6366%204.26331%204.26331%204.6366%203.95491%205.06107C3%206.3754%203%208.25027%203%2012C3%2015.7497%203%2017.6246%203.95491%2018.9389C4.26331%2019.3634%204.6366%2019.7367%205.06107%2020.0451C6.3754%2021%208.25027%2021%2012%2021Z%22/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M7.5%207.5L8.72654%208.55719C9.24218%209.00163%209.5%209.22386%209.5%209.5C9.5%209.77614%209.24218%209.99836%208.72654%2010.4428L7.5%2011.5%22/%3E%3Cpath%20d=%22M11.5%2012.5H15.5%22/%3E%3Cpath%20d=%22M12%2021C15.7497%2021%2017.6246%2021%2018.9389%2020.0451C19.3634%2019.7367%2019.7367%2019.3634%2020.0451%2018.9389C21%2017.6246%2021%2015.7497%2021%2012C21%208.25027%2021%206.3754%2020.0451%205.06107C19.7367%204.6366%2019.3634%204.26331%2018.9389%203.95491C17.6246%203%2015.7497%203%2012%203C8.25027%203%206.3754%203%205.06107%203.95491C4.6366%204.26331%204.26331%204.6366%203.95491%205.06107C3%206.3754%203%208.25027%203%2012C3%2015.7497%203%2017.6246%203.95491%2018.9389C4.26331%2019.3634%204.6366%2019.7367%205.06107%2020.0451C6.3754%2021%208.25027%2021%2012%2021Z%22/%3E%3C/svg%3E");
+  --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M7.5%207.5L8.72654%208.55719C9.24218%209.00163%209.5%209.22386%209.5%209.5C9.5%209.77614%209.24218%209.99836%208.72654%2010.4428L7.5%2011.5%22/%3E%3Cpath%20d=%22M11.5%2012.5H15.5%22/%3E%3Cpath%20d=%22M12%2021C15.7497%2021%2017.6246%2021%2018.9389%2020.0451C19.3634%2019.7367%2019.7367%2019.3634%2020.0451%2018.9389C21%2017.6246%2021%2015.7497%2021%2012C21%208.25027%2021%206.3754%2020.0451%205.06107C19.7367%204.6366%2019.3634%204.26331%2018.9389%203.95491C17.6246%203%2015.7497%203%2012%203C8.25027%203%206.3754%203%205.06107%203.95491C4.6366%204.26331%204.26331%204.6366%203.95491%205.06107C3%206.3754%203%208.25027%203%2012C3%2015.7497%203%2017.6246%203.95491%2018.9389C4.26331%2019.3634%204.6366%2019.7367%205.06107%2020.0451C6.3754%2021%208.25027%2021%2012%2021Z%22/%3E%3C/svg%3E");
 }
 [data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Explored " i]), :has(> span[title^="Exploring " i]), :has(> span[title^="Read " i]), :has(> span[title^="Listed " i]), :has(> span[title^="Searched " i]))::before {
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%207H16%22/%3E%3Cpath%20d=%22M8%2011H12%22/%3E%3Cpath%20d=%22M13%2021.5V21C13%2018.1716%2013%2016.7574%2013.8787%2015.8787C14.7574%2015%2016.1716%2015%2019%2015H19.5M20%2013.3431V10C20%206.22876%2020%204.34315%2018.8284%203.17157C17.6569%202%2015.7712%202%2012%202C8.22877%202%206.34315%202%205.17157%203.17157C4%204.34314%204%206.22876%204%2010L4%2014.5442C4%2017.7892%204%2019.4117%204.88607%2020.5107C5.06508%2020.7327%205.26731%2020.9349%205.48933%2021.1139C6.58831%2022%208.21082%2022%2011.4558%2022C12.1614%2022%2012.5141%2022%2012.8372%2021.886C12.9044%2021.8623%2012.9702%2021.835%2013.0345%2021.8043C13.3436%2021.6564%2013.593%2021.407%2014.0919%2020.9081L18.8284%2016.1716C19.4065%2015.5935%2019.6955%2015.3045%2019.8478%2014.9369C20%2014.5694%2020%2014.1606%2020%2013.3431Z%22/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%207H16%22/%3E%3Cpath%20d=%22M8%2011H12%22/%3E%3Cpath%20d=%22M13%2021.5V21C13%2018.1716%2013%2016.7574%2013.8787%2015.8787C14.7574%2015%2016.1716%2015%2019%2015H19.5M20%2013.3431V10C20%206.22876%2020%204.34315%2018.8284%203.17157C17.6569%202%2015.7712%202%2012%202C8.22877%202%206.34315%202%205.17157%203.17157C4%204.34314%204%206.22876%204%2010L4%2014.5442C4%2017.7892%204%2019.4117%204.88607%2020.5107C5.06508%2020.7327%205.26731%2020.9349%205.48933%2021.1139C6.58831%2022%208.21082%2022%2011.4558%2022C12.1614%2022%2012.5141%2022%2012.8372%2021.886C12.9044%2021.8623%2012.9702%2021.835%2013.0345%2021.8043C13.3436%2021.6564%2013.593%2021.407%2014.0919%2020.9081L18.8284%2016.1716C19.4065%2015.5935%2019.6955%2015.3045%2019.8478%2014.9369C20%2014.5694%2020%2014.1606%2020%2013.3431Z%22/%3E%3C/svg%3E");
+  --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8%207H16%22/%3E%3Cpath%20d=%22M8%2011H12%22/%3E%3Cpath%20d=%22M13%2021.5V21C13%2018.1716%2013%2016.7574%2013.8787%2015.8787C14.7574%2015%2016.1716%2015%2019%2015H19.5M20%2013.3431V10C20%206.22876%2020%204.34315%2018.8284%203.17157C17.6569%202%2015.7712%202%2012%202C8.22877%202%206.34315%202%205.17157%203.17157C4%204.34314%204%206.22876%204%2010L4%2014.5442C4%2017.7892%204%2019.4117%204.88607%2020.5107C5.06508%2020.7327%205.26731%2020.9349%205.48933%2021.1139C6.58831%2022%208.21082%2022%2011.4558%2022C12.1614%2022%2012.5141%2022%2012.8372%2021.886C12.9044%2021.8623%2012.9702%2021.835%2013.0345%2021.8043C13.3436%2021.6564%2013.593%2021.407%2014.0919%2020.9081L18.8284%2016.1716C19.4065%2015.5935%2019.6955%2015.3045%2019.8478%2014.9369C20%2014.5694%2020%2014.1606%2020%2013.3431Z%22/%3E%3C/svg%3E");
 }
 [data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Edited " i]), :has(> span[title^="Editing " i]), :has(> span[title^="Created " i]), :has(> span[title^="Deleted " i]))::before {
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8.17151%2019.8284L19.8284%208.17157C20.3736%207.62632%2020.6462%207.3537%2020.792%207.0596C21.0693%206.50005%2021.0693%205.8431%2020.792%205.28354C20.6462%204.98945%2020.3736%204.71682%2019.8284%204.17157C19.2831%203.62632%2019.0105%203.3537%2018.7164%203.20796C18.1568%202.93068%2017.4999%202.93068%2016.9403%203.20796C16.6462%203.3537%2016.3736%203.62632%2015.8284%204.17157L4.17151%2015.8284C3.59345%2016.4064%203.30442%2016.6955%203.15218%2017.063C2.99994%2017.4305%202.99994%2017.8393%202.99994%2018.6568V20.9999H5.34308C6.16059%2020.9999%206.56934%2020.9999%206.93688%2020.8477C7.30442%2020.6955%207.59345%2020.4064%208.17151%2019.8284Z%22/%3E%3Cpath%20d=%22M12%2021H18%22/%3E%3Cpath%20d=%22M14.5%205.5L18.5%209.5%22/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8.17151%2019.8284L19.8284%208.17157C20.3736%207.62632%2020.6462%207.3537%2020.792%207.0596C21.0693%206.50005%2021.0693%205.8431%2020.792%205.28354C20.6462%204.98945%2020.3736%204.71682%2019.8284%204.17157C19.2831%203.62632%2019.0105%203.3537%2018.7164%203.20796C18.1568%202.93068%2017.4999%202.93068%2016.9403%203.20796C16.6462%203.3537%2016.3736%203.62632%2015.8284%204.17157L4.17151%2015.8284C3.59345%2016.4064%203.30442%2016.6955%203.15218%2017.063C2.99994%2017.4305%202.99994%2017.8393%202.99994%2018.6568V20.9999H5.34308C6.16059%2020.9999%206.56934%2020.9999%206.93688%2020.8477C7.30442%2020.6955%207.59345%2020.4064%208.17151%2019.8284Z%22/%3E%3Cpath%20d=%22M12%2021H18%22/%3E%3Cpath%20d=%22M14.5%205.5L18.5%209.5%22/%3E%3C/svg%3E");
+  --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M8.17151%2019.8284L19.8284%208.17157C20.3736%207.62632%2020.6462%207.3537%2020.792%207.0596C21.0693%206.50005%2021.0693%205.8431%2020.792%205.28354C20.6462%204.98945%2020.3736%204.71682%2019.8284%204.17157C19.2831%203.62632%2019.0105%203.3537%2018.7164%203.20796C18.1568%202.93068%2017.4999%202.93068%2016.9403%203.20796C16.6462%203.3537%2016.3736%203.62632%2015.8284%204.17157L4.17151%2015.8284C3.59345%2016.4064%203.30442%2016.6955%203.15218%2017.063C2.99994%2017.4305%202.99994%2017.8393%202.99994%2018.6568V20.9999H5.34308C6.16059%2020.9999%206.56934%2020.9999%206.93688%2020.8477C7.30442%2020.6955%207.59345%2020.4064%208.17151%2019.8284Z%22/%3E%3Cpath%20d=%22M12%2021H18%22/%3E%3Cpath%20d=%22M14.5%205.5L18.5%209.5%22/%3E%3C/svg%3E");
 }
 [data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title^="Viewed " i]), :has(> span[title^="Viewing " i]))::before {
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M21.544%2011.045C21.848%2011.4713%2022%2011.6845%2022%2012C22%2012.3155%2021.848%2012.5287%2021.544%2012.955C20.1779%2014.8706%2016.6892%2019%2012%2019C7.31078%2019%203.8221%2014.8706%202.45604%2012.955C2.15201%2012.5287%202%2012.3155%202%2012C2%2011.6845%202.15201%2011.4713%202.45604%2011.045C3.8221%209.12944%207.31078%205%2012%205C16.6892%205%2020.1779%209.12944%2021.544%2011.045Z%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%223%22/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M21.544%2011.045C21.848%2011.4713%2022%2011.6845%2022%2012C22%2012.3155%2021.848%2012.5287%2021.544%2012.955C20.1779%2014.8706%2016.6892%2019%2012%2019C7.31078%2019%203.8221%2014.8706%202.45604%2012.955C2.15201%2012.5287%202%2012.3155%202%2012C2%2011.6845%202.15201%2011.4713%202.45604%2011.045C3.8221%209.12944%207.31078%205%2012%205C16.6892%205%2020.1779%209.12944%2021.544%2011.045Z%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%223%22/%3E%3C/svg%3E");
+  --cc-m: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M21.544%2011.045C21.848%2011.4713%2022%2011.6845%2022%2012C22%2012.3155%2021.848%2012.5287%2021.544%2012.955C20.1779%2014.8706%2016.6892%2019%2012%2019C7.31078%2019%203.8221%2014.8706%202.45604%2012.955C2.15201%2012.5287%202%2012.3155%202%2012C2%2011.6845%202.15201%2011.4713%202.45604%2011.045C3.8221%209.12944%207.31078%205%2012%205C16.6892%205%2020.1779%209.12944%2021.544%2011.045Z%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%223%22/%3E%3C/svg%3E");
 }
-/* mixed multi-category summaries ("Explored 20 files, ..., ran 7 commands") get Layers */
 [data-timeline-row-id*=":work-summary:"] > div > .group\/timeline-row > button[aria-expanded] > span > span.inline-flex:not(:has(> svg)):is(:has(> span[title*=", ran " i]), :has(> span[title*=", edited " i]), :has(> span[title*=", explored " i]), :has(> span[title*=", viewed " i]), :has(> span[title*=", created " i]))::before {
-  mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%222.06%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M12%203L3%207.5L12%2012L21%207.5L12%203Z%22/%3E%3Cpath%20d=%22M3%2012L12%2016.5L21%2012%22/%3E%3Cpath%20d=%22M3%2016.5L12%2021L21%2016.5%22/%3E%3C/svg%3E");
+  --cc-m: var(--cc-ws-layers);
 }
 /* targets (filenames, commands, durations) sit one calm step darker than verbs */
 [data-timeline-row-id] .group\/timeline-row > button[aria-expanded]:has(> svg[viewBox="0 0 16 16"]) :is(.font-medium, .text-timeline-accent, .tabular-nums),
@@ -2723,6 +2750,7 @@ section:is([aria-label="Thread context before sending"], [aria-label="Thread his
 }
 section[aria-label="Thread context before sending"] > div:first-child div.ml-auto > div.inline-flex {
   height: var(--cc-l);
+  overflow: hidden;
   border-radius: 10px;
   background: var(--cc-control-bg);
   border-color: transparent;
@@ -2731,6 +2759,7 @@ section[aria-label="Thread context before sending"] > div:first-child div.ml-aut
 section[aria-label="Thread context before sending"] > div:first-child div.ml-auto > div.inline-flex > button:first-child {
   height: 100%;
   padding-inline: 10px;
+  border-radius: 0;
   font-size: var(--text-sm);
   font-weight: 500;
   color: var(--foreground);
@@ -2739,6 +2768,7 @@ section[aria-label="Thread context before sending"] > div:first-child div.ml-aut
   height: 100%;
   width: 28px;
   padding-inline: 0;
+  border-radius: 0;
   justify-content: center;
   color: var(--cc-icon);
 }
@@ -4533,8 +4563,8 @@ button[role="switch"] > span[data-state="checked"] {
 }
 
 /* baseline form control sizing outside settings */
-main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
-main button[aria-haspopup]:is([class*="border-input"], [class*="border-border"]):not(.rounded-l-none, .rounded-r-none):not([data-promptbox] *) {
+main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([data-bb-plugin="tasks"] *),
+main button[aria-haspopup]:is([class*="border-input"], [class*="border-border"]):not(.rounded-l-none, .rounded-r-none, .border-l):not([data-promptbox] *):not([data-bb-plugin="tasks"] *) {
   min-height: var(--cc-l);
   border-radius: 8px;
 }
@@ -5603,9 +5633,9 @@ div[role="region"][aria-label="Browser navigation"] > div > span.bottom-0 > * {
   border: 0;
   border-radius: 16px;
   box-shadow:
-    0 24px 64px -12px rgba(0, 0, 0, 0.22),
-    0 8px 24px -8px rgba(0, 0, 0, 0.12),
-    0 0 0 1px rgba(0, 0, 0, 0.04);
+    0 20px 50px -12px rgba(0, 0, 0, 0.16),
+    0 4px 16px -4px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.05);
 }
 .dark [role="dialog"].fixed.bg-background:not([data-radix-popper-content-wrapper] > *) {
   background: var(--popover);
@@ -5858,4 +5888,50 @@ div.fixed.inset-0.z-50.bg-black\/40 {
   [data-thread-window]:has(button[aria-label="Stop run"]) button[aria-label="Scroll to latest event"]::after {
     animation: none;
   }
+}
+
+/* 15. TASKS PLUGIN ([data-bb-plugin="tasks"]) — Claudyan design system */
+[data-bb-plugin="tasks"]{
+& span:is(.size-2\.5,.size-3).rounded-sm,& button.size-5.rounded-md{border-radius:9999px}
+& main{
+&>header{height:var(--bb-app-chrome-row-height);padding-inline:14px;gap:8px;border-bottom:1px solid var(--border-hairline);background:var(--background);
+& span.font-semibold{font-size:var(--text-sm);font-weight:600;letter-spacing:-0.01em;color:var(--foreground)}
+& span.size-3.rounded-sm{width:8px;height:8px}
+& button[aria-label="Refresh tasks"]{width:var(--cc-l);height:var(--cc-l);border-radius:8px;color:var(--subtle-foreground);&:hover{background:var(--state-hover);color:var(--foreground)}& [data-icon-root]{width:var(--cc-icon-m);height:var(--cc-icon-m)}}
+& button:is([aria-label="Back (Esc)"],[aria-label="Previous task"],[aria-label="Next task"]){width:var(--cc-s);height:var(--cc-s);border-radius:6px;color:var(--subtle-foreground);&:not(:disabled):hover{background:var(--state-hover);color:var(--foreground)}}
+& button[aria-label="New task"]{height:var(--cc-l);min-width:var(--cc-l);padding-inline:12px;gap:6px;border:0;border-radius:8px;background:var(--foreground);color:var(--background);font-size:13px;font-weight:500;box-shadow:none;&:hover{background:color-mix(in oklab,var(--foreground) 86%,var(--background))}& svg{width:15px;height:15px}@container (max-width:31.999rem){width:var(--cc-l);padding-inline:0}}
+}
+& div:has(>div>input[aria-label="Search tasks"]){padding:8px 14px;gap:6px;border-bottom:1px solid var(--border-hairline);
+&>div:has(>input[aria-label="Search tasks"]){flex:1 1 110px;width:auto;max-width:224px;min-width:92px}
+&>div.overflow-x-auto{flex:0 1 auto;min-width:0;scrollbar-width:none;&::-webkit-scrollbar{display:none}}
+& svg[data-icon="Search"]{left:9px;width:14px;height:14px;color:var(--subtle-foreground)}
+& input[aria-label="Search tasks"]{height:28px;min-height:28px;padding:0 10px 0 28px;border:1px solid transparent;border-radius:8px;background:var(--cc-input-bg);color:var(--foreground);font-size:13px;box-shadow:none;&:hover{background:var(--cc-input-hover)}&:is(:focus,:focus-visible){background:var(--cc-input-bg);border-color:var(--cc-send);box-shadow:var(--cc-focus-glow);outline:none}&::placeholder{color:var(--subtle-foreground)}}
+& button[aria-haspopup]{height:28px;min-height:28px;padding:0 8px;gap:5px;border:1px solid transparent;border-radius:8px;font-size:12.5px;font-weight:500;box-shadow:none;
+& svg{width:14px;height:14px;color:var(--subtle-foreground)}
+&.border-dashed{background:transparent;color:var(--muted-foreground);&:is(:hover,[data-state="open"]){background:var(--state-hover);border-color:transparent;color:var(--foreground);& svg{color:var(--foreground)}}}
+&:not(.border-dashed){background:var(--cc-control-bg);color:var(--foreground);& svg{color:var(--foreground)}&:is(:hover,[data-state="open"]){background:var(--cc-control-hover);border-color:transparent}}
+}}
+& section>div.sticky{padding:10px 14px 6px;gap:7px;border-bottom:1px solid var(--border-hairline);background:var(--background);font-size:13px;font-weight:600;color:var(--foreground)}
+& [data-task-key]{padding-inline:14px;border-bottom:1px solid var(--cc-settings-sep);&:hover{background:var(--state-hover)}&>span[title]{font-family:var(--font-mono);font-size:11.5px;color:var(--subtle-foreground)}&>button[aria-haspopup="menu"]{width:var(--cc-s);height:var(--cc-s);border-radius:6px;&:hover{background:var(--state-hover)}&[data-state="open"]{background:var(--state-active)}}}
+& div.bg-surface-recessed-solid{background:var(--background);padding:0;&>div.rounded-lg.border.bg-card{border:0;border-radius:0;background:transparent;box-shadow:none}}
+& h1[aria-label="Task title"]{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-0.02em}
+& button.bg-secondary.border-border[aria-haspopup]{height:26px;min-height:26px;padding:0 8px;gap:5px;border:1px solid transparent;border-radius:7px;background:var(--cc-control-bg);color:var(--foreground);font-size:12.5px;font-weight:500;box-shadow:none;&:is(:hover,[data-state="open"]){background:var(--cc-control-hover);border-color:transparent}&>span.size-3.rounded-sm{width:8px;height:8px}}
+& button[aria-label="Edit labels"]{height:26px;min-height:26px;min-width:26px;padding:0 7px;justify-content:center;border:1px solid transparent;border-radius:7px;background:var(--cc-control-bg);color:var(--muted-foreground);box-shadow:none;&:is(:hover,[data-state="open"]){background:var(--cc-control-hover);border-color:transparent;color:var(--foreground)}}
+& button.bg-primary.text-primary-foreground{height:26px;padding-inline:10px;gap:5px;border:0;border-radius:7px;background:var(--foreground);color:var(--background);font-size:12.5px;font-weight:500;box-shadow:none;&:hover{background:color-mix(in oklab,var(--foreground) 86%,var(--background))}}
+& aside{border-left:1px solid var(--border-hairline);padding-left:18px;& button:not(.bg-primary):not([aria-label="Edit labels"]){min-height:28px;border-radius:7px}& button.bg-primary.text-primary-foreground{height:var(--cc-l);border-radius:8px;font-size:13px}}
+& div:has(>div button[aria-label="Comment"]):is(.rounded-md,.rounded-lg).border{border:1px solid var(--cc-field-border);border-radius:14px;background:var(--cc-field);box-shadow:var(--cc-field-shadow)}
+& button[aria-label="Comment"]{width:28px;height:28px;border-radius:8px;background:var(--cc-send);color:#fff;&:not(:disabled):hover{background:var(--cc-send-hover)}&:not(:disabled):active{background:var(--cc-send-active)}}
+& [role="tablist"]{height:var(--cc-l);padding:2px;gap:2px;border-radius:8px;background:var(--cc-control-bg);& [role="tab"]{height:28px;padding:0 12px;border-radius:6px;font-size:13px;font-weight:500;color:var(--muted-foreground);box-shadow:none;&:hover{color:var(--foreground)}&[data-state="active"]{background:var(--cc-seg-thumb);color:var(--foreground);box-shadow:var(--cc-seg-ring)}}}
+& div.divide-y.rounded-md.border{border:1px solid var(--border-hairline);border-radius:10px}
+& :is(input:not([type="search"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]),textarea,button[role="combobox"]).border-input{height:var(--cc-l);min-height:var(--cc-l);border:1px solid transparent;border-radius:8px;background:var(--cc-input-bg);color:var(--foreground);font-size:13px;box-shadow:none;&:hover{background:var(--cc-input-hover)}&:is(:focus,:focus-visible){background:var(--cc-input-bg);border-color:var(--cc-send);box-shadow:var(--cc-focus-glow);outline:none}}
+& button.border.border-input.bg-transparent:not([role="combobox"]){height:var(--cc-l);min-height:var(--cc-l);padding:0 12px;border:1px solid transparent;border-radius:8px;background:var(--cc-control-bg);color:var(--foreground);font-size:13px;font-weight:500;box-shadow:none;&:not(:disabled):hover{background:var(--cc-control-hover)}&:not(:disabled):active{background:var(--cc-control-active)}}
+}
+&>div.bg-sidebar{background:var(--sidebar);&>nav{padding:8px}&>div.border-t{padding:8px;border-top:1px solid var(--border-hairline)}&>nav>div.text-xs.font-semibold{margin-top:12px;padding:4px 8px;font-size:var(--text-xs);font-weight:500;color:var(--subtle-foreground)}& :is(>nav,>div.border-t) button{height:var(--cc-l);padding:0 8px;gap:8px;border-radius:8px;font-size:var(--text-sm);font-weight:400;color:var(--muted-foreground);&:hover{background:var(--state-hover);color:var(--foreground)}&.bg-sidebar-accent{background:var(--sidebar-accent);color:var(--foreground);font-weight:500}& svg{width:var(--cc-icon-m);height:var(--cc-icon-m);color:var(--subtle-foreground)}&:is(:hover,.bg-sidebar-accent) svg{color:var(--cc-icon)}&>span.size-3.rounded-sm{width:9px;height:9px;margin-inline:3.5px}}}
+}
+[role="dialog"][data-bb-plugin="tasks"]{
+& :is(input:not([type="date"]):not([type="checkbox"]):not([type="radio"]),textarea,button[role="combobox"]).border-input{height:var(--cc-l);min-height:var(--cc-l);border:1px solid transparent;border-radius:8px;background:var(--cc-input-bg);color:var(--foreground);font-size:var(--text-sm);box-shadow:none;&:hover{background:var(--cc-input-hover)}&:is(:focus,:focus-visible){background:var(--cc-input-bg);border-color:var(--cc-send);box-shadow:var(--cc-focus-glow);outline:none}}
+& textarea.border-input{height:auto;min-height:76px;padding:10px 12px;border-radius:10px}
+& :is(button.border.h-7,input[type="date"]).border-input{height:28px;min-height:28px;padding:0 9px;border:1px solid transparent;border-radius:7px;background:var(--cc-control-bg);color:var(--foreground);font-size:12.5px;font-weight:500;box-shadow:none;&:is(:hover,[data-state="open"]){background:var(--cc-control-hover);border-color:transparent}&:is(:focus,:focus-visible){border-color:var(--cc-send);box-shadow:var(--cc-focus-glow);outline:none}}
+& button.h-8.rounded-md{height:var(--cc-l);padding:0 13px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:none}
+& button.bg-foreground.h-8{border:0;background:var(--foreground);color:var(--background);&:not(:disabled):hover{background:color-mix(in oklab,var(--foreground) 86%,var(--background))}}
 }
