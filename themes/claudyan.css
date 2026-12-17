@@ -839,7 +839,9 @@ body.sidebar-resizing [data-testid$="-sidebar-resize-handle"]::before {
 [data-testid="nav-rail-sidebar-body"] {
   clip-path: inset(0 -6px -100vh 0);
 }
-/* right: zero-width separator, seam span at left:100% */
+/* right: zero-width separator; right-align the 1px border and 2px hover bar to
+   x (right: 0, left: auto) so they stay strictly left of Electron's native
+   Browser WebContentsView without introducing a fractional -1px subpixel shift */
 #thread-detail-secondary-panel-handle {
   z-index: 40;
 }
@@ -848,7 +850,8 @@ body.sidebar-resizing [data-testid$="-sidebar-resize-handle"]::before {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: -1px;
+  left: auto;
+  right: 0;
   width: 2px;
   z-index: 11;
   pointer-events: none;
@@ -862,11 +865,37 @@ body.sidebar-resizing [data-testid$="-sidebar-resize-handle"]::before {
   background: var(--cc-resize);
   transition: none !important;
 }
-/* Drawn as a 1px border rather than a 1px background strip: at a fractional */
+/* Drawn as a 1px border rather than a 1px background strip: at a fractional
+   DPR, right: 0 anchors the snapped 1 device-px border cleanly to x */
 #thread-detail-secondary-panel-handle > span:not([data-panel-resize-hit-target]) {
+  left: auto;
+  right: 0;
   width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
   border-left: 1px solid var(--border-seam);
   background: none;
+  box-sizing: content-box;
+  transform: none;
+  translate: none;
+}
+/* strip the secondary panel's own left seam so only the handle's 1px line shows
+   (prevents a double line on Info/Diff tabs while keeping 1px over Browser) */
+#thread-detail-secondary-panel,
+#thread-detail-secondary-panel > :is(div, aside, section),
+#thread-detail-secondary-panel > :is(div, aside, section) > :is(div, aside, section).border-l,
+#thread-detail-secondary-panel [data-surface-tone="sidebar"].border-l,
+[data-testid="thread-secondary-panel-top-chrome"],
+div[role="region"][aria-label="Browser navigation"] {
+  border-left: 0;
+}
+#thread-detail-secondary-panel,
+#thread-detail-secondary-panel > :is(div, aside, section) {
+  box-shadow: none;
+}
+#thread-detail-secondary-panel::before {
+  display: none;
 }
 #split-workspace-empty-secondary-panel-handle:not(.w-0) {
   width: 0;
@@ -2167,8 +2196,8 @@ div.flex-1.flex-col > div > div > div.mt-4:not(.flex) :is(button[aria-expanded],
   display: none;
 }
 /* flush nested/bundle row padding so icons align cleanly to their parent axis */
-:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-row-id] > div > .group\/timeline-row > button[aria-expanded],
-:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center {
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-row-id] > div > .group\/timeline-row > button[aria-expanded],
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-row-id] > div.rounded-md.text-muted-foreground > div.items-center {
   padding-inline: 0;
 }
 /* assistant prose inside an expanded turn already sits on the header's axis; */
@@ -2229,12 +2258,14 @@ div.mt-4.flex.min-h-7.items-center:has(> span.bb-motion-shine:not([role="status"
   line-height: 20px;
   color: inherit;
 }
-/* expanded :work-summary: bundle children: 1px vertical guide line centered */
-[data-timeline-row-id*=":work-summary:"] > div > div > div > div:has(> :is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"])) {
+/* expanded activity group children (work-summary, exploration, tool bundles):
+   1px vertical guide line centered under the parent's 14px icon, without
+   hardcoding :work-summary: or wrapper div depth */
+[data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]) div:has(> [data-timeline-row-list]:not([data-timeline-row-list="top-level"])) {
   position: relative;
   padding: 4px 8px 4px 30px;
 }
-[data-timeline-row-id*=":work-summary:"] > div > div > div > div:has(> :is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]))::before {
+[data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]) div:has(> [data-timeline-row-list]:not([data-timeline-row-list="top-level"]))::before {
   content: "";
   position: absolute;
   left: 15px;
@@ -2244,14 +2275,14 @@ div.mt-4.flex.min-h-7.items-center:has(> span.bb-motion-shine:not([role="status"
   background: var(--cc-settings-sep);
   pointer-events: none;
 }
-:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-row-id*=":work-summary:"] > div > div > div > div:has(> :is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"])) {
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]) div:has(> [data-timeline-row-list]:not([data-timeline-row-list="top-level"])) {
   padding: 4px 0 4px 22px;
 }
-:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-row-id*=":work-summary:"] > div > div > div > div:has(> :is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]))::before {
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-row-id]:not([data-timeline-row-id*=":turn:"]) div:has(> [data-timeline-row-list]:not([data-timeline-row-list="top-level"]))::before {
   left: 7px;
 }
 /* compact vertical rhythm inside expanded step lists */
-:is([data-timeline-row-list="nested"], [data-timeline-row-list="bundle"]) [data-timeline-items] {
+[data-timeline-row-list]:not([data-timeline-row-list="top-level"]) [data-timeline-items] {
   gap: 5px !important;
 }
 /* row content is a flex line, not an inline box: an icon-first inline-flex */
