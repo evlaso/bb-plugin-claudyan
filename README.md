@@ -29,7 +29,7 @@ A calm, monochrome light & dark UI redesign for [BB](https://getbb.app) — opti
 - **Centered New thread screen** when Home shows only the composer, falling back cleanly when homepage sections or mobile recents are present.
 - **Consistent control scale** (`32px` chrome/inputs, `24px` nested controls, `4px` spacing grid, uniform `1.6px` Hugeicons strokes).
 - **Refined chat & developer surfaces**: full-bleed diffs, detached `Queue` / `Uncommitted` banners, quiet `Worked for` / `Working…` activity headers, flat settings, and redesigned `/` & `@` typeahead popovers.
-- **Third-party plugin polish**: styles plugin header controls (such as `auto-compact`) and sidebar widgets (`provider-usage`) to match native chrome, plus distinct brand hues for provider logos.
+- **Built-in & third-party plugin polish**: restyles BB's built-in `Tasks` plugin (list, filters, detail view, `Manage`, modals) and matches header controls (`auto-compact`) and sidebar widgets (`provider-usage`) to native chrome, plus distinct brand hues for provider logos.
 - **Typography & syntax themes**: `Golos Text` + `JetBrains Mono` bundled with `pierre-light` and `pierre-dark` code themes.
 - **Built-in customization** (**Settings → Plugins → Claudyan**): switch accent colors (`Blue`, `Monochrome`, `Orange`, `Green`, `Purple`, `Pink`, or custom `#hex`), choose `Green` vs `Match accent` hover highlights, toggle `Color` / `Mono` / `Muted` provider logos, and pick chat text size (`12px`–`20px`) with live preview.
 

@@ -6,7 +6,7 @@ Give every BB window a calm, uncluttered workspace where panels, controls, and t
 - **Centered New thread screen:** Optically centers the standalone composer when Home has no extra sections, and automatically returns to standard top flow when homepage widgets or mobile recents appear.
 - **Unified control geometry:** Two control heights (`32px` chrome and inputs, `24px` nested actions and composer footer), consistent `6px`/`8px`/`12px`/`16px` radii on a `4px` grid, `44px` top chrome, and `1.6px` non-scaling Hugeicons strokes.
 - **Refined chat, diffs, and menus:** Full-bleed diff panels with hairline seams, detached `Queue` and `Uncommitted` banners, quiet `Worked for` / `Working…` activity headers, flat settings cards, and unified `/` slash and `@` mention menus.
-- **Third-party plugin harmony:** Matches thread-header plugin controls (such as `auto-compact`) and sidebar widgets (`provider-usage`) to the rest of the shell, with distinct brand colours for every provider logo.
+- **Built-in & third-party plugin harmony:** Restyles BB's built-in `Tasks` plugin (toolbar, list, detail canvas, sidebar, `Manage`, and modals) and matches thread-header plugin controls (`auto-compact`) and sidebar widgets (`provider-usage`) to the rest of the shell, with distinct brand colours for every provider logo.
 - **Live customization in Settings:** Open **Settings -> Plugins -> Claudyan** to pick an accent colour (`Blue`, `Monochrome`, `Orange`, `Green`, `Purple`, `Pink`, or custom `#hex`), switch hover highlights (`Green` or `Match accent`), style provider logos (`Color`, `Mono`, or `Muted`), and adjust chat text size (`12px`–`20px`) with instant live preview.
 
 ## Typography and code themes

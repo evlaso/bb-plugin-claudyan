@@ -197,11 +197,17 @@ button.underline,
   /* blockquotes & nested blockquotes: */
   & blockquote {
     position: relative;
-    margin-top: 16px;
-    margin-bottom: 6px;
+    margin-top: 12px;
+    margin-bottom: 20px;
     padding: 0 0 0 14px;
     border-left: 0;
     color: var(--muted-foreground);
+  }
+  & p:has(> strong:only-child) + blockquote {
+    margin-top: 8px;
+  }
+  & p:has(> strong:only-child):has(+ blockquote) {
+    margin-bottom: 8px;
   }
   & blockquote::before {
     content: "";

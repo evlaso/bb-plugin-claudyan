@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-claudyan",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "scripts": {
     "build:css": "node scripts/build-theme.mjs"
@@ -9,12 +9,13 @@
   "keywords": [
     "bb-plugin",
     "theme",
-    "light-dark",
-    "dark-mode",
-    "light-mode",
-    "monochrome",
+    "claude",
+    "redesign",
     "minimal",
-    "clean-ui",
+    "monochrome",
+    "light-dark",
+    "custom-accent",
+    "tasks",
     "typography",
     "code-theme"
   ],
