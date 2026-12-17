@@ -1163,16 +1163,29 @@ form[data-promptbox] div.absolute:has(> button[aria-label="Collapse prompt box"]
 [data-promptbox] button {
   border-radius: 8px;
 }
-[data-promptbox-action-row] button:where(:not([aria-keyshortcuts="Control+Shift+M"]):not([aria-label="Send options"]):not(:has([data-promptbox-submit-label]))) {
+[data-promptbox-action-row] button:where(:not([aria-keyshortcuts="Control+Shift+M"]):not([aria-label="Send options"]):not([aria-pressed]):not(.border):not(:has([data-promptbox-submit-label]))) {
   min-width: var(--cc-l);
   height: var(--cc-l);
   padding-inline: 0;
   color: var(--cc-icon);
 }
-[data-promptbox-action-row] button:where(:not([aria-keyshortcuts="Control+Shift+M"]):not([aria-label="Send options"]):not(:has([data-promptbox-submit-label]))) [data-icon-root],
+[data-promptbox-action-row] button:where(:not([aria-keyshortcuts="Control+Shift+M"]):not([aria-label="Send options"]):not([aria-pressed]):not(.border):not(:has([data-promptbox-submit-label]))) [data-icon-root],
 button[aria-label="Collapse prompt box"] [data-icon-root] {
   width: var(--cc-icon-l);
   height: var(--cc-icon-l);
+}
+/* prompt-cache compact toggle ("Compact 151k" / "Keep history") & toggle chips */
+[data-promptbox-action-row] button[aria-pressed] {
+  height: var(--cc-l);
+  padding-inline: 10px;
+  gap: 6px;
+  border-radius: 8px;
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+[data-promptbox-action-row] button[aria-pressed] [data-icon-root] {
+  width: 14px;
+  height: 14px;
 }
 button[aria-label="Collapse prompt box"] {
   width: var(--cc-l);
