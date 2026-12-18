@@ -149,23 +149,46 @@ share a centre (row right − 16) */
   width: var(--cc-icon-m);
   height: var(--cc-icon-m);
 }
-/* sidebar disclosure chevrons (section labels & parent thread rows): */
-[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]),
-[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) {
+/* sidebar disclosure chevrons: section labels stay S (24px), while parent
+   thread row chevrons fit inside the 20px first title line so 2-line rows
+   never jump in height when the chevron enters flow on hover */
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]) {
   width: var(--cc-s);
   height: var(--cc-s);
   margin: 0;
   border-radius: 6px;
   color: var(--subtle-foreground);
 }
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) {
+  width: 20px;
+  height: 20px;
+  margin-block: -2px;
+  margin-inline: 0;
+  border-radius: 5px;
+  color: var(--subtle-foreground);
+}
 [data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]):hover,
 [data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]):hover {
   color: var(--foreground);
 }
-[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]) [data-icon-root],
-[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) [data-icon-root] {
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]) [data-icon-root] {
   width: 14px;
   height: 14px;
+}
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) [data-icon-root] {
+  width: 12px;
+  height: 12px;
+}
+/* cross-project child thread badge: sit flush on the right at rest by
+   collapsing the empty 32px trailing slot; when a spinner/dot or row hover
+   actions appear, the trailing slot expands and pushes the badge left */
+[data-sidebar="content"] [data-sidebar-rename-row] [data-sidebar-thread-cross-project] {
+  margin-left: auto;
+  margin-right: -2px;
+  opacity: 0.55;
+}
+[data-sidebar="content"] [data-sidebar-rename-row]:has([data-sidebar-thread-cross-project]):not(:hover):not(:has([data-sidebar-hover-actions-open="true"])) [data-sidebar-thread-trailing]:not(:has([data-sidebar-thread-trailing-indicator])) > span > span {
+  width: 0;
 }
 /* footer: size from --bb-title-bar-control-size (32) [S1] */
 [data-sidebar="footer"] [data-sidebar="menu-button"] {

@@ -44,9 +44,13 @@ nav[data-testid="sidebar-navigation-rail"]~.col-start-1.row-start-2 button{margi
 [data-sidebar="group-label"]{border-radius:8px}
 [data-sidebar="group-label"] button{width:var(--cc-s);height:var(--cc-s);border-radius:6px}
 [data-sidebar="group-label"] button [data-icon-root]{width:var(--cc-icon-m);height:var(--cc-icon-m)}
-[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]),[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]){width:var(--cc-s);height:var(--cc-s);margin:0;border-radius:6px;color:var(--subtle-foreground)}
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]){width:var(--cc-s);height:var(--cc-s);margin:0;border-radius:6px;color:var(--subtle-foreground)}
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]){width:20px;height:20px;margin-block:-2px;margin-inline:0;border-radius:5px;color:var(--subtle-foreground)}
 [data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]):hover,[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]):hover{color:var(--foreground)}
-[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]) [data-icon-root],[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) [data-icon-root]{width:14px;height:14px}
+[data-sidebar="group-label"] button[aria-expanded]:not([aria-haspopup]) [data-icon-root]{width:14px;height:14px}
+[data-sidebar="content"] [data-sidebar-rename-row] button[aria-expanded]:not([aria-haspopup]) [data-icon-root]{width:12px;height:12px}
+[data-sidebar="content"] [data-sidebar-rename-row] [data-sidebar-thread-cross-project]{margin-left:auto;margin-right:-2px;opacity:0.55}
+[data-sidebar="content"] [data-sidebar-rename-row]:has([data-sidebar-thread-cross-project]):not(:hover):not(:has([data-sidebar-hover-actions-open="true"])) [data-sidebar-thread-trailing]:not(:has([data-sidebar-thread-trailing-indicator]))>span>span{width:0}
 [data-sidebar="footer"] [data-sidebar="menu-button"]{border-radius:8px;color:var(--cc-icon)}
 [data-sidebar="footer"] [data-sidebar="menu-button"]>[data-icon-root]{width:var(--cc-icon-l);height:var(--cc-icon-l);opacity:1}
 [data-sidebar="footer"] [data-sidebar="menu"]{gap:4px}
