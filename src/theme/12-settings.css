@@ -67,6 +67,12 @@ button[aria-label^="Reorder "] [data-icon-root] {
 main .rounded-lg.border.bg-card {
   border-radius: 12px;
 }
+/* keep plugin detail pages (and their top notice banner) on the same 768px
+   (max-w-3xl) measure as core Settings pages, while leaving 3-column plugin
+   catalog/installed grids wide */
+main:has([data-resource-detail-section], [data-resource-detail-state]) .max-w-5xl {
+  max-width: 48rem;
+}
 /* --- SETTINGS PAGES (Unified Claude-style grid, dividers & 3-tier scale) --- */
 /* unified top-level section rhythm — pure whitespace, no floating rules */
 main:has([data-testid="app-page-header-content-row"] a[href="/settings"]) {
