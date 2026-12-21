@@ -43,13 +43,15 @@ form[data-promptbox] {
 [data-promptbox-shell] {
   &:has([data-follow-up-composer]) > .grid > section[aria-label]:not([aria-label="Queued messages"]),
   &:has([data-follow-up-composer]) > .grid > [data-bb-plugin-root] > section[aria-label],
-  &:has([data-follow-up-composer]) > .grid > div:has(> [data-prompt-stack-peek]) {
+  &:has([data-follow-up-composer]) > .grid > div:has(> [data-prompt-stack-peek]),
+  &:has([data-follow-up-composer]) > .grid > div:has(section:is([aria-label="Workflow"], [aria-label="Workflows"])) {
     margin-inline: -9px;
     width: calc(100% + 18px);
   }
   & > .grid > section[aria-label]:not([aria-label="Queued messages"]),
-  & > .grid > [data-bb-plugin-root] > section[aria-label],
-  & > .grid > div:has(> [data-prompt-stack-peek]) > div > section[aria-label] {
+  & > .grid > [data-bb-plugin-root] > section[aria-label]:not([aria-label="Active workflows"]),
+  & > .grid > div:has(> [data-prompt-stack-peek]) > div > section[aria-label],
+  & > .grid section:is([aria-label="Workflow"], [aria-label="Workflows"]) {
     background: var(--cc-composer-surface);
     border-color: var(--border);
     border-radius: 16px;
@@ -458,6 +460,86 @@ section#thread-prompt-banner-git-body ul > li > button > span:nth-child(3) {
   font-size: var(--text-xs);
   line-height: 16px;
   font-variant-numeric: tabular-nums;
+}
+/* Workflow banner (built-in run_workflow & workflows plugin) above composer */
+[data-promptbox-shell] > .grid section:is([aria-label="Workflow"], [aria-label="Workflows"]) {
+  & > button[aria-expanded] {
+    min-height: 42px;
+    height: 42px;
+    padding: 0 16px;
+    gap: 8px;
+    border-radius: 0;
+    font-size: var(--text-sm);
+    background: transparent;
+  }
+  & > button[aria-expanded]:hover {
+    background: transparent;
+  }
+  &:has(> button[aria-expanded]:hover) {
+    border-color: color-mix(in oklab, var(--foreground) 32%, transparent);
+  }
+  & > button[aria-expanded] > [data-icon-root],
+  & > div[role="group"]:first-child > button[aria-expanded] > [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    color: var(--cc-icon);
+  }
+  & > button[aria-expanded] span.text-2xs.tabular-nums,
+  & > div[role="group"]:first-child > button[aria-expanded] span.text-2xs.tabular-nums {
+    font-size: var(--text-xs);
+    color: var(--subtle-foreground);
+  }
+  /* Expanded drawer: flat borderless rows on the composer surface (matching
+     Child threads & Uncommitted) instead of boxed cards on a grey tray */
+  & [data-detail-scroll-area="base"] {
+    padding: 6px 8px 8px;
+  }
+  & [data-detail-scroll-fade="above"] {
+    background: linear-gradient(to bottom, var(--cc-composer-surface), transparent);
+  }
+  & [data-detail-scroll-fade="below"] {
+    background: linear-gradient(to top, var(--cc-composer-surface), transparent);
+  }
+  & [data-detail-scroll-area="base"] .bg-background\/70 {
+    background: transparent;
+    box-shadow: none;
+  }
+  /* phase headers ("Find 0/7", "Verify not started") */
+  & [data-detail-scroll-area="base"] button[aria-expanded] {
+    min-height: 28px;
+    padding: 0 8px;
+    gap: 6px;
+    border-radius: 8px;
+  }
+  & [data-detail-scroll-area="base"] button[aria-expanded]:is(:hover, :focus-visible) {
+    background: var(--state-hover);
+  }
+  & [data-detail-scroll-area="base"] div.flex.items-center.gap-1\.5 {
+    min-height: 26px;
+    padding: 0 8px;
+    gap: 6px;
+    border-radius: 8px;
+  }
+  /* agent rows: indented under their phase header, clean 30px flat rows */
+  & [data-detail-scroll-area="base"] :is(button, div).min-h-7 {
+    min-height: 30px;
+    padding: 0 8px;
+    gap: 8px;
+    border-radius: 8px;
+  }
+  & [data-detail-scroll-area="base"] button[aria-expanded] + div > :is(button, div).min-h-7 {
+    padding-left: 26px;
+  }
+  & [data-detail-scroll-area="base"] button.min-h-7:is(:hover, :focus-visible) {
+    background: var(--state-hover);
+  }
+  & [data-detail-scroll-area="base"] .min-h-7 [data-motion="spin"] {
+    color: var(--cc-icon);
+  }
+  & [data-detail-scroll-area="base"] .min-h-7 .font-mono.text-2xs {
+    font-size: 11px;
+    color: var(--subtle-foreground);
+  }
 }
 /* QUEUE CARD (Claude-style standalone elevated borderless card above composer). */
 section[aria-label="Queued messages"] {
