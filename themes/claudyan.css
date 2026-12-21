@@ -75,9 +75,11 @@ section:has([data-bb-plugin="bb--provider-usage"]){border-radius:12px;border-col
 header:has(>[data-testid="app-page-header-content-row"]){padding-right:8px;border-bottom-color:var(--border-seam)}
 [data-testid="app-page-header-content-row"]{&{height:100%}& .bb-thread-title{text-box:trim-both cap alphabetic}&>div:first-child>div:has(>:is([data-pane-header-focus-tab],.-my-1.-ml-2.rounded-md)){gap:4px}& :is([data-pane-header-focus-tab],.-my-1.-ml-2.rounded-md){display:flex;align-items:center;height:var(--cc-l);margin-block:0;padding-block:0;padding-inline:10px;border-radius:8px}& button{border-radius:8px}& button:not([class*="border"]):not(:has(span:not(:empty))){width:var(--cc-l);height:var(--cc-l)}& button:not([class*="border"]){color:var(--cc-icon)}& button [data-icon-root]{width:var(--cc-icon-l);height:var(--cc-icon-l)}}
 [data-thread-header-pane-actions],[data-thread-header-workflow-actions]{gap:4px;margin-left:0}
+[data-thread-header-pane-actions]>span[aria-hidden="true"]{width:var(--cc-l);height:var(--cc-l)}
 button[aria-label^="Show right panel"],button[aria-label^="Hide right panel"]{width:var(--cc-l);height:var(--cc-l);border-radius:8px;color:var(--cc-icon)}
 button[aria-label^="Show right panel"] [data-icon-root],button[aria-label^="Hide right panel"] [data-icon-root]{width:var(--cc-icon-l);height:var(--cc-icon-l)}
 div.fixed:has(>button[aria-label^="Show right panel"]),div.fixed:has(>button[aria-label^="Hide right panel"]){top:calc(6px + env(safe-area-inset-top));right:8px}
+div.absolute:has(>button[aria-label^="Show right panel"]),div.absolute:has(>button[aria-label^="Hide right panel"]){top:6px;right:8px;height:var(--cc-l)}
 div.min-h-0.flex-1.overflow-y-auto>div:has(>[data-testid="root-compose-compact-home"]>[data-testid="root-compose-compact-composer"]:only-child){display:flex;min-height:100%}
 [data-testid="root-compose-compact-home"]:has(>[data-testid="root-compose-compact-composer"]:only-child){padding-top:56px;padding-bottom:clamp(48px,12vh,120px)}
 [data-testid="root-compose-compact-home"]>[data-testid="root-compose-compact-composer"]:only-child{margin-block:auto}

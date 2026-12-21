@@ -39,11 +39,16 @@ header:has(> [data-testid="app-page-header-content-row"]) {
     height: var(--cc-icon-l);
   }
 }
-/* one 4px gap between all header icon buttons [S5] */
+/* one 4px gap between all header icon buttons [S5], and match the pinned
+   right-panel spacer to our 32px L toggle button */
 [data-thread-header-pane-actions],
 [data-thread-header-workflow-actions] {
   gap: 4px;
   margin-left: 0;
+}
+[data-thread-header-pane-actions] > span[aria-hidden="true"] {
+  width: var(--cc-l);
+  height: var(--cc-l);
 }
 /* the right-panel toggle also lives outside the header row on Home */
 button[aria-label^="Show right panel"],
@@ -58,11 +63,19 @@ button[aria-label^="Hide right panel"] [data-icon-root] {
   width: var(--cc-icon-l);
   height: var(--cc-icon-l);
 }
-/* Home places the right-panel toggle at top 10px (desktop) / 6px (mobile) */
+/* Home (fixed) & Workspace/Split (absolute) place the pinned right-panel
+   toggle at top: 10px; right: 16px — align it to the 44px header's 32px
+   buttons (top: 6px; right: 8px) so it never overlaps the header actions */
 div.fixed:has(> button[aria-label^="Show right panel"]),
 div.fixed:has(> button[aria-label^="Hide right panel"]) {
   top: calc(6px + env(safe-area-inset-top));
   right: 8px;
+}
+div.absolute:has(> button[aria-label^="Show right panel"]),
+div.absolute:has(> button[aria-label^="Hide right panel"]) {
+  top: 6px;
+  right: 8px;
+  height: var(--cc-l);
 }
 /* Empty New thread / Home screen: optically center the standalone composer
 when no homepage sections or mobile recents sit beside it. */
