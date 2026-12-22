@@ -211,11 +211,11 @@ share a centre (row right − 16) */
     background: var(--sidebar-accent);
   }
   /* header line: L tall, label on the 8px inset, Done inset 4 */
-  & > div:not(:has(> ul)) {
+  & > div:first-child {
     min-height: var(--cc-l);
     padding: 0 4px 0 0;
   }
-  & > div:not(:has(> ul)) > button {
+  & > div:first-child > button {
     height: var(--cc-s);
     border-radius: 6px;
   }
@@ -225,7 +225,7 @@ share a centre (row right − 16) */
     background: transparent;
     overflow: visible;
   }
-  & ul > li {
+  & ul[aria-label="Footer icons"] > li {
     width: var(--cc-l);
     height: var(--cc-l);
   }
@@ -242,19 +242,44 @@ share a centre (row right − 16) */
     height: var(--cc-icon-l);
   }
   /* empty slot: recessed, same box as a tile */
-  & ul > li[aria-hidden="true"] {
+  & ul[aria-label="Footer icons"] > li[aria-hidden="true"] {
     border: 0;
     border-radius: 8px;
     background: var(--state-hover);
   }
-  /* remove/add badge: sits on the tile's corner, clear of the glyph */
+  /* "More menu" section heading & vertical item rows */
+  & > div:not(:first-child):not(:has(> ul)) {
+    padding: 6px 8px 4px;
+    font-size: var(--text-xs);
+    color: var(--subtle-foreground);
+  }
+  & ul[aria-label="More menu items"] {
+    padding: 0 4px 4px;
+  }
+  & ul[aria-label="More menu items"] > li {
+    min-height: var(--cc-l);
+    padding: 0 4px;
+    gap: 4px;
+    border-radius: 8px;
+  }
+  & ul[aria-label="More menu items"] > li:hover {
+    background: var(--state-hover);
+  }
+  & ul[aria-label="More menu items"] > li > [data-icon-root] {
+    width: var(--cc-icon-m);
+    height: var(--cc-icon-m);
+    color: var(--cc-icon);
+  }
+  /* remove/add badge: corner-offset only on square footer tiles */
   & button[data-footer-placement-toggle] {
-    top: -6px;
-    right: -6px;
-    left: auto;
     border-color: var(--border);
     background: var(--popover);
     color: var(--foreground);
+  }
+  & ul[aria-label="Footer icons"] button[data-footer-placement-toggle] {
+    top: -6px;
+    right: -6px;
+    left: auto;
   }
 }
 /* dark: the popover tone would vanish on the card, so lift the badge */
