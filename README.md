@@ -38,7 +38,7 @@ A calm, monochrome light & dark UI redesign for [BB](https://getbb.app) — opti
 Install from the [BB Marketplace](https://getbb.app/marketplace/claudyan) or via CLI:
 
 ```sh
-bb plugin install https://github.com/evlaso/bb-plugin-claudyan
+bb plugin install https://github.com/zheqos/bb-plugin-claudyan
 ```
 
 Then pick **Claudyan** under **Settings -> Appearance**, or run:
@@ -55,4 +55,4 @@ bb plugin update claudyan
 
 ## Feedback
 
-Spotted an unstyled screen, edge case, or third-party plugin widget that looks out of place? [Open an issue](https://github.com/evlaso/bb-plugin-claudyan/issues) with a screenshot — visual fixes usually land the same day.
+Spotted an unstyled screen, edge case, or third-party plugin widget that looks out of place? [Open an issue](https://github.com/zheqos/bb-plugin-claudyan/issues) with a screenshot — visual fixes usually land the same day.
